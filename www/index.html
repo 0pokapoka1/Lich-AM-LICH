@@ -280,11 +280,11 @@
     .bloc-header {
       background: var(--card);
       border-bottom: 0;
-      padding: 10px 14px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .bloc-month-label {
@@ -345,7 +345,7 @@
     /* Date panel: fixed line boxes and lining numerals keep every day aligned. */
     .bloc-body {
       position: relative;
-      padding: 14px 16px 8px;
+      padding: 8px 16px 2px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -370,8 +370,8 @@
       font-size: 18px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 2px;
-      min-height: 30px;
+      margin-bottom: 0;
+      min-height: 28px;
     }
 
     .weekday #weekdayText {
@@ -463,16 +463,16 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: 46px;
-      min-height: 46px;
-      flex: 0 0 46px;
+      height: 42px;
+      min-height: 42px;
+      flex: 0 0 42px;
       overflow: hidden;
       font-style: italic;
       font-size: 14px;
       color: var(--ink-secondary);
       text-align: center;
-      padding: 6px 10px 0;
-      border-top: 1px solid rgba(226, 212, 188, 0.7);
+      padding: 4px 12px 0;
+      border-top: 1px solid rgba(226, 212, 188, 0.55);
       line-height: 1.5;
     }
 
@@ -480,14 +480,16 @@
     .lunar-strip {
       background: var(--card);
       border-top: 0;
-      padding: 14px 16px;
+      padding: 10px 16px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
 
     .lunar-date-box {
+      flex: 1 1 auto;
+      min-width: 0;
       text-align: left;
     }
 
@@ -514,6 +516,8 @@
     }
 
     .canchi-box {
+      flex: 0 1 auto;
+      min-width: 0;
       text-align: right;
       font-size: 14px;
       color: var(--ink);
