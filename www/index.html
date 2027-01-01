@@ -367,10 +367,9 @@
     .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 
     .weekday {
-      position: relative;
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
       width: 100%;
       font-family: var(--font-serif);
       font-size: 20px;
@@ -380,16 +379,23 @@
       min-height: 30px;
     }
 
-    .weekday #weekdayText { position: relative; top: 2px; }
+    .weekday #weekdayText {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      top: 2px;
+      white-space: nowrap;
+    }
 
     .weekday.sunday { color: var(--red-primary); }
     .weekday-holiday {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      max-width: 42%;
-      white-space: nowrap;
+      position: static;
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
       text-align: left;
       font-family: var(--font-sans);
       font-size: 12px;
