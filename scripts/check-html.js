@@ -183,9 +183,8 @@ for (const [name, start, end] of [
       'Mỗi quy tắc ' + name + ' phải có đúng 12 địa chi ngày.');
   }
 }
-for (const name of ['NGOC_HAP_TRUNG_TANG', 'NGOC_HAP_TRUNG_PHUC']) {
-  const match = html.match(new RegExp('const ' + name + ' = (\\\\[[^\\\\n]+\\\\]);'));
-  const values = match ? JSON.parse(match[1]) : [];
-  assert(values.length === 12, name + ' phải có đủ 12 Can ngày.');
-}
+const tangMatch = html.match(/const NGOC_HAP_TRUNG_TANG = (\\[[^\\n]+\\]);/);
+const phucMatch = html.match(/const NGOC_HAP_TRUNG_PHUC = (\\[[^\\n]+\\]);/);
+assert(tangMatch && JSON.parse(tangMatch[1]).length === 12, 'Trùng Tang phải có đủ 12 Can ngày.');
+assert(phucMatch && JSON.parse(phucMatch[1]).length === 12, 'Trùng Phục phải có đủ 12 Can ngày.');
 console.log(`Kiểm tra thành công: ${checked} script nội tuyến, ${ids.length} ID, ${domRefs.length} tham chiếu DOM; các kiểm tra hồi quy lịch đều đạt.`);
