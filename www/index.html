@@ -481,11 +481,10 @@
     .day-info-line {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px;
+      gap: 10px;
       padding: 7px 2px;
       border-bottom: 1px dashed var(--border);
-      font-size: 13px;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .day-info-line:last-child {
@@ -494,28 +493,33 @@
     }
 
     .day-info-entry {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
       min-width: 0;
-      overflow-wrap: anywhere;
+      white-space: nowrap;
     }
 
     .day-info-label {
+      flex: 0 0 auto;
       color: var(--ink-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
     }
 
     .day-info-value {
+      min-width: 0;
       color: var(--ink);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
-    @media (max-width: 360px) {
-      .day-info-line {
-        gap: 8px;
-        font-size: 12px;
-      }
-      .day-info-value { font-size: 12px; }
+    @media (max-width: 380px) {
+      .day-info-line { gap: 6px; }
+      .day-info-entry { gap: 3px; }
+      .day-info-label { font-size: 10.5px; }
+      .day-info-value { font-size: 11.5px; }
     }
 
     .info-item.full {
@@ -1337,7 +1341,7 @@
             </div>
             <div class="day-info-line">
               <div class="day-info-entry"><span class="day-info-label">Nạp âm:</span> <span class="day-info-value" id="mainNapAmValue">--</span></div>
-              <div class="day-info-entry"><span class="day-info-label">Nhị Thập Bát Tú:</span> <span class="day-info-value" id="mainBatTuValue">--</span></div>
+              <div class="day-info-entry"><span class="day-info-label">28 Tú:</span> <span class="day-info-value" id="mainBatTuValue">--</span></div>
             </div>
             <div class="day-info-line">
               <div class="day-info-entry"><span class="day-info-label">Tuổi hợp:</span> <span class="day-info-value" id="mainTuoiHopValue">--</span></div>
