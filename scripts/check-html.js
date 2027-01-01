@@ -80,7 +80,7 @@ assert((html.match(/class="day-info-line"/g) || []).length === 3,
 
 // Kiểm thử hồi quy thuật toán âm lịch thực tế (không chỉ kiểm tra cú pháp).
 function extractFunction(name) {
-  const start = html.indexOf(\`function \${name}(\`);
+  const start = html.indexOf('function ' + name + '(');
   assert(start >= 0, 'Không tìm thấy hàm lịch ' + name + '.');
   const open = html.indexOf('{', start);
   let depth = 0;
