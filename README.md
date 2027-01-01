@@ -35,9 +35,9 @@ Muốn phát hành iOS cần Apple Developer account, signing/provisioning và a
 Đây là lớp vỏ native dùng Capacitor; thuật toán và dữ liệu lịch bên trong HTML vẫn là mã nguồn web hiện tại.
 
 
-### App icons, splash screens, and offline fonts
+### Biểu tượng ứng dụng, màn hình khởi động và font offline
 
-- The source brand mark is `assets/logo.svg`; the Android/iOS launcher icons and launch screens are generated during CI with `@capawesome/capacitor-assets` after Capacitor creates each native project.
-- The web app has a local SVG favicon and a `manifest.webmanifest` for installation from a browser.
-- Fonts use the device's built-in system font stack. The app no longer requests Google Fonts, so typography remains available without an internet connection.
-- The calendar data and main interface are bundled locally; this does not make external links or any future online-only feature available offline.
+- Logo vector gốc nằm tại `assets/logo.svg`. CI tự tạo icon ứng dụng và splash screen cho Android/iOS bằng `@capawesome/capacitor-assets` sau khi tạo dự án native.
+- Bản web có favicon SVG và `manifest.webmanifest` cục bộ để hỗ trợ cài đặt từ trình duyệt.
+- Font dùng font hệ thống có sẵn trên thiết bị; ứng dụng không còn gọi Google Fonts nên chữ vẫn hiển thị khi không có mạng.
+- Dữ liệu lịch và giao diện chính được đóng gói cục bộ. Các liên kết ngoài hoặc tính năng trực tuyến bổ sung trong tương lai không mặc nhiên hoạt động offline.
