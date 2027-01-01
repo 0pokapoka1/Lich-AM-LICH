@@ -1,11 +1,20 @@
     .taboo-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 3px 8px;
-      min-height: 18px;
-      margin: 0 0 3px;
+      min-height: 0;
+      margin: 0 0 1px;
+      pointer-events: none;
+    }
+
+    #dayBadgeWrap {
+      position: relative;
     }
 
 <!DOCTYPE html>
@@ -370,13 +379,13 @@
     }
 
     .solar-day-big {
-      font-family: var(--font-serif);
-      font-size: 96px;
+      font-family: var(--font-sans);
+      font-size: 76px;
       font-weight: 800;
       line-height: 0.95;
       color: var(--red-primary);
       letter-spacing: -2px;
-      margin: 4px 0 8px;
+      margin: 2px 0 5px;
       user-select: none;
     }
 
@@ -1259,13 +1268,13 @@
     .weekday { font-size: 17px; min-height: 25px; }
     .weekday-holiday { font-size: 11px; max-width: 40%; }
     .solar-day-big {
-      font-family: var(--font-serif);
-      font-size: 96px;
+      font-family: var(--font-sans);
+      font-size: 68px;
       font-weight: 800;
       line-height: 0.95;
       color: var(--red-primary);
-      letter-spacing: -2px;
-      margin: 4px 0 8px;
+      letter-spacing: -1.5px;
+      margin: 2px 0 4px;
       user-select: none;
     }
 
