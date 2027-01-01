@@ -13,6 +13,7 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 - Viện Nghiên cứu Hán Nôm ghi nhận các bộ lịch chính thức thời Nguyễn như *Đại Nam Hiệp Kỷ Lịch*, *Khâm Định Vạn Niên Thư*, và các sách trạch cát dân gian như *Ngọc Hạp Thông Thư*, *Ngọc Hạp Toản Yếu*, *Hiệp Kỷ Biện Phương*.
 - Bản khắc in *Ngọc Hạp Toản Yếu Thông Dụng*, Hà Nội, 1926, do Thư viện Quốc gia Việt Nam lưu giữ: [bản số hóa NLVNPF-0837, R.2227](https://lib.nomfoundation.org/collection/1/volume/1047/).
 - Bản khắc in *Tăng Bổ Tuyển Trạch Thông Thư Quảng Ngọc Hạp Ký*, 1920: [bản số hóa NLVNPF-0422, R.60](https://lib.nomfoundation.org/collection/1/volume/577/).
+- Bảng Bành Tổ Bách Kỵ đối chiếu với khẩu quyết trong *Hiệp Kỷ Biện Phương Thư*, quyển 10, mục Bách Kỵ Nhật; cần phân biệt bản 22 câu lưu truyền và 15 câu được Hiệp Kỷ giữ lại. [Bài đối chiếu văn bản và nguyên văn Hán](https://aihuyenhoc.com/banh-to-bach-ky).
 - Nghiên cứu lịch sử và văn bản lịch Việt: [Tạp chí Hán Nôm — Lê Thành Lân, “Về việc biên soạn cuốn lịch 2000 năm của Việt Nam”](https://hannom.vass.gov.vn/web/tchn/DATA1/9002v.htm), [Nguyễn Công Việt, “Sơ lược về 24 tiết khí trong Đại Nam Hiệp Kỷ Lịch thời Nguyễn”](https://hannom.vass.gov.vn/web/tchn/DATA1/0506v.htm), [“Sơ lược về Nhị thập bát tú trong tài liệu lịch pháp Hán Nôm”](https://hannom.vass.gov.vn/nghien-cuu-van-ban/so-luoc-ve-nhi-thap-bat-tu-trong-tai-lieu-lich-phap-han-nom-tap-chi-han-nom-so-1-80-2007-506112).
 
 ## 3. Quy tắc đang được ứng dụng tính
@@ -24,7 +25,8 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 - Nhị Thập Bát Tú: chu kỳ 28 ngày; kết quả tốt/xấu là diễn giải truyền thống, có thể khác nhau giữa các bản lịch.
 - Giờ Lý Thuần Phong: sáu khắc, mỗi khắc ghép hai giờ địa chi; công thức dùng ngày âm, tháng âm và số khắc.
 - Hạc Thần, Hỷ Thần, Tài Thần: phương vị theo bảng dân gian; không phải chỉ dẫn an toàn thực tế.
-- Tam Nương, Nguyệt Kỵ, Dương Công kỵ nhật, Sát Chủ và Bành Tổ bách kỵ: quy tắc lịch dân gian, cần ghi rõ trường phái/bản lịch khi có dị bản.
+- Tam Nương, Nguyệt Kỵ, Dương Công kỵ nhật và Sát Chủ: quy tắc lịch dân gian, có dị bản giữa các bản lịch.
+- Bành Tổ bách kỵ: khẩu quyết dân gian 22 câu theo Can/Chi; *Hiệp Kỷ Biện Phương Thư* chỉ giữ 15 câu. Câu “Mùi bất phục dược” không được dùng như lời khuyên y tế; không tự ý ngừng thuốc, bỏ khám hay trì hoãn điều trị.
 
 ## 4. Bảng sao Ngọc Hạp đã nhập
 
