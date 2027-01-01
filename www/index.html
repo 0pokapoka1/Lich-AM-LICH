@@ -471,16 +471,51 @@
       justify-content: space-between;
     }
 
-    .info-grid {
+    .day-info-lines {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--border);
     }
 
-    .info-item {
-      background: var(--card-muted);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
+    .day-info-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      padding: 7px 2px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .day-info-line:last-child {
+      border-bottom: 0;
+      padding-bottom: 1px;
+    }
+
+    .day-info-entry {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .day-info-label {
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .day-info-value {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 360px) {
+      .day-info-line {
+        gap: 8px;
+        font-size: 12px;
+      }
+      .day-info-value { font-size: 12px; }
     }
 
     .info-item.full {
@@ -1291,38 +1326,22 @@
           <h2 class="section-title">
             <span>Thông tin trong ngày</span>
           </h2>
-          <div class="info-grid">
-            <div class="info-item">
-              <div class="info-label">Trực</div>
-              <div class="info-value" id="trucValue">--</div>
+          <div class="day-info-lines">
+            <div class="day-info-line">
+              <div class="day-info-entry"><span class="day-info-label">Trực:</span> <span class="day-info-value" id="trucValue">--</span></div>
+              <div class="day-info-entry"><span class="day-info-label">Tiết khí:</span> <span class="day-info-value" id="tietKhiValue">--</span></div>
             </div>
-            <div class="info-item">
-              <div class="info-label">Tiết khí</div>
-              <div class="info-value" id="tietKhiValue">--</div>
+            <div class="day-info-line">
+              <div class="day-info-entry"><span class="day-info-label">Hỷ Thần:</span> <span class="day-info-value" id="hyThanValue">--</span></div>
+              <div class="day-info-entry"><span class="day-info-label">Tài Thần:</span> <span class="day-info-value" id="taiThanValue">--</span></div>
             </div>
-            <div class="info-item">
-              <div class="info-label">Hỷ Thần (xuất hành)</div>
-              <div class="info-value" id="hyThanValue">--</div>
+            <div class="day-info-line">
+              <div class="day-info-entry"><span class="day-info-label">Nạp âm:</span> <span class="day-info-value" id="mainNapAmValue">--</span></div>
+              <div class="day-info-entry"><span class="day-info-label">Nhị Thập Bát Tú:</span> <span class="day-info-value" id="mainBatTuValue">--</span></div>
             </div>
-            <div class="info-item">
-              <div class="info-label">Tài Thần (cầu tài)</div>
-              <div class="info-value" id="taiThanValue">--</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Nạp âm ngày</div>
-              <div class="info-value" id="mainNapAmValue">--</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Nhị Thập Bát Tú</div>
-              <div class="info-value" id="mainBatTuValue">--</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Tuổi hợp (Tam hợp)</div>
-              <div class="info-value" id="mainTuoiHopValue">--</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Địa chi xung</div>
-              <div class="info-value" id="tuoiXungValue">--</div>
+            <div class="day-info-line">
+              <div class="day-info-entry"><span class="day-info-label">Tuổi hợp:</span> <span class="day-info-value" id="mainTuoiHopValue">--</span></div>
+              <div class="day-info-entry"><span class="day-info-label">Địa chi xung:</span> <span class="day-info-value" id="tuoiXungValue">--</span></div>
             </div>
           </div>
         </section>
