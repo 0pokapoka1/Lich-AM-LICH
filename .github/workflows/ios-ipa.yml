@@ -17,7 +17,9 @@ jobs:
           npm audit --audit-level=high
           npm ls tar
           npm run build
+          npx @capawesome/capacitor-assets generate --pwa
           npx cap add ios
+          npx @capawesome/capacitor-assets generate --ios
           npx cap sync ios
       - name: Install Apple signing certificate and provisioning profile
         env:
