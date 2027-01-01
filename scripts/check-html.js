@@ -325,6 +325,41 @@ for (let monthIndex = 0; monthIndex < hko2027MonthStarts.length; monthIndex++) {
     'Ngày trước mùng 1 tháng âm 2027 bị gán sai tại mốc ' + day + '/' + month + '/2027.');
 }
 
+// Đối chiếu độc lập toàn bộ năm 2025 với bảng Gregorian-Lunar của
+// Hong Kong Observatory. Bảng HKO đánh dấu ngày đầu mỗi tháng; mốc tháng
+// nhuận 6 xuất hiện hai lần (25/06 và 25/07/2025).
+const hko2025MonthStarts = [
+  ['2024-12-31', 12, 0, 2024],
+  ['2025-01-29', 1, 0, 2025],
+  ['2025-02-28', 2, 0, 2025],
+  ['2025-03-29', 3, 0, 2025],
+  ['2025-04-28', 4, 0, 2025],
+  ['2025-05-27', 5, 0, 2025],
+  ['2025-06-25', 6, 0, 2025],
+  ['2025-07-25', 6, 1, 2025],
+  ['2025-08-23', 7, 0, 2025],
+  ['2025-09-22', 8, 0, 2025],
+  ['2025-10-21', 9, 0, 2025],
+  ['2025-11-20', 10, 0, 2025],
+  ['2025-12-20', 11, 0, 2025]
+].map(([date, month, leap, year]) => ({
+  jd: calendar.jdFromDate(...date.split('-').reverse().map(Number)),
+  month, leap, year, date
+}));
+for (let jd = calendar.jdFromDate(1, 1, 2025); jd <= calendar.jdFromDate(31, 12, 2025); jd++) {
+  let expected = hko2025MonthStarts[0];
+  for (const start of hko2025MonthStarts) {
+    if (start.jd <= jd) expected = start;
+    else break;
+  }
+  const actual = calendar.convertSolar2Lunar(...calendar.jdToDate(jd), 7);
+  assert(actual.day === jd - expected.jd + 1 &&
+    actual.month === expected.month && actual.year === expected.year &&
+    actual.leap === expected.leap,
+    'Sai đối chiếu HKO năm 2025 tại ngày dương ' +
+      calendar.jdToDate(jd).join('/') + '; tháng âm dự kiến bắt đầu ' + expected.date + '.');
+}
+
 // Kiểm thử khứ hồi toàn bộ ngày dương lịch trong phạm vi 1900–2100.
 let solarRoundTrips = 0;
 for (let year = 1900; year <= 2100; year++) {
