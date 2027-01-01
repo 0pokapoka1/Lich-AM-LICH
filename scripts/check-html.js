@@ -135,6 +135,18 @@ for (const [day, month, year] of [
   assert(solar.day === day && solar.month === month && solar.year === year,
     'Ngày âm-dương không khớp khi chuyển đổi khứ hồi: ' + day + '/' + month + '/' + year + '.');
 }
+for (const [day, month, solarYear, lunarYear] of [
+  [22, 1, 2023, 2023], [10, 2, 2024, 2024], [29, 1, 2025, 2025],
+  [17, 2, 2026, 2026], [6, 2, 2027, 2027]
+]) {
+  const lunar = calendar.convertSolar2Lunar(day, month, solarYear, 7);
+  assert(lunar.day === 1 && lunar.month === 1 && lunar.year === lunarYear && lunar.leap === 0,
+    'Ngày đầu năm âm lịch không khớp vào ' + day + '/' + month + '/' + solarYear + '.');
+}
+assert(calendar.getLeapMonthForLunarYear(2024, 7) === 0,
+  'Năm 2024 không có tháng nhuận nhưng bộ tính lại trả về có nhuận.');
+assert(calendar.convertLunar2Solar(15, 4, 2024, 1, 7) === null,
+  'Không được chấp nhận tháng nhuận trong năm không có tháng nhuận.');
 for (const year of [2023, 2025, 2028, 2031]) {
   const leapMonth = calendar.getLeapMonthForLunarYear(year, 7);
   assert(leapMonth >= 1 && leapMonth <= 12, 'Không nhận diện được tháng nhuận năm âm lịch ' + year + '.');
