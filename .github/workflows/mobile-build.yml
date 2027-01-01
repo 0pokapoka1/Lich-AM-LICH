@@ -119,28 +119,28 @@ jobs:
           if "signingConfigs" in source and "signingConfig signingConfigs.release" in source:
               print("Release signing is already configured.")
           else:
-              match = re.search(r"(?m)^(\\s*)buildTypes\\s*\\{", source)
+              match = re.search(r"(?m)^(\s*)buildTypes\s*\{", source)
               if not match:
                   raise SystemExit("Could not locate android buildTypes block; refusing to patch an unknown Gradle layout.")
               indent = match.group(1)
               unit = "    "
               signing = (
-                  f"{indent}signingConfigs {{\\n"
-                  f"{indent}{unit}release {{\\n"
-                  f"{indent}{unit}{unit}storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))\\n"
-                  f"{indent}{unit}{unit}storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')\\n"
-                  f"{indent}{unit}{unit}keyAlias System.getenv('ANDROID_KEY_ALIAS')\\n"
-                  f"{indent}{unit}{unit}keyPassword System.getenv('ANDROID_KEY_PASSWORD')\\n"
-                  f"{indent}{unit}}}\\n"
-                  f"{indent}}}\\n"
+                  f"{indent}signingConfigs {{\n"
+                  f"{indent}{unit}release {{\n"
+                  f"{indent}{unit}{unit}storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))\n"
+                  f"{indent}{unit}{unit}storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')\n"
+                  f"{indent}{unit}{unit}keyAlias System.getenv('ANDROID_KEY_ALIAS')\n"
+                  f"{indent}{unit}{unit}keyPassword System.getenv('ANDROID_KEY_PASSWORD')\n"
+                  f"{indent}{unit}}}\n"
+                  f"{indent}}}\n"
               )
               source = source[:match.start()] + signing + source[match.start():]
-              build_types = re.search(r"(?m)^\\s*buildTypes\\s*\\{\\s*\\n(\\s*)release\\s*\\{", source)
+              build_types = re.search(r"(?m)^\s*buildTypes\s*\{\s*\n(\s*)release\s*\{", source)
               if not build_types:
                   raise SystemExit("Could not locate release build type; refusing to patch an unknown Gradle layout.")
               release_indent = build_types.group(1)
               insertion = build_types.end()
-              source = source[:insertion] + f"\\n{release_indent}    signingConfig signingConfigs.release" + source[insertion:]
+              source = source[:insertion] + f"\n{release_indent}    signingConfig signingConfigs.release" + source[insertion:]
               path.write_text(source)
           PY
       - name: Build signed Android App Bundle
