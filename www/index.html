@@ -824,7 +824,8 @@
     .field select:focus,
     .field input:focus {
       border-color: var(--red-primary);
-      background: #FFFFFF;
+      background: var(--card-muted);
+      color: var(--ink);
     }
 
     .toggle-leap {
@@ -1600,7 +1601,7 @@
             </div>
             <div class="field">
               <label for="lYear">Năm</label>
-              <input type="number" id="lYear" min="1900" max="2100" value="2026" />
+              <input type="number" id="lYear" min="1899" max="2100" value="2026" />
             </div>
           </div>
           <div class="toggle-leap">
@@ -1688,6 +1689,9 @@
     const TZ = 7;
     const MIN_SUPPORTED_YEAR = 1900;
     const MAX_SUPPORTED_YEAR = 2100;
+    // Lunar 1899 is needed for early Gregorian 1900; lunar 2100 may map into Gregorian 2101.
+    const MIN_LUNAR_YEAR = 1899;
+    const MAX_LUNAR_YEAR = 2100;
     const PI = Math.PI;
 
     function INT(d) {
@@ -2016,7 +2020,7 @@
       ["Giác", "Mộc Giao", "Tốt"], ["Cang", "Kim Long", "Xấu"], ["Đê", "Thổ Lạc", "Xấu"], ["Phòng", "Nhật Thố", "Tốt"],
       ["Tâm", "Nguyệt Hồ", "Xấu"], ["Vĩ", "Hỏa Hổ", "Tốt"], ["Cơ", "Thủy Báo", "Tốt"], ["Đẩu", "Mộc Giải", "Tốt"],
       ["Ngưu", "Kim Ngưu", "Xấu"], ["Nữ", "Thổ Bức", "Xấu"], ["Hư", "Nhật Thử", "Xấu"], ["Nguy", "Nguyệt Yến", "Xấu"],
-      ["Thất", "Hỏa Trư", "Tốt"], ["Bích", "Thủy Dụ", "Tốt"], ["Khuê", "Mộc Lang", "Xấu"], ["Lâu", "Kim Cẩu", "Tốt"],
+      ["Thất", "Hỏa Trư", "Tốt"], ["Bích", "Thủy Du", "Tốt"], ["Khuê", "Mộc Lang", "Xấu"], ["Lâu", "Kim Cẩu", "Tốt"],
       ["Vị", "Thổ Trĩ", "Tốt"], ["Mão", "Nhật Kê", "Xấu"], ["Tất", "Nguyệt Ô", "Tốt"], ["Chủy", "Hỏa Hầu", "Xấu"],
       ["Sâm", "Thủy Viên", "Tốt"], ["Tỉnh", "Mộc Hãn", "Tốt"], ["Quỷ", "Kim Dương", "Xấu"], ["Liễu", "Thổ Chương", "Xấu"],
       ["Tinh", "Nhật Mã", "Xấu"], ["Trương", "Nguyệt Lộc", "Tốt"], ["Dực", "Hỏa Xà", "Xấu"], ["Chẩn", "Thủy Dẫn", "Tốt"]
@@ -2149,6 +2153,19 @@
       }));
     }
 
+    function getHacThanDirection(sexagenaryDay) {
+      const day = (sexagenaryDay - 45 + 60) % 60;
+      if (day <= 5) return "Đông Bắc"; // Kỷ Dậu–Giáp Dần: 6 ngày
+      if (day <= 10) return "Đông";    // Ất Mão–Kỷ Mùi: 5 ngày
+      if (day <= 16) return "Đông Nam";
+      if (day <= 21) return "Nam";
+      if (day <= 27) return "Tây Nam";
+      if (day <= 32) return "Tây";
+      if (day <= 38) return "Tây Bắc";
+      if (day <= 43) return "Bắc";
+      return "Trên trời (không hạ phương)";
+    }
+
     function getDayInfo(dd, mm, yy) {
       const lunar = convertSolar2Lunar(dd, mm, yy, TZ);
       const jd = lunar.jd;
@@ -2248,20 +2265,9 @@
       if (LY_ANGLES.some(a => solarLongitudeCrossed(nextDaySunDeg, followingDaySunDeg, a))) tabooDays.push("Tứ Ly");
       if (TUYET_ANGLES.some(a => solarLongitudeCrossed(nextDaySunDeg, followingDaySunDeg, a))) tabooDays.push("Tứ Tuyệt");
 
-      // Hướng xuất hành Hạc Thần (chu kỳ 60 Hoa Giáp)
+      // Hướng Hạc Thần theo chu kỳ 60 Hoa Giáp, Kỷ Dậu là ngày thứ 0.
       const sexagenaryDay = (jd + 49) % 60;
-      // Chu kỳ Hạc Thần lấy Kỷ Dậu làm mốc: 44 ngày hạ phương,
-      // 16 ngày còn lại ở trên trời, không quy về một hướng mặt đất.
-      const hacThanDay = (sexagenaryDay - 45 + 60) % 60;
-      let hacThan = "Trên trời (không hạ phương)";
-      if (hacThanDay <= 4) hacThan = "Đông Bắc";
-      else if (hacThanDay <= 10) hacThan = "Đông";
-      else if (hacThanDay <= 15) hacThan = "Đông Nam";
-      else if (hacThanDay <= 21) hacThan = "Nam";
-      else if (hacThanDay <= 26) hacThan = "Tây Nam";
-      else if (hacThanDay <= 32) hacThan = "Tây";
-      else if (hacThanDay <= 37) hacThan = "Tây Bắc";
-      else if (hacThanDay <= 43) hacThan = "Bắc";
+      const hacThan = getHacThanDirection(sexagenaryDay);
 
       // Giờ Lý Thuần Phong được tính theo 6 khắc trong ngày, không phải
       // một nhãn cố định áp cho cả ngày.
@@ -2353,12 +2359,17 @@
     let monthCursor = { month: vnToday.month, year: vnToday.year };
     let lastKnownDateKey = vnToday.dateKey;
     let currentTab = "today";
+    let toastTimer = null;
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3200);
+      if (toastTimer !== null) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+        toastTimer = null;
+      }, 3200);
     }
 
     function updateClockAndRollover() {
@@ -2369,6 +2380,8 @@
       const hChi = getCurrentHourChiIndex(now.hour);
       const hCan = (firstHourCan + hChi) % 10;
       document.getElementById("clockCanChi").textContent = `Giờ ${CAN[hCan]} ${CHI[hChi]}`;
+      const previousHour = vnToday.hour;
+      vnToday.hour = now.hour;
 
       // Tự động chuyển sang ngày mới khi qua 00:00 (giờ Việt Nam)
       if (now.dateKey !== lastKnownDateKey) {
@@ -2384,6 +2397,11 @@
         }
         renderAll();
         showToast(`Đã sang ngày mới: ${now.day}/${now.month}/${now.year}`);
+      } else if (previousHour !== now.hour &&
+        selectedDate.day === vnToday.day &&
+        selectedDate.month === vnToday.month &&
+        selectedDate.year === vnToday.year) {
+        renderTodayView();
       }
     }
 
@@ -2611,7 +2629,7 @@
       const select = document.getElementById("lLeap");
       const label = document.getElementById("lLeapLabel");
       const control = select.closest(".toggle-leap");
-      const leapMonth = Number.isInteger(year) && year >= MIN_SUPPORTED_YEAR && year <= MAX_SUPPORTED_YEAR
+      const leapMonth = Number.isInteger(year) && year >= MIN_LUNAR_YEAR && year <= MAX_LUNAR_YEAR
         ? getLeapMonthForLunarYear(year, TZ)
         : 0;
       const hasLeapMonth = leapMonth === month;
@@ -2726,8 +2744,8 @@
       const y = parseInt(document.getElementById("lYear").value, 10);
       const leap = parseInt(document.getElementById("lLeap").value, 10) || 0;
       const resBox = document.getElementById("l2sResult");
-      if (!y || y < MIN_SUPPORTED_YEAR || y > MAX_SUPPORTED_YEAR) {
-        resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ ${MIN_SUPPORTED_YEAR} đến ${MAX_SUPPORTED_YEAR}.</div>`;
+      if (!y || y < MIN_LUNAR_YEAR || y > MAX_LUNAR_YEAR) {
+        resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm âm lịch từ ${MIN_LUNAR_YEAR} đến ${MAX_LUNAR_YEAR}.</div>`;
         return;
       }
       const solar = convertLunar2Solar(d, m, y, leap, TZ);
@@ -2849,7 +2867,7 @@
       { cat: "kieng", title: "Ngày Sát Chủ", badge: "Kiêng kỵ", cls: "bad",
         body: "Là ngày xung sát với gia chủ theo từng tháng Âm lịch và Địa Chi (ví dụ tháng Giêng kỵ ngày Tỵ, tháng 2 kỵ ngày Thìn, tháng 3 kỵ ngày Ngọ...). Dân gian tránh xây dựng, cưới hỏi, nhậm chức." },
       { cat: "kieng", title: "Dương Công Kỵ Nhật", badge: "Kiêng kỵ", cls: "bad",
-        body: "13 ngày đại kỵ trong năm theo cổ thư (như 13/1, 11/2, 9/3, 7/4, 5/5, 3/6, 1/7 & 29/7, 27/8, 25/9, 23/10, 21/11, 19/12 Âm lịch). Dân gian thường tránh động thổ, cưới hỏi." },
+        body: "13 ngày đại kỵ trong năm theo cổ thư (như 13/1, 11/2, 9/3, 7/4, 5/5, 3/6, 8/7 & 29/7, 27/8, 25/9, 23/10, 21/11, 19/12 Âm lịch). Dân gian thường tránh động thổ, cưới hỏi." },
 
       // Kiến thức khác
       { cat: "khac", title: "10 Thiên Can & 12 Địa Chi (Can Chi)", badge: "Cơ bản", cls: "",
