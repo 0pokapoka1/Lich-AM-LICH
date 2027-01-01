@@ -297,6 +297,34 @@ assert(/solar.year < MIN_SUPPORTED_YEAR \|\| solar.year > MAX_SUPPORTED_YEAR/.te
   'Phải chặn rõ ngày âm quy đổi ra ngoài phạm vi dương lịch ứng dụng.');
 
 
+// Đối chiếu độc lập mốc sóc và ngày đầu tháng âm năm 2027 với
+// Hong Kong Observatory Almanac 2027 (bảng ngày sóc; giờ HKO UTC+8).
+// Các thời điểm sóc trong năm này khi quy về UTC+7 vẫn cùng ngày dân lịch Việt Nam.
+const hko2027MonthStarts = [
+  [6, 2], [8, 3], [7, 4], [6, 5], [5, 6], [4, 7],
+  [2, 8], [1, 9], [30, 9], [29, 10], [28, 11], [28, 12]
+];
+for (let monthIndex = 0; monthIndex < hko2027MonthStarts.length; monthIndex++) {
+  const [day, month] = hko2027MonthStarts[monthIndex];
+  const lunar = calendar.convertSolar2Lunar(day, month, 2027, 7);
+  assert(lunar.day === 1 && lunar.month === monthIndex + 1 &&
+    lunar.year === 2027 && lunar.leap === 0,
+    'Ngày đầu tháng âm 2027 không khớp bảng sóc HKO tại ' + day + '/' + month + '/2027.');
+}
+// Kiểm tra cả ngày liền trước để bắt lỗi lệch ranh giới mùng 1.
+for (let monthIndex = 0; monthIndex < hko2027MonthStarts.length; monthIndex++) {
+  const [day, month] = hko2027MonthStarts[monthIndex];
+  const previous = new Date(Date.UTC(2027, month - 1, day - 1));
+  const lunar = calendar.convertSolar2Lunar(
+    previous.getUTCDate(), previous.getUTCMonth() + 1, previous.getUTCFullYear(), 7
+  );
+  const expectedMonth = monthIndex === 0 ? 12 : monthIndex;
+  const expectedYear = monthIndex === 0 ? 2026 : 2027;
+  assert(lunar.day >= 29 && lunar.day <= 30 &&
+    lunar.month === expectedMonth && lunar.year === expectedYear && lunar.leap === 0,
+    'Ngày trước mùng 1 tháng âm 2027 bị gán sai tại mốc ' + day + '/' + month + '/2027.');
+}
+
 // Kiểm thử khứ hồi toàn bộ ngày dương lịch trong phạm vi 1900–2100.
 let solarRoundTrips = 0;
 for (let year = 1900; year <= 2100; year++) {
