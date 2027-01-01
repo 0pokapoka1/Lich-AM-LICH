@@ -1,3 +1,13 @@
+    .taboo-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3px 8px;
+      min-height: 18px;
+      margin: 0 0 3px;
+    }
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -331,20 +341,18 @@
 
     .weekday {
       position: relative;
-      width: 100%;
-      min-height: 30px;
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: center;
-      margin: 0;
-      color: var(--ink);
       font-family: var(--font-serif);
       font-size: 20px;
       font-weight: 700;
-      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 2px;
+      min-height: 30px;
     }
-    .weekday.sunday { color: var(--red-primary); }
 
+    .weekday.sunday { color: var(--red-primary); }
     .weekday-holiday {
       position: absolute;
       left: 0;
@@ -359,41 +367,15 @@
       color: var(--red-primary);
     }
 
-    .date-number-stage {
-      width: 100%;
-      height: 104px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: visible;
-    }
     .solar-day-big {
-      display: block;
-      height: 1em;
-      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 0.95;
       color: var(--red-primary);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 88px;
-      font-style: normal;
-      font-weight: 700;
-      font-variant-numeric: lining-nums tabular-nums;
-      font-feature-settings: "lnum" 1, "tnum" 1;
-      line-height: 1;
-      letter-spacing: 0;
-      text-align: center;
-      white-space: nowrap;
+      letter-spacing: -2px;
+      margin: 4px 0 8px;
       user-select: none;
-    }
-
-    .taboo-wrap {
-      width: 100%;
-      min-height: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 3px 8px;
-      margin: 18px 0 0;
     }
 
     .holiday-banner {
@@ -1274,8 +1256,17 @@
     .bloc-body { padding: 10px 12px 9px; }
     .weekday { font-size: 17px; min-height: 25px; }
     .weekday-holiday { font-size: 11px; max-width: 40%; }
-    .date-number-stage { height: 88px; }
-    .solar-day-big { font-size: 76px; }
+    .solar-day-big {
+      font-family: var(--font-serif);
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 0.95;
+      color: var(--red-primary);
+      letter-spacing: -2px;
+      margin: 4px 0 8px;
+      user-select: none;
+    }
+
     .holiday-banner { font-size: 12px; padding: 3px 10px; margin-bottom: 6px; }
     .day-badge { font-size: 12px; margin-bottom: 6px; }
     .quote-box { min-height: 42px; font-size: 13px; line-height: 1.4; padding: 6px 8px 0; }
@@ -1307,8 +1298,7 @@
     @media (max-width: 360px) {
       .content { padding-left: 9px; padding-right: 9px; }
       .bloc-month-label { font-size: 14px; }
-      .date-number-stage { height: 82px; }
-      .solar-day-big { font-size: 70px; }
+      .solar-day-big { font-size: 68px; }
       .section-card { padding: 9px 10px; }
       .info-value { font-size: 13px; }
     }
@@ -1360,9 +1350,7 @@
               <span id="weekdayText">Thứ Sáu</span>
               <span class="weekday-holiday" id="weekdayHoliday"></span>
             </div>
-            <div class="date-number-stage">
-              <span class="solar-day-big" id="solarDayBig">1</span>
-            </div>
+            <div class="solar-day-big" id="solarDayBig">1</div>
             <div class="taboo-wrap" id="tabooWrap"></div>
             <div id="dayBadgeWrap"></div>
             <div class="quote-box" id="quoteText"></div>
