@@ -169,7 +169,11 @@
       justify-content: center;
       gap: 3px 8px;
       min-height: 18px;
-      margin: 9px 0 3px;
+      margin: 0 0 3px;
+    }
+
+    .taboo-wrap.has-taboo {
+      margin-top: 9px;
     }
 
     .taboo-badge {
@@ -2450,6 +2454,7 @@
       document.getElementById("solarDayBig").textContent = info.dd;
 
       const tabooWrap = document.getElementById("tabooWrap");
+      tabooWrap.classList.toggle("has-taboo", info.tabooDays.length > 0);
       tabooWrap.innerHTML = info.tabooDays.length
         ? info.tabooDays.map((t) => `<span class="taboo-badge">${t}</span>`).join("")
         : "";
