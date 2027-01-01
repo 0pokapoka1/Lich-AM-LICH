@@ -1444,8 +1444,10 @@
                 <div class="info-label">Giờ xuất hành theo Lý Thuần Phong</div>
                 <div class="muted-note">Chia 6 khắc, mỗi khắc ứng với hai giờ địa chi. Kết quả là quan niệm chọn giờ dân gian.</div>
                 <div class="info-grid" id="lyThuanPhongHoursGrid"></div>
-                <div class="info-label" style="margin-top:10px;">Lượt trở về</div>
-                <div class="muted-note">Các sách và bảng đang dùng chưa cung cấp một phép tính riêng, thống nhất cho giờ hoặc hướng trở về. Ứng dụng không tự suy diễn hướng trở về từ hướng xuất hành; có thể tra giờ trong ngày và điều kiện hành trình thực tế.</div>
+                <div class="info-label" style="margin-top:10px;">Giờ hoàn trình (cung Dao / Hoàn)</div>
+                <div class="info-value" id="returnHoursValue">--</div>
+                <div class="muted-note">Theo khẩu quyết “Đạo viễn kỷ thời thông đạt / Lộ dao hà nhật hoàn trình”, hai cung Dao và Hoàn nằm trong nhóm giờ Hoàng Đạo. Đây là cách tra giờ dân gian, không phải dự báo an toàn cho chuyến đi.</div>
+                <div class="muted-note" style="margin-top:6px;">Không có hướng trở về riêng trong bảng này; không tự suy ra hướng từ hướng xuất hành.</div>
               </div>
             </div>
           </section>
@@ -1832,6 +1834,10 @@
       "07:00–09:00", "09:00–11:00", "11:00–13:00", "13:00–15:00",
       "15:00–17:00", "17:00–19:00", "19:00–21:00", "21:00–23:00"
     ];
+    // Khẩu quyết giờ Hoàng Đạo: Đạo–Viễn–Kỷ–Thời–Thông–Đạt–Lộ–Dao–Hà–Nhật–Hoàn–Trình.
+    // Vị trí khởi chữ Đạo theo địa chi ngày; khớp sáu giờ Hoàng Đạo hiện có.
+    const HOUR_START_BY_DAY_CHI = [8,10,0,2,4,6,8,10,0,2,4,6];
+    const HOUR_MNEMONICS = ["Đạo","Viễn","Kỷ","Thời","Thông","Đạt","Lộ","Dao","Hà","Nhật","Hoàn","Trình"];
 
     const TIET_KHI = [
       "Xuân phân", "Thanh minh", "Cốc vũ", "Lập hạ", "Tiểu mãn", "Mang chủng",
@@ -2124,11 +2130,13 @@
       const firstHourCanIdx = ((jd - 1) * 2) % 10;
       const goodHours = [];
       const badHours = [];
+      const firstMnemonicHour = HOUR_START_BY_DAY_CHI[dayChiIdx];
       for (let hIdx = 0; hIdx < 12; hIdx++) {
         const entry = {
           idx: hIdx,
           name: `${CAN[(firstHourCanIdx + hIdx) % 10]} ${CHI[hIdx]}`,
-          range: HOUR_RANGES[hIdx]
+          range: HOUR_RANGES[hIdx],
+          mnemonic: HOUR_MNEMONICS[(hIdx - firstMnemonicHour + 12) % 12]
         };
         if (goodHourSet.has(hIdx)) goodHours.push(entry);
         else badHours.push(entry);
@@ -2181,6 +2189,7 @@
       // Giờ Lý Thuần Phong được tính theo 6 khắc trong ngày, không phải
       // một nhãn cố định áp cho cả ngày.
       const lyThuanPhongHours = getLyThuanPhongHours(lunar);
+      const returnHours = goodHours.filter(h => h.mnemonic === "Dao" || h.mnemonic === "Hoàn");
       const pengZu = `${PENG_ZU_CAN[dayCanIdx]} ${PENG_ZU_CHI[dayChiIdx]}`;
       const lucHop = findPairMate(LUC_HOP_PAIRS, dayChi);
       const tuongHai = findPairMate(TUONG_HAI_PAIRS, dayChi);
@@ -2204,6 +2213,7 @@
         advice: TRUC_ADVICE[truc],
         goodHours,
         badHours,
+        returnHours,
         goodStars,
         badStars,
         tuoiXung,
@@ -2373,7 +2383,7 @@
       hoursGrid.innerHTML = info.goodHours.map((h) => `
         <div class="hour-chip ${h.idx === curHourChi ? "current" : ""}">
           <span class="hour-name">${h.name}${h.idx === curHourChi ? " · Hiện tại" : ""}</span>
-          <span class="hour-range">${h.range}</span>
+          <span class="hour-range">${h.range} · ${h.mnemonic}</span>
         </div>
       `).join("");
 
@@ -2388,6 +2398,7 @@
       document.getElementById("hacThanValue").textContent = info.hacThan;
       document.getElementById("detailHyThanValue").textContent = info.hyThan;
       document.getElementById("detailTaiThanValue").textContent = info.taiThan;
+      document.getElementById("returnHoursValue").textContent = info.returnHours.map(h => `${h.name} (${h.range})`).join(" · ") || "Không có giờ Dao / Hoàn trong bảng giờ của ngày.";
       document.getElementById("tabooDetailValue").textContent = info.tabooDays.length ? info.tabooDays.join(" · ") : "Không trùng các ngày kỵ đang được tính trong ứng dụng.";
       document.getElementById("pengZuValue").textContent = info.pengZu;
       document.getElementById("relationTamHop").textContent = info.tuoiHop;
