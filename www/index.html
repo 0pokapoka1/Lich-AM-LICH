@@ -507,6 +507,80 @@
       gap: 8px;
     }
 
+    /* Thu gọn riêng các ô thông tin và giờ ở màn hình ngày */
+    .day-info-compact .info-grid {
+      gap: 5px 8px;
+    }
+
+    .day-info-compact .info-item {
+      padding: 5px 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .day-info-compact .info-label {
+      margin: 0;
+      flex: 0 1 auto;
+    }
+
+    .day-info-compact .info-value {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .day-hours-compact .hours-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .day-hours-compact .hour-chip {
+      padding: 5px 6px;
+      min-width: 0;
+    }
+
+    .day-hours-compact .hour-name {
+      font-size: 13px;
+    }
+
+    .day-hours-compact .hour-range {
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .bad-hours-main .muted-note {
+      margin: 0 0 7px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 360px) {
+      .day-info-compact .info-item {
+        padding: 4px 6px;
+        gap: 4px;
+      }
+      .day-info-compact .info-label {
+        font-size: 10px;
+      }
+      .day-info-compact .info-value {
+        font-size: 12px;
+      }
+      .day-hours-compact .hours-grid {
+        gap: 5px;
+      }
+      .day-hours-compact .hour-chip {
+        padding: 5px 4px;
+      }
+      .day-hours-compact .hour-name {
+        font-size: 12px;
+      }
+      .day-hours-compact .hour-range {
+        font-size: 10px;
+      }
+    }
+
     .hour-chip {
       background: var(--good-bg);
       border: 1px solid rgba(31, 111, 67, 0.22);
@@ -1282,7 +1356,7 @@
         </article>
 
         <!-- Thông tin Vạn Sự -->
-        <section class="section-card">
+        <section class="section-card day-info-compact">
           <h2 class="section-title">
             <span>Thông tin trong ngày</span>
           </h2>
@@ -1311,7 +1385,7 @@
         </section>
 
         <!-- Giờ Hoàng Đạo -->
-        <section class="section-card">
+        <section class="section-card day-hours-compact">
           <h2 class="section-title">
             <span>Giờ Hoàng Đạo</span>
             <span style="font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--good);">6 khung giờ tốt</span>
@@ -1331,6 +1405,16 @@
             <div class="advice-text" id="shouldAvoidText">--</div>
           </div>
         </section>
+
+        <!-- Giờ Hắc Đạo: hiển thị trực tiếp dưới phần việc nên làm/kiêng -->
+          <section class="section-card day-hours-compact bad-hours-main">
+            <h2 class="section-title">
+              <span>Giờ Hắc Đạo</span>
+              <span style="margin-left:8px;font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--ink-muted);">· 6 khung giờ nên tránh</span>
+            </h2>
+            <p class="muted-note">Sáu khung giờ dưới đây được xếp là giờ Hắc Đạo theo phép tính của lịch dân gian. Nếu có thể, tránh chọn chúng để bắt đầu việc trọng đại; các sinh hoạt thường ngày vẫn diễn ra bình thường. Giờ tốt/xấu không thay thế yêu cầu an toàn, giờ làm việc hay lịch hẹn thực tế.</p>
+            <div class="hours-grid" id="badHoursGrid"></div>
+          </section>
 
         <!-- Nút mở rộng xem đầy đủ sao & thông tin -->
         <button class="expand-btn" id="expandDetailsBtn" type="button" aria-expanded="false">
@@ -1420,15 +1504,7 @@
             </div>
           </section>
 
-          <section class="section-card">
-            <h2 class="section-title">
-              <span>Giờ Hắc Đạo</span>
-              <span style="margin-left:8px;font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--ink-muted);">· 6 khung giờ nên tránh</span>
-              <span style="font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--ink-muted);">6 khung giờ nên tránh</span>
-            </h2>
-            <p class="muted-note">Sáu khung giờ dưới đây được xếp là giờ Hắc Đạo theo phép tính của lịch dân gian. Nếu có thể, tránh chọn chúng để bắt đầu việc trọng đại; các sinh hoạt thường ngày vẫn diễn ra bình thường. Giờ tốt/xấu không thay thế yêu cầu an toàn, giờ làm việc hay lịch hẹn thực tế.</p>
-            <div class="hours-grid" id="badHoursGrid"></div>
-          </section>
+
         </div>
       </section>
 
