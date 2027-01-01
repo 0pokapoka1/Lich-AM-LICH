@@ -163,23 +163,29 @@
       transform: scale(0.95);
     }
 
-    .taboo-wrap {
+    .lunar-date-line {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 3px 8px;
-      margin: -5px 0 8px;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .taboo-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .taboo-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0;
+      display: inline;
       font-size: 11px;
       font-weight: 600;
       color: var(--bad);
-      background: transparent;
-      border: 0;
+      white-space: nowrap;
     }
 
     .brand {
@@ -1324,14 +1330,16 @@
             <div class="weekday"><span id="weekdayText">Thứ Sáu</span><span class="weekday-holiday" id="weekdayHoliday"></span></div>
             <div class="solar-day-big" id="solarDayBig">1</div>
             <div id="dayBadgeWrap"></div>
-            <div class="taboo-wrap" id="tabooWrap"></div>
             <div class="quote-box" id="quoteText"></div>
           </div>
 
           <div class="lunar-strip">
             <div class="lunar-date-box">
               <div class="lunar-caption">Âm lịch</div>
-              <div class="lunar-main" id="lunarMain">-- / --</div>
+              <div class="lunar-date-line">
+                <div class="lunar-main" id="lunarMain">-- / --</div>
+                <div class="taboo-wrap" id="tabooWrap"></div>
+              </div>
               <div class="lunar-sub" id="lunarYearText">Năm --</div>
             </div>
             <div class="canchi-box" id="canChiSummary"></div>
@@ -2422,7 +2430,7 @@
 
       const tabooWrap = document.getElementById("tabooWrap");
       tabooWrap.innerHTML = info.tabooDays.length
-        ? info.tabooDays.map((t) => `<span class="taboo-badge">⚠ ${t}</span>`).join("")
+        ? info.tabooDays.map((t, i) => `<span class="taboo-badge">${i ? " · " : "· "}${t}</span>`).join("")
         : "";
 
       document.getElementById("quoteText").textContent = info.quote;
