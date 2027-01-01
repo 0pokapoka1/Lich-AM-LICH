@@ -1611,6 +1611,7 @@
             </select>
           </div>
           <button class="btn-primary" id="btnL2S">Xem ngày Dương lịch</button>
+          <p class="muted-note" style="margin-top:8px;">Phạm vi ngày dương lịch hỗ trợ: 1900–2100. Vì ngày âm và dương không trùng đầu năm, một số ngày ở năm âm lịch 1899 hoặc 2100 có thể nằm ngoài phạm vi quy đổi.</p>
           <div id="l2sResult"></div>
         </section>
       </section>
@@ -2407,11 +2408,11 @@
 
     function checkRolloverOnReturn() {
       const now = getVietnamNow();
+      const wasViewingToday =
+        selectedDate.day === vnToday.day &&
+        selectedDate.month === vnToday.month &&
+        selectedDate.year === vnToday.year;
       if (now.dateKey !== lastKnownDateKey) {
-        const wasViewingToday =
-          selectedDate.day === vnToday.day &&
-          selectedDate.month === vnToday.month &&
-          selectedDate.year === vnToday.year;
         lastKnownDateKey = now.dateKey;
         vnToday = now;
         if (wasViewingToday) {
@@ -2420,6 +2421,10 @@
         }
         renderAll();
         showToast(`Chào ngày mới ${now.day}/${now.month}/${now.year}`);
+      } else {
+        const hourChanged = vnToday.hour !== now.hour;
+        vnToday = now;
+        if (hourChanged && wasViewingToday) renderTodayView();
       }
     }
 
@@ -2751,6 +2756,10 @@
       const solar = convertLunar2Solar(d, m, y, leap, TZ);
       if (!solar) {
         resBox.innerHTML = `<div class="error-msg">Ngày Âm lịch này không tồn tại (hãy kiểm tra lại tháng nhuận hoặc ngày 29/30).</div>`;
+        return;
+      }
+      if (solar.year < MIN_SUPPORTED_YEAR || solar.year > MAX_SUPPORTED_YEAR) {
+        resBox.innerHTML = `<div class="error-msg">Ngày này quy đổi ra năm dương lịch ${solar.year}, ngoài phạm vi ứng dụng hỗ trợ (${MIN_SUPPORTED_YEAR}–${MAX_SUPPORTED_YEAR}).</div>`;
         return;
       }
       const info = getDayInfo(solar.day, solar.month, solar.year);
