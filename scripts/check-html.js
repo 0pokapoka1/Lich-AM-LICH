@@ -44,6 +44,29 @@ assert(/const MIN_SUPPORTED_YEAR = 1900;/.test(html) && /const MAX_SUPPORTED_YEA
   'Thiếu khai báo phạm vi năm hỗ trợ 1900–2100.');
 assert(/const TUONG_HINH_GROUPS = \[\["Tý","Mão"\].*?\["Dậu"\].*?\["Hợi"\]\]/s.test(html),
   'Bảng tương hình phải có đủ tự hình Thìn, Ngọ, Dậu, Hợi.');
+const punishmentMatch = html.match(/const TUONG_HINH_GROUPS = (\[[^\n]+\]);/);
+const punishmentGroups = punishmentMatch ? JSON.parse(punishmentMatch[1]) : [];
+function punishmentFor(chi) {
+  const group = punishmentGroups.find((items) => items.includes(chi));
+  return group ? (group.filter((item) => item !== chi).join(', ') || 'Tự hình') : 'Không có';
+}
+for (const chi of ['Thìn', 'Ngọ', 'Dậu', 'Hợi']) {
+  assert(punishmentFor(chi) === 'Tự hình', \`Chi \${chi} phải được nhận diện là tự hình.\`);
+}
+const ratingMatch = html.match(/const TRUC_RATINGS = \{([\s\S]*?)\};/);
+const ratings = ratingMatch ? Object.fromEntries([...ratingMatch[1].matchAll(/"([^"]+)"\s*:\s*"([^"]+)"/g)].map((m) => [m[1], m[2]])) : {};
+assert(Object.keys(ratings).length === 12, 'Bảng phân loại phải có đủ 12 Trực.');
+assert(['Kiến', 'Mãn', 'Bình', 'Định', 'Thành', 'Khai'].every((name) => ratings[name] === 'Tốt'),
+  'Phân loại nhóm Trực tốt không đúng bảng đã chọn.');
+assert(['Trừ', 'Chấp', 'Thu'].every((name) => ratings[name] === 'Bình'),
+  'Phân loại nhóm Trực bình không đúng bảng đã chọn.');
+assert(['Phá', 'Nguy', 'Bế'].every((name) => ratings[name] === 'Xấu'),
+  'Phân loại nhóm Trực xấu không đúng bảng đã chọn.');
+const taiThanMatch = html.match(/const TAI_THAN = (\[[^\n]+\]);/);
+const taiThan = taiThanMatch ? JSON.parse(taiThanMatch[1]) : [];
+assert(taiThan.length === 10 && taiThan[0] === 'Đông Bắc' && taiThan[2] === 'Tây Nam' &&
+  taiThan[4] === 'Chính Bắc' && taiThan[6] === 'Chính Đông' && taiThan[8] === 'Chính Nam',
+  'Bảng Tài Thần không khớp quy ước Ngọc Hạp đã công bố.');
 assert(/badge:\s*TRUC_RATINGS\[t\]/.test(html),
   'Cẩm nang 12 Trực không dùng chung bảng TRUC_RATINGS.');
 assert(/"24-12": "Đêm vọng Giáng sinh"/.test(html) && /"25-12": "Đại lễ Giáng sinh"/.test(html),
