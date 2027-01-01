@@ -1971,8 +1971,8 @@
       }
 
       // Sao tốt / xấu
-      const goodStars = pickStars(GOOD_STARS_POOL, jd + lunar.month, 4);
-      const badStars = pickStars(BAD_STARS_POOL, jd * 2 + lunar.month, 3);
+      const goodStars = pickStars();
+      const badStars = pickStars();
 
       // Tuổi xung (Lục xung với chi ngày)
       const clashChiIdx = (dayChiIdx + 6) % 12;
