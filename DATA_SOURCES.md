@@ -26,9 +26,19 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 - Hạc Thần, Hỷ Thần, Tài Thần: phương vị theo bảng dân gian; không phải chỉ dẫn an toàn thực tế.
 - Tam Nương, Nguyệt Kỵ, Dương Công kỵ nhật, Sát Chủ và Bành Tổ bách kỵ: quy tắc lịch dân gian, cần ghi rõ trường phái/bản lịch khi có dị bản.
 
-## 4. Giới hạn cần giữ minh bạch
+## 4. Bảng sao Ngọc Hạp đã nhập
 
-- Danh sách cát tinh/hung tinh đầy đủ của hệ *Ngọc Hạp Thông Thư* chưa được nhập thành bảng tính đã đối chiếu từng ô với bản scan gốc. Ứng dụng chỉ hiển thị Thần ngày Hoàng/Hắc Đạo trong phần sao hiện có; không giả lập danh sách 62 sao.
+Ứng dụng đã nhập bảng 13 cát tinh và 18 hung tinh theo tháng âm / địa chi ngày, cùng Trùng Tang và Trùng Phục theo Can ngày, từ *Một trăm điều nên biết về phong tục Việt Nam*, Điều 105 (NXB Văn hóa dân tộc, 2001). Nội dung này đối chiếu với truyền thống sách Ngọc Hạp; đây là nguồn biên khảo thứ cấp, không thay thế việc đối chiếu toàn bộ từng trang Hán Nôm.
+
+Bản scan gốc để tiếp tục kiểm tra:
+- [Ngọc hạp toản yếu thông dụng, Hà Nội 1926 — Thư viện Quốc gia](https://lib.nomfoundation.org/collection/1/volume/1047/).
+- [Tăng bổ tuyển trạch thông thư quảng ngọc hạp ký, 1920 — Thư viện Quốc gia](https://lib.nomfoundation.org/collection/1/volume/577/).
+
+Bảng ngày Dương Công tháng 7 có dị bản: Điều 105 của sách năm 2001 ghi ngày 8 và 29; một số bản lịch và khảo cứu khác ghi ngày 2 và 29. Ứng dụng hiện chọn bản Điều 105, ghi rõ phiên bản nguồn ngay trong tên cảnh báo, không coi đây là quy tắc duy nhất.
+
+## 5. Giới hạn cần giữ minh bạch
+
+- Bảng sao đã được nhập theo nguồn nêu trên, nhưng cần tiếp tục so từng ô với bản scan gốc 1920/1926 để phát hiện lỗi chép và dị bản. Không tuyên bố đây là toàn bộ mọi hệ thần sát của mọi trường phái.
 - Chưa có căn cứ đủ chắc để tạo quy tắc riêng cho hướng/giờ trở về. Ứng dụng không tự suy ra điều này từ hướng xuất hành.
 - Quan hệ địa chi như lục hợp, tam hợp, xung, hình, hại, phá là quan hệ trong hệ Can Chi; không phải phán quyết về cá nhân.
 - Các kết quả ngày tốt/xấu là tư liệu tập tục chọn ngày, không chứng minh khả năng dự báo may rủi và không thay thế đánh giá thực tế, y tế, pháp lý hay an toàn.
