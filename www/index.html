@@ -1441,8 +1441,8 @@
                 <div class="muted-note">Hạc Thần là thần sát phương vị trong lịch chọn ngày, không phải dự báo rủi ro thực tế. Nếu không tiện đổi hướng, không cần vì vậy mà hủy chuyến đi.</div>
               </div>
               <div class="info-item full">
-                <div class="info-label">Giờ xuất hành theo Lý Thuần Phong</div>
-                <div class="muted-note">Chia 6 khắc, mỗi khắc ứng với hai giờ địa chi. Kết quả là quan niệm chọn giờ dân gian.</div>
+                <div class="info-label">Giờ xuất hành theo Lục Nhâm thời khóa (thường gọi Lý Thuần Phong)</div>
+                <div class="muted-note">Chia 6 khắc, mỗi khắc ứng với hai giờ địa chi. Thứ tự dùng ở đây là Đại An → Lưu Niên → Tốc Hỷ → Xích Khẩu → Tiểu Cát → Tuyệt Lộ. Tên gọi Lý Thuần Phong là cách gọi lưu truyền, chưa xác nhận được tác giả lịch sử.</div>
                 <div class="info-grid" id="lyThuanPhongHoursGrid"></div>
                 <div class="info-label" style="margin-top:10px;">Giờ hoàn trình (cung Dao / Hoàn)</div>
                 <div class="info-value" id="returnHoursValue">--</div>
@@ -2081,10 +2081,12 @@
         { label: "Thìn / Tuất", hours: [4,10] },
         { label: "Tỵ / Hợi", hours: [5,11] }
       ];
-      const names = {1:"Đại An",2:"Tốc Hỷ",3:"Lưu Niên",4:"Xích Khẩu",5:"Tiểu Cát",0:"Tuyệt Lộ"};
+      // Thứ tự theo bảng Lục Nhâm thời khóa trong Ngọc Hạp Ký:
+      // Đại An → Lưu Niên → Tốc Hỷ → Xích Khẩu → Tiểu Cát → Tuyệt Lộ.
+      const names = {0:"Đại An",1:"Lưu Niên",2:"Tốc Hỷ",3:"Xích Khẩu",4:"Tiểu Cát",5:"Tuyệt Lộ (Không Vong)"};
       return groups.map((g,i) => ({
         label:g.label,
-        result:names[((lunar.day+lunar.month+i-1+6)%6)]
+        result:names[((lunar.day+lunar.month+i-2+12)%6)]
       }));
     }
 
