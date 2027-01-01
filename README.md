@@ -10,7 +10,7 @@ Dự án đóng gói giao diện HTML hiện có thành ứng dụng di động 
 ## Chạy trên máy
 
 ```bash
-npm install
+npm ci
 npm run build
 npx cap add android
 npx cap add ios
