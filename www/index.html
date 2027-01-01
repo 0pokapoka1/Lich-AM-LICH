@@ -1,22 +1,3 @@
-    /* Keep the taboo-label slot in the layout on every date.
-       Empty dates retain exactly the same spacing as dates with taboo labels. */
-    .taboo-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 3px 8px;
-      height: 18px;
-      min-height: 18px;
-      flex: 0 0 18px;
-      margin: 0 0 3px;
-      pointer-events: none;
-    }
-
-    #dayBadgeWrap {
-      position: relative;
-    }
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -56,6 +37,24 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --font-serif: Arial, Helvetica, sans-serif;
       --font-sans: Arial, Helvetica, sans-serif;
+    }
+
+    /* Reserve identical vertical space for taboo labels on every date. */
+    .taboo-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3px 8px;
+      height: 18px;
+      min-height: 18px;
+      flex: 0 0 18px;
+      margin: 0 0 3px;
+      pointer-events: none;
+    }
+
+    #dayBadgeWrap {
+      position: relative;
     }
 
     * {
