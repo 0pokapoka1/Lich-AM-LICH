@@ -2116,13 +2116,15 @@
       const tietIdx = Math.floor(sunDeg / 15) % 24;
       const tietKhi = TIET_KHI[tietIdx];
       const solarMonthOffset = Math.floor(((sunDeg - 315 + 360) % 360) / 30);
-      const monthChiIdx = (solarMonthOffset + 2) % 12;
-      const solarYearCanIdx = sunDeg < 315 ? (yy + 5) % 10 : (yy + 6) % 10;
-      const monthCanIdx = ((solarYearCanIdx % 5) * 2 + 2 + solarMonthOffset) % 10;
-      const monthCanChi = `${CAN[monthCanIdx]} ${CHI[monthChiIdx]}`;
+      const solarMonthChiIdx = (solarMonthOffset + 2) % 12;
 
-      // 12 Trực tính theo nguyệt kiến của tiết khí hiện hành.
-      const trucIdx = (dayChiIdx - monthChiIdx + 12) % 12;
+      // Can Chi tháng trên lịch âm đi theo tháng âm; không đồng nhất với tháng Bát Tự.
+      const lunarMonthChiIdx = (lunar.month + 1) % 12;
+      const lunarMonthCanIdx = (lunar.year * 12 + lunar.month + 3) % 10;
+      const monthCanChi = `${CAN[lunarMonthCanIdx]} ${CHI[lunarMonthChiIdx]}`;
+
+      // 12 Trực lại tính theo nguyệt kiến của tiết khí hiện hành.
+      const trucIdx = (dayChiIdx - solarMonthChiIdx + 12) % 12;
       const truc = TRUC_LIST[trucIdx];
 
       // Giờ Hoàng Đạo & Hắc Đạo
