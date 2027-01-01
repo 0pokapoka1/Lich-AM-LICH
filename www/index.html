@@ -2610,18 +2610,19 @@
       const month = parseInt(document.getElementById("lMonth").value, 10);
       const select = document.getElementById("lLeap");
       const label = document.getElementById("lLeapLabel");
+      const control = select.closest(".toggle-leap");
       const leapMonth = Number.isInteger(year) && year >= MIN_SUPPORTED_YEAR && year <= MAX_SUPPORTED_YEAR
         ? getLeapMonthForLunarYear(year, TZ)
         : 0;
       const hasLeapMonth = leapMonth === month;
-      select.innerHTML = hasLeapMonth
-        ? '<option value="0">Tháng thường</option><option value="1">Tháng nhuận</option>'
-        : '<option value="0">Tháng thường</option>';
-      select.disabled = !hasLeapMonth;
-      label.textContent = hasLeapMonth
-        ? `Tháng ${month} có tháng nhuận`
-        : "Loại tháng (năm này không nhuận tháng đang chọn)";
-      if (!hasLeapMonth) select.value = "0";
+      control.hidden = !hasLeapMonth;
+      if (!hasLeapMonth) {
+        select.value = "0";
+        return;
+      }
+      select.innerHTML = '<option value="0">Tháng thường</option><option value="1">Tháng nhuận</option>';
+      select.disabled = false;
+      label.textContent = `Tháng ${month} có tháng nhuận`;
     }
 
     /* =====================================================================
