@@ -1944,56 +1944,55 @@
       "Kiến":"Tốt","Trừ":"Bình","Mãn":"Tốt","Bình":"Tốt","Định":"Tốt","Chấp":"Bình",
       "Phá":"Xấu","Nguy":"Xấu","Thành":"Tốt","Thu":"Bình","Khai":"Tốt","Bế":"Xấu"
     };
-    // Danh mục việc nên/kỵ theo Thập Nhị Trực, tổng hợp từ các mục việc trong Thông thư.
-    // Các sách chọn ngày có dị bản; đây là gợi ý theo trực, không thay thế việc xét sao và ngày cụ thể.
+    // Việc nên làm và kiêng kỵ theo cách luận Thập Nhị Trực phổ biến trong lịch vạn sự Việt Nam.
     const TRUC_ADVICE = {
       "Kiến": {
-        do: "Gặp gỡ, hội họp, thăm hỏi; xuất hành, đi công tác; cầu danh, cầu phúc; nhận chức hoặc bắt đầu nhiệm vụ; giao dịch, lập kế hoạch, ký kết việc thông thường; sửa sang, xây dựng một số hạng mục khi có cát thần hỗ trợ; trồng trọt, chăn nuôi theo mùa.",
-        avoid: "Cưới hỏi, kết hôn; mở kho, xuất kho lớn; đào giếng, đào móng, động thổ và khởi công nền móng; an táng, cải táng; phá dỡ nhà cửa. Riêng việc xây sửa cần phân biệt sửa chữa nhỏ với động thổ, không xem Trực Kiến là ngày tốt cho mọi loại công trình."
+        do: "Xuất hành, đi xa; gặp gỡ, hội họp; khai trương, mở cửa hàng; cầu tài, giao dịch; nhận chức, bắt đầu công việc mới; trồng trọt, chăn nuôi.",
+        avoid: "Động thổ, đào móng, đào giếng, khai mương; an táng, cải táng; phá dỡ nhà cửa. Đặc biệt tránh khởi công đào xới nền đất."
       },
       "Trừ": {
-        do: "Dọn dẹp nhà cửa, quét tước, vệ sinh nơi ở; tẩy uế, giải trừ, loại bỏ đồ cũ; tắm gội, cắt tóc, chỉnh trang diện mạo; khám chữa bệnh theo quan niệm lịch cổ; cúng tế, cầu an; xử lý việc tồn đọng; gặp gỡ, thăm hỏi; nhận nhiệm vụ hoặc giải quyết công việc cần loại bỏ trở ngại.",
-        avoid: "Cưới hỏi, đính hôn; khai trương, mở cửa hàng; nhập trạch, chuyển nhà; xuất hành xa. Một số Thông thư ghi Trừ là ngày tốt, ít việc kiêng, vì vậy các việc lớn cần đối chiếu thêm ngày cụ thể thay vì áp dụng cấm tuyệt đối."
+        do: "Dọn dẹp nhà cửa, vệ sinh nơi ở; tẩy uế, trừ bỏ điều cũ; thanh lý đồ đạc; cắt tóc, tắm gội; khám chữa bệnh, dùng thuốc; cúng tế, giải trừ việc tồn đọng.",
+        avoid: "Cưới hỏi, đính hôn; khai trương, mở cửa hàng; ký kết hoặc khởi sự việc kinh doanh lớn; xuất hành xa."
       },
       "Mãn": {
-        do: "Cúng tế, lễ bái, cầu phúc, cầu tự; mở kho, nhập kho, xuất hàng; thu nhận tài sản, cầu tài, thu tiền; mua bán, giao dịch, lập khế ước; khai trương, mở rộng hoạt động kinh doanh theo một số lịch; sửa chữa nhà cửa, kho tàng; bổ tường, lấp hang hốc; tổ chức tiệc, hội họp, ban thưởng và việc mừng.",
-        avoid: "Nhậm chức, nhận nhiệm vụ mới; kiện tụng, tranh chấp; an táng; uống thuốc theo kiêng kỵ lịch cổ; một số lịch kiêng cưới hỏi, nhập trạch, trồng trọt hoặc việc cần khởi đầu bền vững. Không nên gộp mọi hoạt động kinh doanh vào nhóm kỵ vì nhiều nguồn ghi Mãn hợp giao dịch, nạp tài và mở kho."
+        do: "Cúng tế, lễ bái, cầu phúc; cầu tài, cầu lộc; khai trương, mở rộng kinh doanh; mở kho, nhập kho; mua bán, giao dịch, thu nhận tài sản; tổ chức tiệc mừng, hội họp.",
+        avoid: "Nhậm chức, nhận nhiệm vụ mới; kiện tụng, tranh chấp; an táng. Tránh những việc dễ dẫn đến quá mức, khó kiểm soát."
       },
       "Bình": {
-        do: "Sửa chữa, trang trí tường vách; trát tường, vá tường; san nền, sửa đường, làm phẳng lối đi; dọn dẹp và chỉnh trang nhà cửa; cúng tế; xử lý công việc thường nhật; gặp gỡ, trao đổi và hòa giải. Một số cổ thư đánh giá Bình là ngày tốt, nên có thể xét thêm các việc khác khi ngày có cát thần phù hợp.",
-        avoid: "Đào giếng, đào mương, khơi thông kênh rãnh; trồng trọt hoặc gieo giống theo một số phép; cưới hỏi, xuất hành, khai trương và an táng là các việc cần thận trọng theo một số lịch. Không mặc định Bình là ngày xấu cho mọi việc."
+        do: "Sửa đường, san nền; tu sửa, sơn trát nhà cửa; dọn dẹp, chỉnh trang; hòa giải, bàn bạc; gặp gỡ, hội họp; giải quyết công việc thường ngày và những việc cần sự ổn định.",
+        avoid: "Đào giếng, đào ao, khơi mương; tranh chấp, kiện tụng; khởi công công trình lớn hoặc việc cần tạo bước đột phá."
       },
       "Định": {
-        do: "Đính hôn, nạp thái, bàn chuyện hôn nhân, cưới hỏi theo lịch phái cho phép; hội họp, gặp gỡ người thân và bạn bè; bàn bạc, hoạch định, lập chiến lược; ký kết, lập giao ước và xác lập thỏa thuận; đội mũ, làm lễ trưởng thành; an định công việc và sắp xếp kế hoạch lâu dài.",
-        avoid: "Kiện tụng, tranh chấp; bổ nhiệm hoặc nhận chức trong một số phép; chữa bệnh, cầu y; an giường sinh, đặt giường sản; gieo trồng, trồng cây; xuất quân, chinh phạt. Các việc nhập trạch, khai trương và ký hợp đồng có thể được một số lịch xếp vào nhóm tốt, nhưng cần xét đúng hệ lịch đang dùng."
+        do: "Cưới hỏi, đính hôn; ký hợp đồng, lập giao ước; giao dịch, mua bán; hội họp, bàn bạc; yến tiệc; nhập trạch, ổn định chỗ ở; nhập học, nhận chức và xác lập kế hoạch lâu dài.",
+        avoid: "Kiện tụng, tranh chấp; chữa bệnh, phẫu thuật theo kiêng kỵ lịch cổ; xuất hành xa hoặc những việc cần thay đổi đột ngột."
       },
       "Chấp": {
-        do: "Xây dựng, tu sửa nhà cửa; dựng tường, làm hàng rào; sửa chữa công trình đã có; bắt giữ, thu phục hoặc xử lý sâu bọ, côn trùng gây hại; săn bắt, đánh cá theo mùa; thực hiện công việc đã định, có quy trình và khuôn phép rõ ràng.",
-        avoid: "Khai trương, mở cửa hàng; kinh doanh, giao dịch lớn, mua bán và nạp tài; gieo trồng, trồng cây; xuất tiền, mở kho; chuyển nhà, nhập trạch và xuất hành xa theo nhiều lịch. Chấp có dị bản tốt cho tu sửa nhưng lại kiêng kinh doanh, nên không suy rộng thành ngày tốt cho mọi việc."
+        do: "Xây dựng, tu sửa nhà cửa; dựng tường, làm hàng rào; trồng trọt, gieo trồng; tuyển dụng, nhận người; làm giường, sửa sang đồ đạc; củng cố và tiếp tục công việc đã có kế hoạch.",
+        avoid: "Khai trương, mở cửa hàng; xuất hành xa, đi chơi xa; chuyển nhà, nhập trạch; mở kho, xuất tiền đầu tư lớn và những việc cần khởi đầu nhanh."
       },
       "Phá": {
-        do: "Phá dỡ nhà cũ, tháo bỏ tường vách hoặc hạng mục hư hỏng; dọn bỏ vật cản, loại bỏ đồ không còn dùng; sửa chữa theo hướng tháo bỏ phần hỏng; phá屋, hư tường; khám chữa bệnh theo ghi chép lịch cổ; xử lý việc cần chấm dứt hoặc thu hồi.",
-        avoid: "Cưới hỏi, đính hôn; khai trương, mở cửa hàng; nhập trạch, chuyển nhà; ký kết và giao dịch lớn; động thổ xây mới, dựng cột, lên nóc; mở kho, xuất tiền, cất giữ tài sản; xuất hành xa; an táng. Đây là Trực thường bị xem là bất lợi cho việc trọng đại, chỉ chọn việc phá bỏ khi phù hợp."
+        do: "Phá dỡ công trình cũ; tháo bỏ hạng mục hư hỏng; dọn bỏ đồ cũ, vật cản; sửa chữa bằng cách loại bỏ phần hỏng; khám chữa bệnh và xử lý việc cần chấm dứt.",
+        avoid: "Cưới hỏi, đính hôn; khai trương, mở cửa hàng; động thổ xây mới; nhập trạch, chuyển nhà; ký kết việc trọng đại; an táng và những việc cần bền vững lâu dài."
       },
       "Nguy": {
-        do: "An giường, kê giường; cúng tế, cầu an; làm việc thiện; trấn an, ổn định và chuẩn bị công việc; một số cổ thư ghi việc chọn tướng, huấn luyện hoặc công việc theo mùa. Có thể xử lý việc nhỏ, ít rủi ro khi không có lựa chọn khác.",
-        avoid: "Leo cao, trèo núi, làm việc trên cao; đi thuyền, qua sông nước; xuất hành xa; cưới hỏi; động thổ, khởi công và xây dựng lớn; khai trương hoặc mở đầu việc trọng đại. Trực Nguy không có nghĩa mọi việc đều tuyệt đối không làm; một số cổ thư vẫn ghi an giường và tế lễ là việc phù hợp."
+        do: "Cúng tế, lễ bái, cầu an; làm việc thiện; nghỉ ngơi, tĩnh dưỡng; chuẩn bị kế hoạch; xử lý việc nhỏ, ít rủi ro; an giường, kê giường.",
+        avoid: "Cưới hỏi; khai trương; động thổ, khởi công; xây dựng lớn; leo cao, trèo núi; đi thuyền, qua sông nước; xuất hành xa và các hoạt động nguy hiểm."
       },
       "Thành": {
-        do: "Cưới hỏi, đính hôn, nạp thái; khai trương, mở cửa kinh doanh; nhập trạch, chuyển nhà; nhập học, cầu học; nhận chức, nhậm chức; ký kết, giao dịch, lập khế ước; xuất hành; khám chữa bệnh theo lịch cổ; xây dựng một số hạng mục, sửa chữa; tổ chức tiệc mừng, hội họp, ban thưởng và hoàn thành công việc trọng yếu.",
-        avoid: "Kiện tụng, tranh chấp, cãi vã và khởi kiện; những việc dễ phát sinh xung đột. Thành thường được xem là Trực tốt, nhưng vẫn cần xem ngày có gặp sao xấu, ngày kỵ hoặc xung tuổi hay không."
+        do: "Khai trương, mở cửa kinh doanh; cưới hỏi, đính hôn; nhập trạch, chuyển nhà; nhập học, cầu học; nhậm chức; ký kết, giao dịch; xuất hành; xây dựng và hoàn thành công việc trọng yếu; tổ chức tiệc mừng.",
+        avoid: "Kiện tụng, khởi kiện; tranh chấp, cãi vã và những việc dễ phát sinh xung đột."
       },
       "Thu": {
-        do: "Thu hoạch mùa màng; thu tiền, thu hồi công nợ, thu tô; nhận tài sản, nạp tài; nhập kho, cất giữ và bảo quản; thu nhận vật nuôi, tiến thêm nhân khẩu; bắt giữ, thu gom; sửa chữa kho khi có cát thần hỗ trợ; làm việc có tính thu về, tích lũy và hoàn tất.",
-        avoid: "Xuất hành xa; an táng, cải táng; mở kho, xuất hàng hoặc cho vay, phát tiền; khởi công, xây mới và mở rộng công việc. Việc khai trương, cưới hỏi có dị bản khác nhau giữa các lịch, vì vậy không ghi thành điều cấm tuyệt đối."
+        do: "Thu hoạch mùa màng; thu tiền, thu hồi công nợ; nhận bàn giao; nhập kho, cất giữ tài sản; mua hàng, tích trữ; thu gom, hoàn tất và kết toán công việc.",
+        avoid: "Khởi công, mở đầu dự án mới; khai trương việc kinh doanh mới; xuất hành xa; an táng, cải táng và những việc cần phát triển, mở rộng từ đầu."
       },
       "Khai": {
-        do: "Khai trương, mở cửa hàng, bắt đầu hoạt động kinh doanh; cưới hỏi, đính hôn và tổ chức tiệc mừng; xuất hành, đi xa; nhập học, cầu học; nhận chức, nhậm chức; chuyển nhà, nhập trạch; ký kết, giao dịch; cầu phúc, cầu tự; xây dựng, động thổ, dựng cột, lên nóc; mở đường, đào giếng, khai mương; trồng trọt, chăn nuôi.",
-        avoid: "An táng, chôn cất, cải táng; phá dỡ nhà cửa, phá tường; săn bắt và những việc mang tính hủy hoại theo một số lịch. Khai thường được xem là Trực tốt cho việc mở đầu, nhưng vẫn phải đối chiếu các yếu tố khác của ngày."
+        do: "Khai trương, mở cửa hàng; bắt đầu công việc mới; cưới hỏi, đính hôn; xuất hành, đi xa; nhập học; nhậm chức; nhập trạch; ký kết, giao dịch; động thổ, xây dựng và cầu tài.",
+        avoid: "An táng, chôn cất, cải táng; đào đất làm mộ; phá dỡ, hủy hoại công trình và những việc mang ý nghĩa kết thúc."
       },
       "Bế": {
-        do: "Đắp đê, xây bờ kè, gia cố bờ chắn; vá tường, xây tường bao; lấp hố, lấp giếng bỏ, bịt kín hang hốc; sửa chữa để che chắn, bảo vệ; niêm phong, cất giữ và bảo quản tài sản; hoàn thiện các hạng mục có tính khép kín, ngăn chặn.",
-        avoid: "Khai trương, mở cửa kinh doanh; cưới hỏi; xuất hành, đi xa; nhập trạch, chuyển nhà; cầu tài, giao dịch mở rộng; chữa bệnh hoặc châm chích theo một số ghi chép cổ. An táng có lịch ghi thuận, có lịch ghi kỵ, nên không kết luận tuyệt đối nếu chưa xác định hệ lịch."
+        do: "Đắp đê, xây bờ kè; lấp hố, lấp giếng bỏ; vá tường, xây tường bao; gia cố, sửa chữa để che chắn; bịt kín, niêm phong; cất giữ và bảo quản tài sản.",
+        avoid: "Khai trương, mở cửa kinh doanh; cưới hỏi; xuất hành, đi xa; nhập trạch, chuyển nhà; khởi công công trình mới và những việc cần mở đầu, phát triển."
       }
     };
 
