@@ -1725,6 +1725,11 @@
       return (SunLongitude(dayNumber - 0.5 - timeZone / 24) * 180) / PI;
     }
 
+    function solarLongitudeCrossed(fromDeg, toDeg, targetDeg) {
+      if (fromDeg <= toDeg) return fromDeg < targetDeg && targetDeg <= toDeg;
+      return targetDeg > fromDeg || targetDeg <= toDeg;
+    }
+
     function getSunLongitudeIndex(dayNumber, timeZone) {
       return INT((SunLongitude(dayNumber - 0.5 - timeZone / 24) / PI) * 6);
     }
@@ -2112,7 +2117,11 @@
 
       // Tiết khí và nguyệt kiến: tháng Can Chi / 12 Trực đổi theo các tiết
       // Lập Xuân, Kinh Trập, Thanh Minh... chứ không đơn giản theo tháng âm.
-      const sunDeg = getSunLongitudeDeg(jd + 1, TZ);
+      // Dùng kinh độ Mặt Trời tại giữa ngày địa phương; jd+1 / jd+2
+      // là nửa đêm ngày kế tiếp để nhận diện ngày trước tiết.
+      const sunDeg = getSunLongitudeDeg(jd + 0.5, TZ);
+      const nextDaySunDeg = getSunLongitudeDeg(jd + 1, TZ);
+      const followingDaySunDeg = getSunLongitudeDeg(jd + 2, TZ);
       const tietIdx = Math.floor(sunDeg / 15) % 24;
       const tietKhi = TIET_KHI[tietIdx];
       const solarMonthOffset = Math.floor(((sunDeg - 315 + 360) % 360) / 30);
@@ -2173,6 +2182,10 @@
       if (lunar.day === DUONG_CONG_DAYS[lunarMonthIndex] ||
           (lunar.month === 7 && lunar.day === 29)) tabooDays.push("Dương Công kỵ nhật (bản Tân Việt 2001)");
       if (NGOC_HAP_BAD_RULES.find(rule => rule.name === "Sát Chủ").days[lunarMonthIndex] === dayChi) tabooDays.push("Sát Chủ");
+      const LY_ANGLES = [0,90,180,270]; // Xuân phân, Hạ chí, Thu phân, Đông chí
+      const TUYET_ANGLES = [315,45,135,225]; // Lập Xuân, Hạ, Thu, Đông
+      if (LY_ANGLES.some(a => solarLongitudeCrossed(nextDaySunDeg, followingDaySunDeg, a))) tabooDays.push("Tứ Ly");
+      if (TUYET_ANGLES.some(a => solarLongitudeCrossed(nextDaySunDeg, followingDaySunDeg, a))) tabooDays.push("Tứ Tuyệt");
 
       // Hướng xuất hành Hạc Thần (chu kỳ 60 Hoa Giáp)
       const sexagenaryDay = (jd + 49) % 60;
