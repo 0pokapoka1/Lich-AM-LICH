@@ -190,15 +190,20 @@ assert(phucMatch && JSON.parse(phucMatch[1]).length === 12, 'Trùng Phục phả
 
 // Kiểm tra các bảng lịch độc lập và các mốc chuyển chu kỳ.
 function readArray(name) {
-  const match = html.match(new RegExp('const ' + name + ' = (\\\\[[\\\\s\\\\S]*?\\\\]);'));
-  assert(match, 'Không tìm thấy bảng ' + name + '.');
-  return new Function('return (' + match[1] + ');')();
+  const declaration = html.indexOf('const ' + name + ' = ');
+  assert(declaration >= 0, 'Không tìm thấy bảng ' + name + '.');
+  const open = html.indexOf('[', declaration);
+  const close = html.indexOf('];', open);
+  assert(open >= 0 && close > open, 'Không đọc được bảng ' + name + '.');
+  return new Function('return (' + html.slice(open, close + 1) + ');')();
 }
 const goodHours = readArray('GOOD_HOURS_BY_CHI');
 const hourStarts = readArray('HOUR_START_BY_DAY_CHI');
 const hoangDaoStarts = readArray('HOANG_DAO_START_BY_MONTH');
-const hoangDaoOffsets = new Function('return [...' +
-  html.match(/const HOANG_DAO_OFFSETS = new Set\\((\\[[^\\n]+\\])\\);/)[1] + '];')();
+const offsetDeclaration = html.indexOf('const HOANG_DAO_OFFSETS = new Set(');
+const offsetOpen = html.indexOf('[', offsetDeclaration);
+const offsetClose = html.indexOf(']', offsetOpen);
+const hoangDaoOffsets = new Function('return ' + html.slice(offsetOpen, offsetClose + 1) + ';')();
 const batTu = readArray('BAT_TU');
 const napAm = readArray('NAP_AM_30');
 assert(goodHours.length === 6 && goodHours.every(row =>
@@ -211,9 +216,9 @@ assert(hoangDaoStarts.length === 6 && hoangDaoOffsets.length === 6,
 assert(batTu.length === 28 && new Set(batTu.map(row => row[0])).size === 28,
   'Bảng Nhị Thập Bát Tú phải có đúng 28 tên sao khác nhau.');
 assert(napAm.length === 30, 'Bảng Nạp âm phải có đủ 30 cặp Hoa Giáp.');
-assert(/"Bích", "Thủy Du", "Tốt"/.test(html) && /"Tỉnh", "Mộc Hãn", "Tốt"/.test(html),
+assert(html.includes('"Bích", "Thủy Du", "Tốt"') && html.includes('"Tỉnh", "Mộc Hãn", "Tốt"'),
   'Tên sao Bích Thủy Du / Tỉnh Mộc Hãn phải thống nhất với bảng đối chiếu.');
-assert(/8\\/7 & 29\\/7/.test(html) && !/1\\/7 & 29\\/7/.test(html),
+assert(html.includes('8/7 & 29/7') && !html.includes('1/7 & 29/7'),
   'Cẩm nang Dương Công phải thống nhất bản Tân Việt 2001: ngày 8 và 29 tháng 7.');
 const hacThan = new Function(extractFunction('getHacThanDirection') + '; return getHacThanDirection;')();
 const hacSegments = [
@@ -230,7 +235,7 @@ const getCungNumber = new Function(extractFunction('getCungNumber') + '; return 
 assert(getCungNumber(1984, 'nam') === 7 && getCungNumber(1984, 'nữ') === 8 &&
   getCungNumber(2000, 'nam') === 9 && getCungNumber(2000, 'nữ') === 6,
   'Các mốc kiểm tra Bát Trạch không khớp.');
-assert(/const MIN_LUNAR_YEAR = 1899;/.test(html) && /id="lYear" min="1899" max="2100"/.test(html),
+assert(html.includes('const MIN_LUNAR_YEAR = 1899;') && html.includes('id="lYear" min="1899" max="2100"'),
   'Bộ chuyển đổi phải nhận diện năm âm 1899 ở đầu biên dương lịch 1900.');
 assert(/solar.year < MIN_SUPPORTED_YEAR \|\| solar.year > MAX_SUPPORTED_YEAR/.test(html),
   'Phải chặn rõ ngày âm quy đổi ra ngoài phạm vi dương lịch ứng dụng.');
