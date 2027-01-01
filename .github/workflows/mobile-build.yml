@@ -90,6 +90,74 @@ jobs:
         with:
           name: lich-van-su-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Configure Android release signing
+        if: github.event_name != 'pull_request'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          test -n "$ANDROID_KEY_PASSWORD"
+          KEYSTORE_PATH="$RUNNER_TEMP/lich-van-su-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+          echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+      - name: Configure Gradle release signing
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("android/app/build.gradle")
+          source = path.read_text()
+          if "signingConfigs" in source and "signingConfig signingConfigs.release" in source:
+              print("Release signing is already configured.")
+          else:
+              match = re.search(r"(?m)^(\\s*)buildTypes\\s*\\{", source)
+              if not match:
+                  raise SystemExit("Could not locate android buildTypes block; refusing to patch an unknown Gradle layout.")
+              indent = match.group(1)
+              unit = "    "
+              signing = (
+                  f"{indent}signingConfigs {{\\n"
+                  f"{indent}{unit}release {{\\n"
+                  f"{indent}{unit}{unit}storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))\\n"
+                  f"{indent}{unit}{unit}storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')\\n"
+                  f"{indent}{unit}{unit}keyAlias System.getenv('ANDROID_KEY_ALIAS')\\n"
+                  f"{indent}{unit}{unit}keyPassword System.getenv('ANDROID_KEY_PASSWORD')\\n"
+                  f"{indent}{unit}}}\\n"
+                  f"{indent}}}\\n"
+              )
+              source = source[:match.start()] + signing + source[match.start():]
+              build_types = re.search(r"(?m)^\\s*buildTypes\\s*\\{\\s*\\n(\\s*)release\\s*\\{", source)
+              if not build_types:
+                  raise SystemExit("Could not locate release build type; refusing to patch an unknown Gradle layout.")
+              release_indent = build_types.group(1)
+              insertion = build_types.end()
+              source = source[:insertion] + f"\\n{release_indent}    signingConfig signingConfigs.release" + source[insertion:]
+              path.write_text(source)
+          PY
+      - name: Build signed Android App Bundle
+        if: github.event_name != 'pull_request'
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android
+          ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: lich-van-su-android-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
 
   ios:
     needs: dependency-lock
