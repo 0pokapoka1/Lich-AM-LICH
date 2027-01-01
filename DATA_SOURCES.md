@@ -24,6 +24,7 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 - Can Chi tháng và 12 Trực dùng nguyệt kiến theo tiết khí, không lấy tháng âm thay thế.
 - Nhị Thập Bát Tú: chu kỳ 28 ngày; kết quả tốt/xấu là diễn giải truyền thống, có thể khác nhau giữa các bản lịch.
 - Giờ Lý Thuần Phong: sáu khắc, mỗi khắc ghép hai giờ địa chi; công thức dùng ngày âm, tháng âm và số khắc.
+- Giờ Hoàng Đạo theo khẩu quyết “Đạo viễn kỷ thời thông đạt / Lộ dao hà nhật hoàn trình”: 12 chữ ứng với 12 giờ; sáu chữ Đạo, Viễn, Thông, Đạt, Dao, Hoàn là các giờ Hoàng Đạo. Ứng dụng hiển thị riêng giờ mang chữ Dao và Hoàn để tra cứu hoàn trình, không tự suy ra hướng trở về. Nguồn: *Việt Nam phong tục* (Phan Kế Bính), mục “Xem ngày kén giờ”, và bản *Thông Thư* có bảng tính giờ.
 - Hạc Thần, Hỷ Thần, Tài Thần: phương vị theo bảng dân gian; không phải chỉ dẫn an toàn thực tế.
 - Tam Nương, Nguyệt Kỵ, Dương Công kỵ nhật và Sát Chủ: quy tắc lịch dân gian, có dị bản giữa các bản lịch.
 - Bành Tổ bách kỵ: khẩu quyết dân gian 22 câu theo Can/Chi; *Hiệp Kỷ Biện Phương Thư* chỉ giữ 15 câu. Câu “Mùi bất phục dược” không được dùng như lời khuyên y tế; không tự ý ngừng thuốc, bỏ khám hay trì hoãn điều trị.
