@@ -39,6 +39,23 @@ assert(missingLabels.length === 0, `Nhãn nhập liệu trỏ sai ID: ${missingL
 // Giao diện dành cho người lớn tuổi không chứa liên kết ngoài dễ bấm nhầm.
 assert(!/<a\b[^>]*\bhref\s*=/i.test(html), 'Phát hiện liên kết bấm được trong giao diện; cần rà soát trước khi đưa vào app.');
 
+assert(!/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html),
+  'Ứng dụng không được phụ thuộc Google Fonts để hiển thị chữ khi offline.');
+assert(html.includes('href="icon.svg"') && html.includes('href="manifest.webmanifest"'),
+  'Thiếu favicon và manifest cục bộ.');
+const manifest = JSON.parse(fs.readFileSync('www/manifest.webmanifest', 'utf8'));
+assert(manifest.name === 'Lịch Vạn Sự' && manifest.lang === 'vi-VN' &&
+  manifest.display === 'standalone' && manifest.theme_color === '#9E1B1B',
+  'Manifest cài đặt web app chưa đủ thông tin hoặc sai nhận diện.');
+const logo = fs.readFileSync('assets/logo.svg', 'utf8');
+assert(logo.includes('<svg') && logo.includes('viewBox="0 0 1024 1024"') &&
+  logo.includes('#9E1B1B') && logo.includes('#C9A227'),
+  'Thiếu logo vector nguồn hoặc màu nhận diện không đồng bộ.');
+const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+assert(packageJson.devDependencies && packageJson.devDependencies['@capawesome/capacitor-assets'] === '5.0.1',
+  'Thiếu phiên bản cố định của công cụ tạo icon/splash.');
+
+
 // Các quy tắc đã được rà soát phải có kiểm tra hồi quy để tránh tái xuất hiện.
 assert(/const MIN_SUPPORTED_YEAR = 1900;/.test(html) && /const MAX_SUPPORTED_YEAR = 2100;/.test(html),
   'Thiếu khai báo phạm vi năm hỗ trợ 1900–2100.');
