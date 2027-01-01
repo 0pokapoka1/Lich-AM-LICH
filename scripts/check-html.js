@@ -156,4 +156,36 @@ for (const year of [2023, 2025, 2028, 2031]) {
   assert(lunar.year === year && lunar.month === leapMonth && lunar.day === 15 && lunar.leap === 1,
     'Chuyển đổi tháng nhuận không khứ hồi đúng năm ' + year + '.');
 }
+// Đảm bảo bảng sao Ngọc Hạp không bị thiếu hàng hoặc thiếu ngày trong chu kỳ.
+const goodRuleStart = html.indexOf('const NGOC_HAP_GOOD_RULES = [');
+const badRuleStart = html.indexOf('const NGOC_HAP_BAD_RULES = [');
+const tangStart = html.indexOf('const NGOC_HAP_TRUNG_TANG = ');
+const phucStart = html.indexOf('const NGOC_HAP_TRUNG_PHUC = ');
+const duongStart = html.indexOf('const DUONG_CONG_DAYS = ');
+assert(goodRuleStart >= 0 && badRuleStart > goodRuleStart && tangStart > badRuleStart &&
+  phucStart > tangStart && duongStart > phucStart, 'Thiếu một phần bảng sao Ngọc Hạp.');
+const goodRulesSource = html.slice(goodRuleStart, badRuleStart);
+const badRulesSource = html.slice(badRuleStart, tangStart);
+const goodRuleCount = [...goodRulesSource.matchAll(/\{name:/g)].length;
+const badRuleCount = [...badRulesSource.matchAll(/\{name:/g)].length;
+assert(goodRuleCount === 13, 'Bảng Ngọc Hạp phải có đủ 13 quy tắc cát tinh.');
+assert(badRuleCount === 16, 'Bảng Ngọc Hạp phải có đủ 16 quy tắc hung tinh theo tháng.');
+for (const [name, start, end] of [
+  ['cát tinh', goodRuleStart, badRuleStart],
+  ['hung tinh', badRuleStart, tangStart]
+]) {
+  const section = html.slice(start, end);
+  const dayRules = [...section.matchAll(/days:\[([^\]]+)\]/g)];
+  const expected = name === 'cát tinh' ? 13 : 16;
+  assert(dayRules.length === expected, 'Số hàng ngày của bảng ' + name + ' không đủ.');
+  for (const rule of dayRules) {
+    assert((rule[1].match(/"/g) || []).length / 2 === 12,
+      'Mỗi quy tắc ' + name + ' phải có đúng 12 địa chi ngày.');
+  }
+}
+for (const name of ['NGOC_HAP_TRUNG_TANG', 'NGOC_HAP_TRUNG_PHUC']) {
+  const match = html.match(new RegExp('const ' + name + ' = (\\\\[[^\\\\n]+\\\\]);'));
+  const values = match ? JSON.parse(match[1]) : [];
+  assert(values.length === 12, name + ' phải có đủ 12 Can ngày.');
+}
 console.log(`Kiểm tra thành công: ${checked} script nội tuyến, ${ids.length} ID, ${domRefs.length} tham chiếu DOM; các kiểm tra hồi quy lịch đều đạt.`);
