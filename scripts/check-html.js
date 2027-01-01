@@ -78,4 +78,70 @@ assert(!/id=["']main(?:NapAm|BatTu)Value["']/.test(html),
 assert((html.match(/class="day-info-line"/g) || []).length === 3,
   'Thông tin chính trong ngày phải được giữ gọn ở ba dòng.');
 
+// Kiểm thử hồi quy thuật toán âm lịch thực tế (không chỉ kiểm tra cú pháp).
+function extractFunction(name) {
+  const start = html.indexOf(\`function \${name}(\`);
+  assert(start >= 0, 'Không tìm thấy hàm lịch ' + name + '.');
+  const open = html.indexOf('{', start);
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  let lineComment = false;
+  let blockComment = false;
+  for (let i = open; i < html.length; i++) {
+    const ch = html[i];
+    const next = html[i + 1];
+    if (lineComment) {
+      if (ch === '\n') lineComment = false;
+      continue;
+    }
+    if (blockComment) {
+      if (ch === '*' && next === '/') { blockComment = false; i++; }
+      continue;
+    }
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === '\\\\') { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '/' && next === '/') { lineComment = true; i++; continue; }
+    if (ch === '/' && next === '*') { blockComment = true; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === '\`') { quote = ch; continue; }
+    if (ch === '{') depth++;
+    if (ch === '}' && --depth === 0) return html.slice(start, i + 1);
+  }
+  fail('Không tách được thân hàm ' + name + '.');
+}
+const calendarFunctionNames = [
+  'INT', 'jdFromDate', 'jdToDate', 'NewMoon', 'SunLongitude',
+  'getNewMoonDay', 'getSunLongitudeIndex', 'getLunarMonth11',
+  'getLeapMonthOffset', 'getLeapMonthForLunarYear',
+  'convertSolar2Lunar', 'convertLunar2Solar'
+];
+const calendarCode = calendarFunctionNames.map(extractFunction).join('\n');
+const calendar = new Function(
+  'const TZ = 7; const PI = Math.PI;\\n' + calendarCode +
+  '\\nreturn { convertSolar2Lunar, convertLunar2Solar, getLeapMonthForLunarYear };'
+)();
+for (const [day, month, year] of [
+  [22, 1, 2023], [10, 2, 2024], [29, 1, 2025],
+  [17, 2, 2026], [6, 2, 2027], [31, 12, 1900], [31, 12, 2100]
+]) {
+  const lunar = calendar.convertSolar2Lunar(day, month, year, 7);
+  assert(lunar && calendar.convertLunar2Solar(lunar.day, lunar.month, lunar.year, lunar.leap, 7),
+    'Không chuyển đổi khứ hồi được ngày ' + day + '/' + month + '/' + year + '.');
+  const solar = calendar.convertLunar2Solar(lunar.day, lunar.month, lunar.year, lunar.leap, 7);
+  assert(solar.day === day && solar.month === month && solar.year === year,
+    'Ngày âm-dương không khớp khi chuyển đổi khứ hồi: ' + day + '/' + month + '/' + year + '.');
+}
+for (const year of [2023, 2025, 2028, 2031]) {
+  const leapMonth = calendar.getLeapMonthForLunarYear(year, 7);
+  assert(leapMonth >= 1 && leapMonth <= 12, 'Không nhận diện được tháng nhuận năm âm lịch ' + year + '.');
+  const solar = calendar.convertLunar2Solar(15, leapMonth, year, 1, 7);
+  assert(solar, 'Không chuyển đổi được ngày 15 tháng nhuận năm ' + year + '.');
+  const lunar = calendar.convertSolar2Lunar(solar.day, solar.month, solar.year, 7);
+  assert(lunar.year === year && lunar.month === leapMonth && lunar.day === 15 && lunar.leap === 1,
+    'Chuyển đổi tháng nhuận không khứ hồi đúng năm ' + year + '.');
+}
 console.log(`Kiểm tra thành công: ${checked} script nội tuyến, ${ids.length} ID, ${domRefs.length} tham chiếu DOM; các kiểm tra hồi quy lịch đều đạt.`);
