@@ -51,7 +51,7 @@ function punishmentFor(chi) {
   return group ? (group.filter((item) => item !== chi).join(', ') || 'Tự hình') : 'Không có';
 }
 for (const chi of ['Thìn', 'Ngọ', 'Dậu', 'Hợi']) {
-  assert(punishmentFor(chi) === 'Tự hình', \`Chi \${chi} phải được nhận diện là tự hình.\`);
+  assert(punishmentFor(chi) === 'Tự hình', 'Chi ' + chi + ' phải được nhận diện là tự hình.');
 }
 const ratingMatch = html.match(/const TRUC_RATINGS = \{([\s\S]*?)\};/);
 const ratings = ratingMatch ? Object.fromEntries([...ratingMatch[1].matchAll(/"([^"]+)"\s*:\s*"([^"]+)"/g)].map((m) => [m[1], m[2]])) : {};
