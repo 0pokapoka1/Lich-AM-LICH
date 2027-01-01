@@ -1,0 +1,21 @@
+{
+  "name": "lich-am-lich-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lịch Vạn Sự - ứng dụng Android và iOS",
+  "scripts": {
+    "build": "node scripts/check-html.js",
+    "cap:sync": "npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3",
+    "@capacitor/status-bar": "^7.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
