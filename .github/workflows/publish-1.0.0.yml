@@ -55,29 +55,30 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
+
           path = Path("android/app/build.gradle")
           source = path.read_text()
-          if "signingConfigs" not in source or "signingConfig signingConfigs.release" not in source:
-              match = re.search(r"(?m)^(\\s*)buildTypes\\s*\\{", source)
+          if "signingConfig signingConfigs.release" not in source:
+              match = re.search(r"(?m)^(\s*)buildTypes\s*\{", source)
               if not match:
                   raise SystemExit("Could not locate Android buildTypes block.")
               indent = match.group(1)
               unit = "    "
               signing = (
-                  f"{indent}signingConfigs {{\\n"
-                  f"{indent}{unit}release {{\\n"
-                  f"{indent}{unit}{unit}storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))\\n"
-                  f"{indent}{unit}{unit}storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')\\n"
-                  f"{indent}{unit}{unit}keyAlias System.getenv('ANDROID_KEY_ALIAS')\\n"
-                  f"{indent}{unit}{unit}keyPassword System.getenv('ANDROID_KEY_PASSWORD')\\n"
-                  f"{indent}{unit}}}\\n"
-                  f"{indent}}}\\n"
+                  f"{indent}signingConfigs {{\n"
+                  f"{indent}{unit}release {{\n"
+                  f"{indent}{unit}{unit}storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))\n"
+                  f"{indent}{unit}{unit}storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')\n"
+                  f"{indent}{unit}{unit}keyAlias System.getenv('ANDROID_KEY_ALIAS')\n"
+                  f"{indent}{unit}{unit}keyPassword System.getenv('ANDROID_KEY_PASSWORD')\n"
+                  f"{indent}{unit}}}\n"
+                  f"{indent}}}\n"
               )
               source = source[:match.start()] + signing + source[match.start():]
-              release = re.search(r"(?m)^\\s*buildTypes\\s*\\{\\s*\\n(\\s*)release\\s*\\{", source)
+              release = re.search(r"(?m)^\s*buildTypes\s*\{\s*\n(\s*)release\s*\{", source)
               if not release:
                   raise SystemExit("Could not locate release build type.")
-              source = source[:release.end()] + f"\\n{release.group(1)}    signingConfig signingConfigs.release" + source[release.end():]
+              source = source[:release.end()] + f"\n{release.group(1)}    signingConfig signingConfigs.release" + source[release.end():]
               path.write_text(source)
           PY
       - name: Build signed APK and AAB
