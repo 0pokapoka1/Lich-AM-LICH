@@ -6,7 +6,7 @@ permissions:
 on:
   workflow_dispatch:
   push:
-    branches: [main, master, 'fix/**']
+    branches: [main, master, 'fix/**', 'release/**']
   pull_request:
     branches: [main, master]
 
