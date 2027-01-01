@@ -187,4 +187,87 @@ const tangMatch = html.match(/const NGOC_HAP_TRUNG_TANG = (\[[^\n]+\]);/);
 const phucMatch = html.match(/const NGOC_HAP_TRUNG_PHUC = (\[[^\n]+\]);/);
 assert(tangMatch && JSON.parse(tangMatch[1]).length === 12, 'Trùng Tang phải có đủ 12 Can ngày.');
 assert(phucMatch && JSON.parse(phucMatch[1]).length === 12, 'Trùng Phục phải có đủ 12 Can ngày.');
-console.log(`Kiểm tra thành công: ${checked} script nội tuyến, ${ids.length} ID, ${domRefs.length} tham chiếu DOM; các kiểm tra hồi quy lịch đều đạt.`);
+
+// Kiểm tra các bảng lịch độc lập và các mốc chuyển chu kỳ.
+function readArray(name) {
+  const match = html.match(new RegExp('const ' + name + ' = (\\\\[[\\\\s\\\\S]*?\\\\]);'));
+  assert(match, 'Không tìm thấy bảng ' + name + '.');
+  return new Function('return (' + match[1] + ');')();
+}
+const goodHours = readArray('GOOD_HOURS_BY_CHI');
+const hourStarts = readArray('HOUR_START_BY_DAY_CHI');
+const hoangDaoStarts = readArray('HOANG_DAO_START_BY_MONTH');
+const hoangDaoOffsets = new Function('return [...' +
+  html.match(/const HOANG_DAO_OFFSETS = new Set\\((\\[[^\\n]+\\])\\);/)[1] + '];')();
+const batTu = readArray('BAT_TU');
+const napAm = readArray('NAP_AM_30');
+assert(goodHours.length === 6 && goodHours.every(row =>
+  row.length === 6 && new Set(row).size === 6 && row.every(hour => Number.isInteger(hour) && hour >= 0 && hour < 12)),
+  'Mỗi nhóm ngày Chi phải có đúng 6 giờ tốt khác nhau trong 12 giờ.');
+assert(hourStarts.length === 12 && hourStarts.every(hour => Number.isInteger(hour) && hour >= 0 && hour < 12),
+  'Bảng khởi giờ Hoàng Đạo phải có đủ 12 vị trí hợp lệ.');
+assert(hoangDaoStarts.length === 6 && hoangDaoOffsets.length === 6,
+  'Bảng Hoàng Đạo phải có đủ 6 mốc tháng và 6 vị trí thần.');
+assert(batTu.length === 28 && new Set(batTu.map(row => row[0])).size === 28,
+  'Bảng Nhị Thập Bát Tú phải có đúng 28 tên sao khác nhau.');
+assert(napAm.length === 30, 'Bảng Nạp âm phải có đủ 30 cặp Hoa Giáp.');
+assert(/"Bích", "Thủy Du", "Tốt"/.test(html) && /"Tỉnh", "Mộc Hãn", "Tốt"/.test(html),
+  'Tên sao Bích Thủy Du / Tỉnh Mộc Hãn phải thống nhất với bảng đối chiếu.');
+assert(/8\\/7 & 29\\/7/.test(html) && !/1\\/7 & 29\\/7/.test(html),
+  'Cẩm nang Dương Công phải thống nhất bản Tân Việt 2001: ngày 8 và 29 tháng 7.');
+const hacThan = new Function(extractFunction('getHacThanDirection') + '; return getHacThanDirection;')();
+const hacSegments = [
+  [0, 5, 'Đông Bắc'], [6, 10, 'Đông'], [11, 16, 'Đông Nam'],
+  [17, 21, 'Nam'], [22, 27, 'Tây Nam'], [28, 32, 'Tây'],
+  [33, 38, 'Tây Bắc'], [39, 43, 'Bắc'], [44, 59, 'Trên trời (không hạ phương)']
+];
+for (let day = 0; day < 60; day++) {
+  const expected = hacSegments.find(([start, end]) => day >= start && day <= end)[2];
+  const actual = hacThan((45 + day) % 60);
+  assert(actual === expected, 'Hạc Thần sai ở ngày thứ ' + day + ' tính từ Kỷ Dậu.');
+}
+const getCungNumber = new Function(extractFunction('getCungNumber') + '; return getCungNumber;')();
+assert(getCungNumber(1984, 'nam') === 7 && getCungNumber(1984, 'nữ') === 8 &&
+  getCungNumber(2000, 'nam') === 9 && getCungNumber(2000, 'nữ') === 6,
+  'Các mốc kiểm tra Bát Trạch không khớp.');
+assert(/const MIN_LUNAR_YEAR = 1899;/.test(html) && /id="lYear" min="1899" max="2100"/.test(html),
+  'Bộ chuyển đổi phải nhận diện năm âm 1899 ở đầu biên dương lịch 1900.');
+assert(/solar.year < MIN_SUPPORTED_YEAR \|\| solar.year > MAX_SUPPORTED_YEAR/.test(html),
+  'Phải chặn rõ ngày âm quy đổi ra ngoài phạm vi dương lịch ứng dụng.');
+
+
+// Kiểm thử khứ hồi toàn bộ ngày dương lịch trong phạm vi 1900–2100.
+let solarRoundTrips = 0;
+for (let year = 1900; year <= 2100; year++) {
+  for (let month = 1; month <= 12; month++) {
+    const days = new Date(year, month, 0).getDate();
+    for (let day = 1; day <= days; day++) {
+      const lunar = calendar.convertSolar2Lunar(day, month, year, 7);
+      const solar = calendar.convertLunar2Solar(lunar.day, lunar.month, lunar.year, lunar.leap, 7);
+      assert(solar && solar.day === day && solar.month === month && solar.year === year,
+        'Sai chuyển đổi khứ hồi dương→âm→dương tại ' + day + '/' + month + '/' + year + '.');
+      solarRoundTrips++;
+    }
+  }
+}
+
+// Kiểm thử khứ hồi mọi ngày âm có thể chuyển đổi, bao gồm hai năm biên 1899/2100.
+let lunarRoundTrips = 0;
+for (let year = 1899; year <= 2100; year++) {
+  const leapMonth = calendar.getLeapMonthForLunarYear(year, 7);
+  for (let month = 1; month <= 12; month++) {
+    const leapFlags = leapMonth === month ? [0, 1] : [0];
+    for (const leapFlag of leapFlags) {
+      for (let day = 1; day <= 30; day++) {
+        const solar = calendar.convertLunar2Solar(day, month, year, leapFlag, 7);
+        if (!solar) continue;
+        const lunar = calendar.convertSolar2Lunar(solar.day, solar.month, solar.year, 7);
+        assert(lunar.day === day && lunar.month === month && lunar.year === year && lunar.leap === leapFlag,
+          'Sai chuyển đổi khứ hồi âm→dương→âm tại ngày ' + day + '/' + month + '/' + year + (leapFlag ? ' nhuận' : '') + '.');
+        lunarRoundTrips++;
+      }
+    }
+  }
+}
+
+console.log(`Kiểm tra thành công: ${checked} script nội tuyến, ${ids.length} ID, ${domRefs.length} tham chiếu DOM; các kiểm tra bảng lịch, Hạc Thần, Bát Trạch và ${solarRoundTrips} ngày dương / ${lunarRoundTrips} ngày âm đều đạt.`);
