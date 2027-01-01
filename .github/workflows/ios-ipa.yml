@@ -13,7 +13,7 @@ jobs:
           node-version: 22
       - name: Install dependencies and prepare iOS project
         run: |
-          npm install
+          npm ci
           npm audit --audit-level=high
           npm ls tar
           npm run build
