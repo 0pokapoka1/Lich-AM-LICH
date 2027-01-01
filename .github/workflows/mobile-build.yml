@@ -22,6 +22,10 @@ jobs:
         run: |
           npm audit --json > npm-audit.json || true
           node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities || {}, null, 2)); for (const [n,v] of Object.entries(a.vulnerabilities || {})) console.log(n, JSON.stringify({severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==='string'?x:{title:x.title,url:x.url,range:x.range})}));"
+          npm ls tar || true
+          npm explain tar || true
+          npm audit fix --dry-run --json > npm-audit-fix.json || true
+          node -e "const a=require('./npm-audit-fix.json'); console.log('Audit fix proposal:', JSON.stringify({added:a.added,removed:a.removed,changed:a.changed,audit:a.audit?.metadata?.vulnerabilities}, null, 2));"
       - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
