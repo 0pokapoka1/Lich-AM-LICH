@@ -1389,7 +1389,7 @@
             <div class="star-chips" id="goodStarsList"></div>
             <div class="info-label" style="margin-top:12px;margin-bottom:4px;">Hung tinh (Sao xấu)</div>
             <div class="star-chips" id="badStarsList"></div>
-            <p class="muted-note" style="margin-top:10px;">Hai danh sách này hiện thể hiện Thần ngày thuộc hệ Hoàng Đạo / Hắc Đạo đã tính ở trên. Chúng không đại diện cho toàn bộ cát tinh, hung tinh của Ngọc Hạp Thông Thư. Không tự điền sao Ngọc Hạp khi chưa có bảng gốc được đối chiếu.</p>
+            <p class="muted-note" style="margin-top:10px;">Sao tốt/xấu được an theo tháng âm và địa chi ngày; Trùng Tang, Trùng Phục theo Can ngày. Bảng theo Điều 105, <em>Một trăm điều nên biết về phong tục Việt Nam</em> (2001), đối chiếu truyền thống Ngọc Hạp. Một số sách lịch có dị bản, đặc biệt tên sao và ngày Dương Công tháng 7.</p>
             <details style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
               <summary style="cursor:pointer;font-weight:600;">Tra cứu ý nghĩa các sao thường gặp</summary>
               <p class="muted-note" style="margin:8px 0;">Đây là phần giải nghĩa để tra cứu, không phải danh sách sao đang chiếu trong ngày được chọn. Nội dung tóm lược theo một bảng Ngọc Hạp lưu truyền ở Việt Nam; sách lịch có dị bản và đây là quan niệm chọn ngày dân gian, không phải kết luận khoa học.</p>
@@ -1995,7 +1995,58 @@
       "Tuất: không ăn thịt chó.",
       "Hợi: không cưới hỏi."
     ];
-    const DUONG_CONG_DAYS = [13,11,9,7,5,3,1,27,25,23,21,19];
+    // Bảng an sao Ngọc Hạp theo tháng âm và địa chi ngày.
+    // Bảng đối chiếu từ "Một trăm điều nên biết về phong tục Việt Nam",
+    // Điều 105 (NXB Văn hóa dân tộc, 2001), đối chiếu các bản Ngọc Hạp.
+    const NGOC_HAP_GOOD_RULES = [
+      {name:"Thiên Đức",days:["Tỵ","Mùi","Dậu","Hợi","Sửu","Mão","Tỵ","Mùi","Dậu","Hợi","Sửu","Mão"],desc:"Cát tinh tốt rộng theo quan niệm lịch cổ."},
+      {name:"Nguyệt Đức",days:["Hợi","Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý"],desc:"Cát tinh tốt rộng; một số sách ghi việc kỵ riêng."},
+      {name:"Thiên Giải",days:["Ngọ","Thân","Tuất","Tý","Dần","Thìn","Ngọ","Thân","Tuất","Tý","Dần","Thìn"],desc:"Mang ý nghĩa giải trừ điều bất lợi."},
+      {name:"Thiên Hỷ",days:["Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu"],desc:"Thường được ưu tiên khi xem hỷ sự, cưới hỏi."},
+      {name:"Thiên Quý",days:["Dần","Thân","Mão","Dậu","Thìn","Tuất","Tỵ","Hợi","Ngọ","Tý","Mùi","Sửu"],desc:"Cát tinh thuộc nhóm sao tốt chung."},
+      {name:"Tam Hợp",days:["Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ"],desc:"Ngày có địa chi được bảng xếp vào sao Tam Hợp."},
+      {name:"Sinh Khí",days:["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"],desc:"Thuận cho làm nhà, sửa nhà, động thổ theo sách."},
+      {name:"Thiên Thành",days:["Mùi","Dậu","Hợi","Sửu","Mão","Tỵ","Mùi","Dậu","Mùi","Sửu","Mão","Tỵ"],desc:"Thuận cho cưới gả và giao dịch."},
+      {name:"Thiên Quan",days:["Tuất","Tý","Dần","Thìn","Ngọ","Thân","Tuất","Tý","Dần","Thìn","Ngọ","Thân"],desc:"Thuận cho xuất hành và giao dịch."},
+      {name:"Lộc Mã",days:["Ngọ","Thân","Tuất","Tý","Dần","Thìn","Ngọ","Thân","Tuất","Tý","Dần","Thìn"],desc:"Thường gắn với xuất hành, di chuyển."},
+      {name:"Phúc Sinh",days:["Dậu","Mão","Tuất","Thìn","Hợi","Tỵ","Tý","Ngọ","Sửu","Mùi","Dần","Thân"],desc:"Cát tinh mang ý nghĩa phúc lành."},
+      {name:"Giải Thần",days:["Thân","Thân","Tuất","Tuất","Tý","Tý","Dần","Dần","Thìn","Thìn","Ngọ","Ngọ"],desc:"Mang ý nghĩa giải trừ sao xấu."},
+      {name:"Thiên Ân",days:["Tuất","Sửu","Dần","Tỵ","Dậu","Mão","Tý","Ngọ","Thân","Thìn","Thân","Mùi"],desc:"Thuận cho làm nhà, khai trương theo sách."}
+    ];
+    const NGOC_HAP_BAD_RULES = [
+      {name:"Thiên Cương",days:["Tỵ","Tý","Mùi","Dần","Dậu","Thìn","Hợi","Ngọ","Sửu","Thân","Mão","Tuất"],desc:"Hung tinh; nên thận trọng với việc trọng đại."},
+      {name:"Thụ Tử",days:["Tuất","Thìn","Hợi","Tỵ","Tý","Ngọ","Sửu","Mùi","Dần","Thân","Mão","Dậu"],desc:"Ngày kỵ rộng theo lịch cổ."},
+      {name:"Đại Hao",days:["Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ"],desc:"Gắn với hao tổn, tiền tài."},
+      {name:"Tử Khí",days:["Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ"],desc:"Hung tinh, thường khuyên tránh việc lớn."},
+      {name:"Quan Phù",days:["Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ"],desc:"Cẩn trọng việc quan, tranh tụng."},
+      {name:"Tiểu Hao",days:["Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn"],desc:"Kỵ xuất nhập, tiền tài theo lịch cổ."},
+      {name:"Sát Chủ",days:["Tý","Tỵ","Mùi","Mão","Thân","Tuất","Sửu","Hợi","Ngọ","Dậu","Dần","Thìn"],desc:"Ngày bị kiêng trong nhiều việc trọng đại."},
+      {name:"Thiên Hỏa",days:["Tý","Mão","Ngọ","Dậu","Tý","Mão","Ngọ","Dậu","Tý","Mão","Ngọ","Dậu"],desc:"Kiêng việc liên quan bếp lửa, xây sửa theo từng bảng."},
+      {name:"Địa Hỏa",days:["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"],desc:"Kiêng việc xây dựng, động thổ theo lịch cổ."},
+      {name:"Hỏa Tai",days:["Sửu","Mùi","Dần","Thân","Mão","Dậu","Thìn","Tuất","Tỵ","Hợi","Tý","Ngọ"],desc:"Hung tinh liên quan hỏa tai trong quan niệm cổ."},
+      {name:"Nguyệt Phá",days:["Thân","Tuất","Tuất","Hợi","Sửu","Sửu","Dần","Thìn","Thìn","Tỵ","Mùi","Mùi"],desc:"Thường kiêng làm nhà."},
+      {name:"Băng Tiêu Ngọa Giải",days:["Tỵ","Tý","Sửu","Thân","Mão","Tuất","Hợi","Ngọ","Mùi","Dần","Dậu","Thìn"],desc:"Thường kiêng làm nhà và việc lớn; tên sao có dị bản."},
+      {name:"Thổ Cấm",days:["Hợi","Hợi","Hợi","Dần","Dần","Dần","Tỵ","Tỵ","Tỵ","Thân","Thân","Thân"],desc:"Kiêng động thổ."},
+      {name:"Thổ Kỵ / Vãng Vong",days:["Dần","Tỵ","Thân","Hợi","Mão","Ngọ","Dậu","Tý","Thìn","Mùi","Tuất","Sửu"],desc:"Thường kiêng xuất hành, giá thú."},
+      {name:"Cô Thần",days:["Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu"],desc:"Thường kiêng cưới hỏi."},
+      {name:"Quả Tú",days:["Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão"],desc:"Thường kiêng cưới hỏi."}
+    ];
+    const NGOC_HAP_TRUNG_TANG = ["Giáp","Ất","Mậu","Bính","Đinh","Kỷ","Canh","Tân","Kỷ","Nhâm","Quý","Mậu"];
+    const NGOC_HAP_TRUNG_PHUC = ["Canh","Tân","Kỷ","Nhâm","Quý","Mậu","Giáp","Ất","Kỷ","Bính","Đinh","Mậu"];
+    // Bản Tân Việt (2001) ghi tháng 7 ngày 8 và 29; một số bản lịch khác ghi ngày 2 và 29.
+    const DUONG_CONG_DAYS = [13,11,9,7,5,3,8,27,25,23,21,19];
+
+    function getNgocHapStars(monthIndex, dayCan, dayChi) {
+      const good = NGOC_HAP_GOOD_RULES
+        .filter(rule => rule.days[monthIndex] === dayChi)
+        .map(rule => ({name:rule.name,desc:rule.desc}));
+      const bad = NGOC_HAP_BAD_RULES
+        .filter(rule => rule.days[monthIndex] === dayChi)
+        .map(rule => ({name:rule.name,desc:rule.desc}));
+      if (NGOC_HAP_TRUNG_TANG[monthIndex] === dayCan) bad.push({name:"Trùng Tang",desc:"Theo lịch cổ, thường kiêng hôn nhân, mai táng, cải táng."});
+      if (NGOC_HAP_TRUNG_PHUC[monthIndex] === dayCan) bad.push({name:"Trùng Phục",desc:"Theo lịch cổ, thường kiêng hôn nhân, mai táng, cải táng."});
+      return {goodStars:good,badStars:bad};
+    }
 
     function findPairMate(pairs, chi) {
       const pair = pairs.find((p) => p.includes(chi));
@@ -2079,10 +2130,9 @@
         else badHours.push(entry);
       }
 
-      // Thần ngày Hoàng/Hắc Đạo: chỉ đưa đúng thần ngày đã tính được.
-      // Chưa đồng nhất mục này với toàn bộ sao Ngọc Hạp Thông Thư.
-      const goodStars = dayStar.type === "Hoàng Đạo" ? [dayStar] : [];
-      const badStars = dayStar.type === "Hắc Đạo" ? [dayStar] : [];
+      // An sao Ngọc Hạp theo tháng âm và địa chi ngày; Trùng Tang/Phục theo Can ngày.
+      const lunarMonthIndex = (lunar.month - 1 + 12) % 12;
+      const {goodStars,badStars} = getNgocHapStars(lunarMonthIndex, dayCan, dayChi);
 
       // Tuổi xung (Lục xung với chi ngày)
       const clashChiIdx = (dayChiIdx + 6) % 12;
@@ -2105,10 +2155,9 @@
       const tabooDays = [];
       if ([3, 7, 13, 18, 22, 27].includes(lunar.day)) tabooDays.push("Tam Nương");
       if ([5, 14, 23].includes(lunar.day)) tabooDays.push("Nguyệt Kỵ");
-      if (lunar.day === DUONG_CONG_DAYS[(lunar.month - 1) % 12] ||
-          (lunar.month === 7 && lunar.day === 29)) tabooDays.push("Dương Công kỵ nhật");
-      const SAT_CHU_BY_MONTH = [5, 4, 6, 2, 10, 1, 0, 8, 3, 11, 7, 9];
-      if (dayChiIdx === SAT_CHU_BY_MONTH[(lunar.month - 1) % 12]) tabooDays.push("Sát Chủ");
+      if (lunar.day === DUONG_CONG_DAYS[lunarMonthIndex] ||
+          (lunar.month === 7 && lunar.day === 29)) tabooDays.push("Dương Công kỵ nhật (bản Tân Việt 2001)");
+      if (NGOC_HAP_BAD_RULES.find(rule => rule.name === "Sát Chủ").days[lunarMonthIndex] === dayChi) tabooDays.push("Sát Chủ");
 
       // Hướng xuất hành Hạc Thần (chu kỳ 60 Hoa Giáp)
       const sexagenaryDay = (jd + 49) % 60;
