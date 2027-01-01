@@ -247,7 +247,7 @@ assert([0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,0]
 const solarLongitudeCrossed = new Function(extractFunction('solarLongitudeCrossed') + '; return solarLongitudeCrossed;')();
 assert(solarLongitudeCrossed(10, 20, 15) && !solarLongitudeCrossed(10, 20, 20) &&
   solarLongitudeCrossed(359, 1, 0) && !solarLongitudeCrossed(359, 1, 2) &&
-  solarLongitudeCrossed(20, 10, 15) && !solarLongitudeCrossed(20, 10, 25),
+  solarLongitudeCrossed(350, 10, 355) && !solarLongitudeCrossed(350, 10, 25),
   'Hàm nhận diện tiết khí qua mốc 0° có lỗi.');
 assert(html.includes('vnToday.hour = now.hour') && html.includes('previousHour !== now.hour') &&
   html.includes('hourChanged && wasViewingToday'),
