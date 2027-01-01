@@ -636,6 +636,40 @@
       line-height: 1.35;
     }
 
+    .relation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 14px;
+      row-gap: 5px;
+    }
+    .relation-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+      padding: 3px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .relation-label {
+      flex: 0 0 82px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .relation-value {
+      min-width: 0;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    @media (max-width: 360px) {
+      .relation-grid { column-gap: 8px; }
+      .relation-label { flex-basis: 72px; font-size: 11px; }
+      .relation-value { font-size: 12px; }
+    }
+
     .hours-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1601,17 +1635,14 @@
           </section>
           <section class="section-card">
             <h2 class="section-title">Quan hệ địa chi ngày</h2>
-            <div class="info-grid">
-              <div class="info-item"><div class="info-label">Tam hợp</div><div class="info-value" id="relationTamHop">--</div></div>
-              <div class="info-item"><div class="info-label">Lục hợp</div><div class="info-value" id="relationLucHop">--</div></div>
-              <div class="info-item"><div class="info-label">Lục xung</div><div class="info-value" id="relationLucXung">--</div></div>
-              <div class="info-item"><div class="info-label">Tương hại</div><div class="info-value" id="relationTuongHai">--</div></div>
-              <div class="info-item"><div class="info-label">Tương hình</div><div class="info-value" id="relationTuongHinh">--</div></div>
-              <div class="info-item"><div class="info-label">Lục phá</div><div class="info-value" id="relationLucPha">--</div></div>
+            <div class="relation-grid">
+              <div class="relation-item"><span class="relation-label">Tam hợp</span><span class="relation-value" id="relationTamHop">--</span></div>
+              <div class="relation-item"><span class="relation-label">Lục hợp</span><span class="relation-value" id="relationLucHop">--</span></div>
+              <div class="relation-item"><span class="relation-label">Lục xung</span><span class="relation-value" id="relationLucXung">--</span></div>
+              <div class="relation-item"><span class="relation-label">Tương hại</span><span class="relation-value" id="relationTuongHai">--</span></div>
+              <div class="relation-item"><span class="relation-label">Tương hình</span><span class="relation-value" id="relationTuongHinh">--</span></div>
+              <div class="relation-item"><span class="relation-label">Lục phá</span><span class="relation-value" id="relationLucPha">--</span></div>
             </div>
-          </section>
-          <section class="section-card">
-            <h2 class="section-title">Căn cứ và cách hiểu</h2>
           </section>
 
 
