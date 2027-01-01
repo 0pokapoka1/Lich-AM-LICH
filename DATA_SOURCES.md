@@ -34,7 +34,7 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 
 ## 4. Bảng sao Ngọc Hạp đã nhập
 
-Ứng dụng đã nhập bảng 13 cát tinh và 18 hung tinh theo tháng âm / địa chi ngày, cùng Trùng Tang và Trùng Phục theo Can ngày, từ *Một trăm điều nên biết về phong tục Việt Nam*, Điều 105 (NXB Văn hóa dân tộc, 2001; [bản số hóa](https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/848/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-1f69474e-c83a-4475-9fd0-f327d5e6eaad.pdf)). Nội dung này đối chiếu với truyền thống sách Ngọc Hạp; đây là nguồn biên khảo thứ cấp, không thay thế việc đối chiếu toàn bộ từng trang Hán Nôm.
+Ứng dụng đã nhập 13 quy tắc cát tinh và 16 quy tắc hung tinh theo tháng âm / địa chi ngày; thêm Trùng Tang và Trùng Phục theo Can ngày, tổng cộng tối đa 18 loại hung tinh. Nguồn đối chiếu là *Một trăm điều nên biết về phong tục Việt Nam*, Điều 105 (NXB Văn hóa dân tộc, 2001; [bản số hóa](https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/848/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-1f69474e-c83a-4475-9fd0-f327d5e6eaad.pdf)). Nội dung này đối chiếu với truyền thống sách Ngọc Hạp; đây là nguồn biên khảo thứ cấp, không thay thế việc đối chiếu toàn bộ từng trang Hán Nôm.
 
 Bản scan gốc để tiếp tục kiểm tra:
 - [Ngọc hạp toản yếu thông dụng, Hà Nội 1926 — Thư viện Quốc gia](https://lib.nomfoundation.org/collection/1/volume/1047/).
