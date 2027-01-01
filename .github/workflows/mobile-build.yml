@@ -34,6 +34,10 @@ jobs:
             try {
               const current = await github.rest.repos.getContent({ owner, repo, path: 'package-lock.json', ref: branch });
               sha = current.data.sha;
+              if (Buffer.from(current.data.content, 'base64').toString('utf8') === content) {
+                core.info('package-lock.json is already current; no commit needed.');
+                return;
+              }
             } catch (error) {
               if (error.status !== 404) throw error;
             }
