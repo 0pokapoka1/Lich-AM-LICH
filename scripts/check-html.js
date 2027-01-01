@@ -268,9 +268,8 @@ for (let day = 0; day < 60; day++) {
   assert(actual === expected, 'Hạc Thần sai ở ngày thứ ' + day + ' tính từ Kỷ Dậu.');
 }
 const dayZero = calendar.convertSolar2Lunar(7, 1, 2000, 7);
-assert(dayZero.day === 1 || dayZero.day > 0, 'Không tính được ngày lịch tại mốc 2000.');
-assert((calendar.convertSolar2Lunar(7, 1, 2000, 7).jd + 49) % 60 === 0,
-  'Mốc Can Chi ngày 07/01/2000 phải là Giáp Tý.');
+assert(dayZero.jd === 2451551 && (dayZero.jd + 49) % 60 === 0 && napAm[0] === 'Hải Trung Kim',
+  'Mốc 07/01/2000 phải khớp ngày Giáp Tý và Nạp âm Hải Trung Kim.');
 const getCungNumber = new Function(extractFunction('getCungNumber') + '; return getCungNumber;')();
 assert(getCungNumber(1984, 'nam') === 7 && getCungNumber(1984, 'nữ') === 8 &&
   getCungNumber(2000, 'nam') === 9 && getCungNumber(2000, 'nữ') === 6,
