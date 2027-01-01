@@ -1368,6 +1368,40 @@
             <div class="star-chips" id="goodStarsList"></div>
             <div class="info-label" style="margin-top:12px;margin-bottom:4px;">Hung tinh (Sao xấu)</div>
             <div class="star-chips" id="badStarsList"></div>
+            <p class="muted-note" style="margin-top:10px;">Danh sách phía trên chỉ hiển thị sao đã được xác định theo bảng an sao của ngày. Không có tên sao ở đây không đồng nghĩa ngày đó không có sao tốt hoặc sao xấu.</p>
+            <details style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+              <summary style="cursor:pointer;font-weight:600;">Tra cứu ý nghĩa các sao thường gặp</summary>
+              <p class="muted-note" style="margin:8px 0;">Đây là phần giải nghĩa để tra cứu, không phải danh sách sao đang chiếu trong ngày được chọn. Nội dung tóm lược theo một bảng Ngọc Hạp lưu truyền ở Việt Nam; sách lịch có dị bản và đây là quan niệm chọn ngày dân gian, không phải kết luận khoa học.</p>
+              <div class="info-label" style="margin:10px 0 4px;">Cát tinh – sao tốt</div>
+              <ul style="margin:4px 0 10px;padding-left:20px;">
+                <li><strong>Thiên Đức, Nguyệt Đức:</strong> được xem là cát tinh có ý nghĩa tốt rộng, thường được coi trọng khi chọn ngày.</li>
+                <li><strong>Thiên Giải:</strong> mang ý nghĩa giải trừ điều bất lợi theo quan niệm cổ.</li>
+                <li><strong>Thiên Hỷ:</strong> chủ niềm vui, hỷ sự; thường được ưu tiên khi xem cưới hỏi.</li>
+                <li><strong>Thiên Quý:</strong> cát tinh, được xếp vào nhóm sao tốt chung.</li>
+                <li><strong>Tam Hợp:</strong> biểu thị sự hòa hợp theo quan hệ địa chi; được xếp vào nhóm sao tốt.</li>
+                <li><strong>Sinh Khí:</strong> thường được chọn cho làm nhà, sửa nhà, động thổ, trồng cây.</li>
+                <li><strong>Thiên Thành:</strong> thuận cho cưới gả và giao dịch.</li>
+                <li><strong>Thiên Quan:</strong> thường được xem là thuận cho xuất hành và giao dịch.</li>
+                <li><strong>Lộc Mã:</strong> thường gắn với xuất hành, di chuyển.</li>
+                <li><strong>Thiên Ân:</strong> thường được xem là thuận cho làm nhà, khai trương.</li>
+              </ul>
+              <div class="info-label" style="margin:10px 0 4px;">Hung tinh – sao xấu</div>
+              <ul style="margin:4px 0 10px;padding-left:20px;">
+                <li><strong>Thiên Cương, Thụ Tử:</strong> thuộc nhóm ngày bị xem là bất lợi; Thụ Tử thường bị kiêng rộng trong việc lớn.</li>
+                <li><strong>Đại Hao:</strong> thường gắn với hao tổn, bất lợi về tài chính và việc lớn.</li>
+                <li><strong>Tử Khí, Quan Phù:</strong> được xếp vào nhóm sao xấu, thường khuyên thận trọng với việc trọng đại.</li>
+                <li><strong>Tiểu Hao:</strong> thường kiêng việc xuất nhập, tiền tài.</li>
+                <li><strong>Sát Chủ:</strong> sao kỵ mạnh theo một số bảng; thường tránh dùng ngày cho việc trọng đại.</li>
+                <li><strong>Thiên Hỏa, Địa Hỏa, Hỏa Tai:</strong> nhóm sao mang ý nghĩa hỏa tai; thường được khuyên tránh việc liên quan xây dựng, sửa chữa theo từng bảng.</li>
+                <li><strong>Nguyệt Phá:</strong> thường kiêng làm nhà, động thổ.</li>
+                <li><strong>Băng Tiêu Ngọa Giải:</strong> thường kiêng làm nhà và các việc lớn.</li>
+                <li><strong>Thổ Cấm:</strong> thường kiêng động thổ.</li>
+                <li><strong>Vãng Vong:</strong> thường kiêng xuất hành và giá thú.</li>
+                <li><strong>Cô Thần, Quả Tú:</strong> thường kiêng cưới hỏi.</li>
+                <li><strong>Trùng Tang, Trùng Phục:</strong> thường kiêng hôn nhân, mai táng, cải táng.</li>
+              </ul>
+              <p class="muted-note">Không nên chỉ đếm số sao tốt/xấu để kết luận cả ngày. Cần xem sao đó kỵ hoặc hợp đúng việc định làm; một ngày có thể đồng thời xuất hiện cả cát tinh lẫn hung tinh.</p>
+            </details>
           </section>
 
           <section class="section-card">
@@ -2504,9 +2538,9 @@
 
       // Kiêng kỵ & Khái niệm Hoàng / Hắc Đạo
       { cat: "kieng", title: "Ngày Hoàng Đạo", badge: "Tốt", cls: "good",
-        body: "Ngày có các sao tốt (Thanh Long, Minh Đường, Kim Quỹ, Thiên Đức, Ngọc Đường, Tư Mệnh) chiếu. Thuận lợi để khởi sự, cưới hỏi, khai trương, xuất hành." },
+        body: "Theo phép tính 12 thần trực nhật, ngày được xếp Hoàng Đạo khi gặp một trong sáu vị thần: Thanh Long, Minh Đường, Kim Quỹ, Kim Đường (Bảo Quang), Ngọc Đường hoặc Tư Mệnh. Đây là hệ thống phân loại ngày riêng, không phải danh sách Cát tinh Ngọc Hạp." },
       { cat: "kieng", title: "Ngày Hắc Đạo", badge: "Cẩn trọng", cls: "bad",
-        body: "Ngày có các sao xấu (Thiên Hình, Chu Tước, Bạch Hổ, Thiên Lao, Huyền Vũ, Câu Trận) chiếu. Không nhất thiết phải kiêng tuyệt đối mọi việc, nhưng nên cẩn trọng với đại sự." },
+        body: "Theo phép tính 12 thần trực nhật, ngày được xếp Hắc Đạo khi gặp một trong sáu vị thần: Thiên Hình, Chu Tước, Bạch Hổ, Thiên Lao, Huyền Vũ hoặc Câu Trận. Đây là hệ thống phân loại ngày riêng, không phải danh sách Hung tinh Ngọc Hạp; không có nghĩa mọi việc trong ngày đều xấu." },
       { cat: "kieng", title: "Ngày Tam Nương", badge: "Kiêng kỵ", cls: "bad",
         body: "Gồm 6 ngày Âm lịch mỗi tháng: <strong>3, 7, 13, 18, 22, 27</strong>. Theo quan niệm dân gian Việt Nam, đây là những ngày xấu, nên tránh khởi sự lớn như cưới hỏi, khai trương, động thổ, xuất hành xa." },
       { cat: "kieng", title: "Ngày Nguyệt Kỵ", badge: "Kiêng kỵ", cls: "bad",
