@@ -2402,10 +2402,10 @@
 
       document.getElementById("goodStarsList").innerHTML = info.goodStars.length
         ? info.goodStars.map((s) => `<span class="star-chip good">${s.name} — ${s.desc}</span>`).join("")
-        : '<span class="muted-note">Thần ngày hiện tại thuộc hệ Hắc Đạo; không có cát thần trong hệ 12 thần này.</span>';
+        : '<span class="muted-note">Không có cát tinh trong bảng Ngọc Hạp đang áp dụng cho ngày này.</span>';
       document.getElementById("badStarsList").innerHTML = info.badStars.length
         ? info.badStars.map((s) => `<span class="star-chip bad">${s.name} — ${s.desc}</span>`).join("")
-        : '<span class="muted-note">Thần ngày hiện tại thuộc hệ Hoàng Đạo; không có hung thần trong hệ 12 thần này.</span>';
+        : '<span class="muted-note">Không có hung tinh trong bảng Ngọc Hạp đang áp dụng cho ngày này.</span>';
 
       document.getElementById("badHoursGrid").innerHTML = info.badHours.map((h) => `
         <div class="hour-chip bad-hour ${h.idx === curHourChi ? "current" : ""}">
