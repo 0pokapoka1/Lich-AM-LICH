@@ -1445,6 +1445,8 @@
                 <div class="info-label">Giờ xuất hành theo Lý Thuần Phong</div>
                 <div class="muted-note">Chia 6 khắc, mỗi khắc ứng với hai giờ địa chi. Kết quả là quan niệm chọn giờ dân gian.</div>
                 <div class="info-grid" id="lyThuanPhongHoursGrid"></div>
+                <div class="info-label" style="margin-top:10px;">Lượt trở về</div>
+                <div class="muted-note">Các sách và bảng đang dùng chưa cung cấp một phép tính riêng, thống nhất cho giờ hoặc hướng trở về. Ứng dụng không tự suy diễn hướng trở về từ hướng xuất hành; có thể tra giờ trong ngày và điều kiện hành trình thực tế.</div>
               </div>
             </div>
           </section>
@@ -2009,7 +2011,7 @@
       const names = {1:"Đại An",2:"Tốc Hỷ",3:"Lưu Niên",4:"Xích Khẩu",5:"Tiểu Cát",0:"Tuyệt Lộ"};
       return groups.map((g,i) => ({
         label:g.label,
-        result:names[((lunar.day+lunar.month+i+1)%6)]
+        result:names[((lunar.day+lunar.month+i-1+6)%6)]
       }));
     }
 
@@ -2046,7 +2048,8 @@
       const tietKhi = TIET_KHI[tietIdx];
       const solarMonthOffset = Math.floor(((sunDeg - 315 + 360) % 360) / 30);
       const monthChiIdx = (solarMonthOffset + 2) % 12;
-      const monthCanIdx = ((yearCanIdx % 5) * 2 + 2 + solarMonthOffset) % 10;
+      const solarYearCanIdx = sunDeg < 315 ? (yearCanIdx + 9) % 10 : yearCanIdx;
+      const monthCanIdx = ((solarYearCanIdx % 5) * 2 + 2 + solarMonthOffset) % 10;
       const monthCanChi = `${CAN[monthCanIdx]} ${CHI[monthChiIdx]}`;
 
       // 12 Trực tính theo nguyệt kiến của tiết khí hiện hành.
