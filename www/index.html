@@ -336,21 +336,29 @@
     .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 
     .weekday {
+      position: relative;
       display: flex;
       align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px 8px;
+      justify-content: center;
       font-family: var(--font-serif);
       font-size: 20px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 2px;
+      min-height: 30px;
     }
 
     .weekday.sunday { color: var(--red-primary); }
     .weekday-holiday {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 42%;
+      text-align: left;
       font-family: var(--font-sans);
       font-size: 12px;
+      line-height: 1.25;
       font-weight: 600;
       color: var(--red-primary);
     }
@@ -381,25 +389,19 @@
     .day-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 14px;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 12px;
+      line-height: 1.35;
+      margin: 0 0 8px;
     }
 
-    .day-badge.good {
-      background: var(--good-bg);
-      color: var(--good);
-      border: 1px solid rgba(31, 111, 67, 0.25);
-    }
-
-    .day-badge.bad {
-      background: var(--bad-bg);
-      color: var(--bad);
-      border: 1px solid rgba(158, 42, 43, 0.25);
-    }
+    .day-badge.good { color: var(--good); }
+    .day-badge.bad { color: var(--bad); }
 
     .quote-box {
       display: flex;
@@ -1246,10 +1248,11 @@
     .content { padding: 10px 12px calc(78px + var(--safe-bottom)); }
     .bloc-header { padding: 8px 12px; }
     .bloc-body { padding: 11px 12px 10px; }
-    .weekday { font-size: 17px; margin-bottom: 0; }
+    .weekday { font-size: 17px; min-height: 25px; margin-bottom: 0; }
+    .weekday-holiday { font-size: 11px; max-width: 40%; }
     .solar-day-big { font-size: clamp(68px, 18vw, 78px); line-height: .9; margin: 1px 0 5px; }
     .holiday-banner { font-size: 12px; padding: 3px 10px; margin-bottom: 6px; }
-    .day-badge { font-size: 13px; padding: 4px 11px; margin-bottom: 7px; }
+    .day-badge { font-size: 12px; margin-bottom: 6px; }
     .quote-box { min-height: 42px; font-size: 13px; line-height: 1.4; padding: 6px 8px 0; }
     .lunar-strip { padding: 9px 12px; gap: 8px; }
     .lunar-main { font-size: 21px; }
@@ -1328,9 +1331,9 @@
             <span class="corner br"></span>
 
             <div class="weekday"><span id="weekdayText">Thứ Sáu</span><span class="weekday-holiday" id="weekdayHoliday"></span></div>
-            <div class="solar-day-big" id="solarDayBig">1</div>
-            <div id="dayBadgeWrap"></div>
             <div class="taboo-wrap" id="tabooWrap"></div>
+            <div id="dayBadgeWrap"></div>
+            <div class="solar-day-big" id="solarDayBig">1</div>
             <div class="quote-box" id="quoteText"></div>
           </div>
 
@@ -2417,19 +2420,19 @@
       const wdEl = document.getElementById("weekdayText");
       wdEl.textContent = WEEKDAYS[info.wdIdx];
       wdEl.classList.toggle("sunday", info.wdIdx === 0);
-      document.getElementById("weekdayHoliday").textContent = info.holiday ? `· ${info.holiday}` : "";
+      document.getElementById("weekdayHoliday").textContent = info.holiday || "";
 
       document.getElementById("solarDayBig").textContent = info.dd;
 
-      const badgeWrap = document.getElementById("dayBadgeWrap");
-      badgeWrap.innerHTML = info.isHoangDao
-        ? `<span class="day-badge good">● Ngày Hoàng Đạo</span>`
-        : `<span class="day-badge bad">● Ngày Hắc Đạo</span>`;
-
       const tabooWrap = document.getElementById("tabooWrap");
       tabooWrap.innerHTML = info.tabooDays.length
-        ? info.tabooDays.map((t) => `<span class="taboo-badge">⚠ ${t}</span>`).join("")
+        ? info.tabooDays.map((t) => `<span class="taboo-badge">${t}</span>`).join("")
         : "";
+
+      const badgeWrap = document.getElementById("dayBadgeWrap");
+      badgeWrap.innerHTML = info.isHoangDao
+        ? `<span class="day-badge good">Ngày Hoàng Đạo</span>`
+        : `<span class="day-badge bad">Ngày Hắc Đạo</span>`;
 
       document.getElementById("quoteText").textContent = info.quote;
 
