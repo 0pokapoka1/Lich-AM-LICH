@@ -2709,7 +2709,7 @@
       const leap = parseInt(document.getElementById("lLeap").value, 10) || 0;
       const resBox = document.getElementById("l2sResult");
       if (!y || y < MIN_SUPPORTED_YEAR || y > MAX_SUPPORTED_YEAR) {
-        resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ 1900 đến 2100.</div>`;
+        resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ ${MIN_SUPPORTED_YEAR} đến ${MAX_SUPPORTED_YEAR}.</div>`;
         return;
       }
       const solar = convertLunar2Solar(d, m, y, leap, TZ);
