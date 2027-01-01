@@ -241,7 +241,7 @@ assert(html.includes('"Bích", "Thủy Du", "Tốt"') && html.includes('"Tỉnh"
 assert(html.includes('8/7 & 29/7') && !html.includes('1/7 & 29/7'),
   'Cẩm nang Dương Công phải thống nhất bản Tân Việt 2001: ngày 8 và 29 tháng 7.');
 const getCurrentHourChiIndex = new Function(extractFunction('getCurrentHourChiIndex') + '; return getCurrentHourChiIndex;')();
-assert([0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11]
+assert([0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,0]
   .every((expected, hour) => getCurrentHourChiIndex(hour) === expected),
   'Bảng chuyển giờ sang địa chi không đúng.');
 const solarLongitudeCrossed = new Function(extractFunction('solarLongitudeCrossed') + '; return solarLongitudeCrossed;')();
