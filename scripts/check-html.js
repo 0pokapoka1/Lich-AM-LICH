@@ -139,7 +139,7 @@ const calendarFunctionNames = [
 const calendarCode = calendarFunctionNames.map(extractFunction).join('\n');
 const calendar = new Function(
   'const TZ = 7; const PI = Math.PI;\n' + calendarCode +
-  '\nreturn { convertSolar2Lunar, convertLunar2Solar, getLeapMonthForLunarYear };'
+  '\nreturn { jdFromDate, jdToDate, convertSolar2Lunar, convertLunar2Solar, getLeapMonthForLunarYear };'
 )();
 for (const [day, month, year] of [
   [22, 1, 2023], [10, 2, 2024], [29, 1, 2025],
