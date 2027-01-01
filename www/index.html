@@ -1304,7 +1304,7 @@
               <div class="info-value" id="taiThanValue">--</div>
             </div>
             <div class="info-item full">
-              <div class="info-label">Tuổi xung khắc</div>
+              <div class="info-label">Địa chi xung (Lục xung)</div>
               <div class="info-value" id="tuoiXungValue">--</div>
             </div>
           </div>
@@ -1340,7 +1340,7 @@
 
         <div class="expand-panel" id="expandDetailsPanel">
           <section class="section-card">
-            <h2 class="section-title">Sao chiếu mệnh & Nhị Thập Bát Tú</h2>
+            <h2 class="section-title">Sao ngày & Nhị Thập Bát Tú</h2>
             <div class="info-grid">
               <div class="info-item full">
                 <div class="info-label">Sao ngày (Hoàng / Hắc Đạo)</div>
@@ -1949,9 +1949,7 @@
 
       // Tuổi xung (Lục xung với chi ngày)
       const clashChiIdx = (dayChiIdx + 6) % 12;
-      const clashCan1 = (dayCanIdx + 4) % 10;
-      const clashCan2 = (dayCanIdx + 6) % 10;
-      const tuoiXung = `${CAN[clashCan1]} ${CHI[clashChiIdx]}, ${CAN[clashCan2]} ${CHI[clashChiIdx]}`;
+      const tuoiXung = CHI[clashChiIdx];
       const tuoiHop = TAM_HOP[dayChiIdx];
 
       // Lễ Tết: ngày cuối tháng Chạp có thể là 29 hoặc 30 tùy năm.
@@ -1961,7 +1959,7 @@
         const lunarDay30 = convertLunar2Solar(30, 12, lunar.year, 0, TZ);
         const lastDayOfLunarYear = lunarDay30 ? 30 : 29;
         if (lunar.day === lastDayOfLunarYear) {
-          lunarHoliday = [lunarHoliday, "Giao thừa (Tất niên)"].filter(Boolean).join(" · ");
+          lunarHoliday = [lunarHoliday, "Ngày cuối năm (Tất niên)"].filter(Boolean).join(" · ");
         }
       }
       const holiday = [lunarHoliday, solarHoliday].filter(Boolean).join(" · ");
@@ -1975,15 +1973,18 @@
 
       // Hướng xuất hành Hạc Thần (chu kỳ 60 Hoa Giáp)
       const sexagenaryDay = (jd + 49) % 60;
-      let hacThan = "Chưa có dữ liệu quy tắc cho ngày này";
-      if (sexagenaryDay >= 0 && sexagenaryDay <= 4) hacThan = "Đông Bắc";
-      else if (sexagenaryDay >= 5 && sexagenaryDay <= 10) hacThan = "Đông";
-      else if (sexagenaryDay >= 11 && sexagenaryDay <= 15) hacThan = "Đông Nam";
-      else if (sexagenaryDay >= 16 && sexagenaryDay <= 21) hacThan = "Nam";
-      else if (sexagenaryDay >= 22 && sexagenaryDay <= 26) hacThan = "Tây Nam";
-      else if (sexagenaryDay >= 27 && sexagenaryDay <= 32) hacThan = "Tây";
-      else if (sexagenaryDay >= 33 && sexagenaryDay <= 37) hacThan = "Tây Bắc";
-      else if (sexagenaryDay >= 38 && sexagenaryDay <= 43) hacThan = "Bắc";
+      // Chu kỳ Hạc Thần lấy Kỷ Dậu làm mốc: 44 ngày hạ phương,
+      // 16 ngày còn lại ở trên trời, không quy về một hướng mặt đất.
+      const hacThanDay = (sexagenaryDay - 45 + 60) % 60;
+      let hacThan = "Trên trời (không hạ phương)";
+      if (hacThanDay <= 4) hacThan = "Đông Bắc";
+      else if (hacThanDay <= 10) hacThan = "Đông";
+      else if (hacThanDay <= 15) hacThan = "Đông Nam";
+      else if (hacThanDay <= 21) hacThan = "Nam";
+      else if (hacThanDay <= 26) hacThan = "Tây Nam";
+      else if (hacThanDay <= 32) hacThan = "Tây";
+      else if (hacThanDay <= 37) hacThan = "Tây Bắc";
+      else if (hacThanDay <= 43) hacThan = "Bắc";
 
       // Xuất hành theo Lý Thuần Phong (chu kỳ 6 ngày: Đại An -> Không Vong)
       const LY_THUAN_PHONG = [
