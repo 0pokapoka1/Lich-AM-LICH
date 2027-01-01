@@ -1944,19 +1944,57 @@
       "Kiến":"Tốt","Trừ":"Bình","Mãn":"Tốt","Bình":"Tốt","Định":"Tốt","Chấp":"Bình",
       "Phá":"Xấu","Nguy":"Xấu","Thành":"Tốt","Thu":"Bình","Khai":"Tốt","Bế":"Xấu"
     };
+    // Gợi ý theo ý nghĩa truyền thống của Thập Nhị Trực.
+    // Các lịch cổ có dị bản; đây là danh sách thực hành tổng hợp, không phải lệnh cấm tuyệt đối.
     const TRUC_ADVICE = {
-      "Kiến": { do: "Mở đầu công việc, xuất hành, nhận chức, cầu tài và giao dịch; hợp bắt đầu kế hoạch mới.", avoid: "Động thổ, đào giếng, an táng; tránh khởi công việc thuộc nhóm bị kiêng theo Trực Kiến." },
-      "Trừ": { do: "Dọn dẹp, sửa bỏ điều cũ, chữa bệnh, giải trừ, tẩy uế và cúng tế.", avoid: "Cưới hỏi, ký kết hoặc khai trương lớn; cân nhắc hoãn chuyến đi xa nếu có thể." },
-      "Mãn": { do: "Khai trương, cầu tài, mở rộng việc làm ăn, làm phúc và tổ chức sum họp.", avoid: "Kiện tụng, nhậm chức và các việc cần sự khởi đầu ổn định; một số lịch còn kiêng trồng trọt." },
-      "Bình": { do: "Sửa đường, tu bổ nhà cửa, làm việc thường nhật, gặp gỡ và hòa giải.", avoid: "Khai trương, động thổ, cưới hỏi hoặc việc cần tạo bước khởi đầu lớn." },
-      "Định": { do: "Cưới hỏi, ký hợp đồng, giao dịch mua bán, nhập học và xác lập cam kết.", avoid: "Kiện tụng, tranh chấp, thay đổi bất thường; một số phép chọn ngày kiêng xuất hành xa." },
-      "Chấp": { do: "Xây dựng, tu sửa, tuyển dụng, nhận việc và thực hiện kế hoạch đã định.", avoid: "Khai trương, dọn nhà, xuất hành; không ưu tiên việc cần khởi sự nhanh và thông suốt." },
-      "Phá": { do: "Chữa bệnh, phá dỡ công trình cũ, dọn dẹp và xử lý việc cần loại bỏ.", avoid: "Cưới hỏi, khai trương, mở cửa hàng và việc cần bền vững lâu dài." },
-      "Nguy": { do: "Cúng tế, cầu an, làm việc thiện, nghỉ ngơi và tĩnh dưỡng.", avoid: "Leo cao, đi thuyền, mạo hiểm, khởi công hoặc đầu tư lớn." },
-      "Thành": { do: "Khai trương, cưới hỏi, nhập trạch, cầu học và hoàn tất công việc trọng yếu.", avoid: "Kiện tụng, tranh cãi và việc dễ phát sinh xung đột." },
-      "Thu": { do: "Thu hoạch, thu hồi hoặc cất giữ tài sản, kết toán, bàn giao và làm việc thiện.", avoid: "Khởi công, xuất hành và an táng; không thuận cho việc cần phát triển từ đầu." },
-      "Khai": { do: "Khai trương, xuất hành, nhậm chức, học hành và bắt đầu công việc mới.", avoid: "An táng, tranh chấp và các việc thuộc nhóm đóng lại/kết thúc." },
-      "Bế": { do: "Đắp đê, tu bổ, gia cố, giữ gìn sức khỏe, đọc sách và làm việc mang tính bảo toàn.", avoid: "Khai trương, xuất hành, cưới hỏi và việc cần mở đầu hoặc phát triển." }
+      "Kiến": {
+        do: "Xuất hành, gặp gỡ, cầu danh, nhận chức, cầu tài, giao dịch và khởi sự những kế hoạch thông thường.",
+        avoid: "Động thổ, đào móng, đào giếng, sửa chữa lớn nền móng và an táng. Trực Kiến mang nghĩa khởi lập nhưng thường kiêng việc động thổ."
+      },
+      "Trừ": {
+        do: "Dọn dẹp nhà cửa, vệ sinh, tẩy uế, loại bỏ đồ cũ, chữa bệnh, dùng thuốc và giải quyết những việc tồn đọng.",
+        avoid: "Cưới hỏi, khai trương hoặc mở đầu việc kinh doanh trọng đại. Một số lịch có cách ghi khác nhau về xuất hành và ký kết."
+      },
+      "Mãn": {
+        do: "Cúng tế, cầu phúc, cầu tài, giao dịch thu lợi, mở kho, nhập kho và thu nhận tài sản.",
+        avoid: "An táng, kiện tụng, tranh chấp và nhậm chức. Nhiều phép chọn ngày còn kiêng cưới hỏi hoặc việc cần khởi đầu lâu dài."
+      },
+      "Bình": {
+        do: "Sửa đường, san lấp, trát tường, tu sửa vừa phải, hòa giải, gặp gỡ và giải quyết công việc thường nhật.",
+        avoid: "Đào giếng, khơi mương và những việc đào xới sâu. Với cưới hỏi, khai trương hay việc lớn, cần đối chiếu thêm các yếu tố chọn ngày khác."
+      },
+      "Định": {
+        do: "Cưới hỏi, ăn hỏi, ký kết hợp đồng, lập giao ước, hội họp, yến tiệc, nhập học, nhận chức và an định chỗ ở.",
+        avoid: "Kiện tụng, tranh chấp, gây xung đột và những việc cần thay đổi bất ngờ. Một số lịch còn kiêng chữa bệnh hoặc xuất hành xa."
+      },
+      "Chấp": {
+        do: "Xây dựng, tu sửa, dựng cột, làm hàng rào, trồng trọt và tiếp tục những công việc đã có kế hoạch, khuôn phép rõ ràng.",
+        avoid: "Khai trương, mở cửa hàng, chuyển nhà, xuất hành xa và việc xuất tiền lớn để khởi sự. Các dị bản có thể khác nhau về việc xây dựng."
+      },
+      "Phá": {
+        do: "Phá dỡ nhà cửa hoặc hạng mục cũ, tháo bỏ vật hỏng, dọn bỏ chướng ngại, chữa bệnh và xử lý việc cần loại trừ.",
+        avoid: "Cưới hỏi, khai trương, động thổ xây mới, nhập trạch, ký kết việc trọng đại và những việc cần ổn định lâu dài."
+      },
+      "Nguy": {
+        do: "Cúng tế, cầu an, làm việc thiện, chuẩn bị kế hoạch và giải quyết những việc nhẹ, ít rủi ro.",
+        avoid: "Cưới hỏi, khai trương, động thổ, khởi công lớn, leo cao, đi thuyền hoặc tham gia hoạt động nguy hiểm. Hạn chế quyết định mạo hiểm."
+      },
+      "Thành": {
+        do: "Khai trương, kinh doanh, cưới hỏi, nhập học, nhậm chức, nhập trạch, ký kết và hoàn thành công việc quan trọng.",
+        avoid: "Kiện tụng, tranh chấp và các việc dễ dẫn đến xung đột. Đây thường được xem là Trực tốt cho việc cầu thành tựu."
+      },
+      "Thu": {
+        do: "Thu hoạch, thu tiền, thu hồi công nợ, nhận bàn giao, nhập kho, cất giữ tài sản và kết toán công việc.",
+        avoid: "Khởi công, mở đầu dự án mới, xuất hành xa và an táng. Không ưu tiên việc cần phát triển hoặc mở rộng từ đầu."
+      },
+      "Khai": {
+        do: "Khai trương, mở cửa kinh doanh, xuất hành, cưới hỏi, nhậm chức, nhập học, ký kết và bắt đầu công việc mới.",
+        avoid: "An táng, chôn cất, đào đất làm mộ, săn bắt và những việc mang tính hủy hoại hoặc không thanh sạch theo quan niệm cổ."
+      },
+      "Bế": {
+        do: "Đắp đê, gia cố bờ kè, vá tường, lấp hố, bịt kín, sửa chữa để bảo vệ và cất giữ, bảo quản tài sản.",
+        avoid: "Khai trương, cưới hỏi, xuất hành, nhập trạch và khởi đầu việc kinh doanh hoặc công trình mới."
+      }
     };
 
     // Giờ Hoàng Đạo theo Chi ngày (6 chi giờ tốt)
