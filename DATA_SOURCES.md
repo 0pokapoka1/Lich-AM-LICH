@@ -20,7 +20,7 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 
 - Hoàng Đạo / Hắc Đạo: vòng 12 thần theo tháng âm và địa chi ngày; không đồng nhất với 12 Trực.
 - Giờ Hoàng Đạo: sáu địa chi giờ theo địa chi ngày.
-- 12 Trực: tính từ nguyệt kiến theo tiết khí hiện hành; ngày đổi Trực theo chu kỳ Kiến–Trừ–Mãn–Bình–Định–Chấp–Phá–Nguy–Thành–Thu–Khai–Bế.
+- 12 Trực: tính từ nguyệt kiến theo tiết khí hiện hành; ngày đổi Trực theo chu kỳ Kiến–Trừ–Mãn–Bình–Định–Chấp–Phá–Nguy–Thành–Thu–Khai–Bế. Phân loại chung theo Điều 105 của *Một trăm điều nên biết về phong tục Việt Nam*: Kiến, Mãn, Bình, Định, Thành, Khai tốt; Trừ, Chấp, Thu bình; Phá, Nguy, Bế xấu.
 - Can Chi tháng và 12 Trực dùng nguyệt kiến theo tiết khí, không lấy tháng âm thay thế.
 - Nhị Thập Bát Tú: chu kỳ 28 ngày; kết quả tốt/xấu là diễn giải truyền thống, có thể khác nhau giữa các bản lịch.
 - Giờ Lý Thuần Phong: sáu khắc, mỗi khắc ghép hai giờ địa chi; công thức dùng ngày âm, tháng âm và số khắc.
