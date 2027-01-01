@@ -2558,7 +2558,7 @@
       const wdEl = document.getElementById("weekdayText");
       wdEl.textContent = WEEKDAYS[info.wdIdx];
       wdEl.classList.toggle("sunday", info.wdIdx === 0);
-      document.getElementById("weekdayHoliday").textContent = (info.holiday || "").replace(/ông\s+công/gi, "ông\u00a0công").replace(/ông\s+táo/gi, "ông\u00a0táo");
+      document.getElementById("weekdayHoliday").textContent = (info.holiday || "").replace(/ông\s+công/gi, "ông\u00a0công").replace(/ông\s+táo/gi, "ông\u00a0táo").replace(/Tiễn\s+ông\u00a0công/gi, "Tiễn\u00a0ông\u00a0công");
 
       document.getElementById("solarDayBig").textContent = info.dd;
 
