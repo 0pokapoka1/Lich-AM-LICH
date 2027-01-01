@@ -101,13 +101,13 @@ function extractFunction(name) {
     }
     if (quote) {
       if (escaped) { escaped = false; continue; }
-      if (ch === '\\\\') { escaped = true; continue; }
+      if (ch === String.fromCharCode(92)) { escaped = true; continue; }
       if (ch === quote) quote = null;
       continue;
     }
     if (ch === '/' && next === '/') { lineComment = true; i++; continue; }
     if (ch === '/' && next === '*') { blockComment = true; i++; continue; }
-    if (ch === "'" || ch === '"' || ch === '\`') { quote = ch; continue; }
+    if (ch === "'" || ch === '"' || ch === String.fromCharCode(96)) { quote = ch; continue; }
     if (ch === '{') depth++;
     if (ch === '}' && --depth === 0) return html.slice(start, i + 1);
   }
@@ -121,8 +121,8 @@ const calendarFunctionNames = [
 ];
 const calendarCode = calendarFunctionNames.map(extractFunction).join('\n');
 const calendar = new Function(
-  'const TZ = 7; const PI = Math.PI;\\n' + calendarCode +
-  '\\nreturn { convertSolar2Lunar, convertLunar2Solar, getLeapMonthForLunarYear };'
+  'const TZ = 7; const PI = Math.PI;\n' + calendarCode +
+  '\nreturn { convertSolar2Lunar, convertLunar2Solar, getLeapMonthForLunarYear };'
 )();
 for (const [day, month, year] of [
   [22, 1, 2023], [10, 2, 2024], [29, 1, 2025],
