@@ -20,12 +20,14 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 
 - Hoàng Đạo / Hắc Đạo: vòng 12 thần theo tháng âm và địa chi ngày; không đồng nhất với 12 Trực.
 - Giờ Hoàng Đạo: sáu địa chi giờ theo địa chi ngày.
-- 12 Trực: tính từ nguyệt kiến theo tiết khí hiện hành; ngày đổi Trực theo chu kỳ Kiến–Trừ–Mãn–Bình–Định–Chấp–Phá–Nguy–Thành–Thu–Khai–Bế. Phân loại chung theo Điều 105 của *Một trăm điều nên biết về phong tục Việt Nam*: Kiến, Mãn, Bình, Định, Thành, Khai tốt; Trừ, Chấp, Thu bình; Phá, Nguy, Bế xấu.
+- 12 Trực: tính từ nguyệt kiến theo tiết khí hiện hành; ngày đổi Trực theo chu kỳ Kiến–Trừ–Mãn–Bình–Định–Chấp–Phá–Nguy–Thành–Thu–Khai–Bế. Phân loại chung theo Điều 105 của *Một trăm điều nên biết về phong tục Việt Nam*: Kiến, Mãn, Bình, Định, Thành, Khai tốt; Trừ, Chấp, Thu bình; Phá, Nguy, Bế xấu. Cẩm nang và phần thông tin ngày phải dùng chung bảng TRUC_RATINGS, không tự tạo nhóm riêng.
 - Can Chi năm/tháng trên lịch âm đi theo năm/tháng âm lịch; không đồng nhất với trụ năm/tháng Bát Tự. Riêng 12 Trực và thần sát phụ thuộc nguyệt kiến theo tiết khí hiện hành. Vì vậy Can Chi tháng và Trực có thể đổi mốc khác nhau quanh tiết khí.
 - Nhị Thập Bát Tú: chu kỳ 28 ngày; kết quả tốt/xấu là diễn giải truyền thống, có thể khác nhau giữa các bản lịch.
 - Giờ Lục Nhâm thời khóa (thường gọi giờ Lý Thuần Phong): sáu khắc, mỗi khắc ghép hai giờ địa chi; chỉ số là (ngày âm + tháng âm + số khắc 0–5 − 2) mod 6. Thứ tự dùng theo đối chiếu Ngọc Hạp Ký là Đại An, Lưu Niên, Tốc Hỷ, Xích Khẩu, Tiểu Cát, Tuyệt Lộ. Có lịch đảo Lưu Niên/Tốc Hỷ; ứng dụng chọn thứ tự này và ghi rõ. Chưa có chứng cứ chắc chắn Lý Thuần Phong là tác giả của phép này. Nguồn đối chiếu: [Thiên Lịch — giờ xuất hành theo Lý Thuần Phong](https://thienlich.com/thu-vien/gio-xuat-hanh-theo-ly-thuan-phong), [Lịch Trăng — phương pháp và nguồn](https://lichtrang.vn/phuong-phap).
 - Giờ Hoàng Đạo theo khẩu quyết “Đạo viễn kỷ thời thông đạt / Lộ dao hà nhật hoàn trình”: 12 chữ ứng với 12 giờ; sáu chữ Đạo, Viễn, Thông, Đạt, Dao, Hoàn là các giờ Hoàng Đạo. Ứng dụng hiển thị riêng giờ mang chữ Dao và Hoàn để tra cứu hoàn trình, không tự suy ra hướng trở về. Nguồn: *Việt Nam phong tục* (Phan Kế Bính), mục “Xem ngày kén giờ”, và bản *Thông Thư* có bảng tính giờ.
-- Hạc Thần, Hỷ Thần, Tài Thần: phương vị theo bảng dân gian; không phải chỉ dẫn an toàn thực tế.
+- Hỷ Thần: bảng theo Can ngày dùng trong ứng dụng là Giáp/Kỷ: Đông Bắc; Ất/Canh: Tây Bắc; Bính/Tân: Tây Nam; Đinh/Nhâm: Chính Nam; Mậu/Quý: Đông Nam.
+- Tài Thần: ứng dụng chọn bảng được ghi trong truyền thống Ngọc Hạp thông thư: Giáp/Ất: Đông Bắc; Bính/Đinh: Tây Nam; Mậu/Kỷ: Chính Bắc; Canh/Tân: Chính Đông; Nhâm/Quý: Chính Nam. Một số lịch hiện hành dùng bảng khác theo từng Can, đặc biệt ở Mậu, Kỷ và Quý; không trộn các bảng trong cùng một phép tính. Tham khảo phần đối chiếu phương vị Tài vị của [Lịch Ngày Tốt](https://lichngaytot.com/phong-thuy/xac-dinh-tai-vi-2019-284-193470.html).
+- Hạc Thần, Hỷ Thần, Tài Thần là phương vị biểu tượng trong lịch chọn ngày; không phải chỉ dẫn an toàn thực tế.
 - Tam Nương, Nguyệt Kỵ, Dương Công kỵ nhật và Sát Chủ: quy tắc lịch dân gian, có dị bản giữa các bản lịch.
 - Tứ Ly: ngày trước bốn tiết Xuân phân, Hạ chí, Thu phân, Đông chí; Tứ Tuyệt: ngày trước Lập Xuân, Lập Hạ, Lập Thu, Lập Đông. Ngày được nhận diện theo thời điểm Mặt Trời đi qua kinh độ tiết khí trong múi giờ Việt Nam.
 - Bành Tổ bách kỵ: khẩu quyết dân gian 22 câu theo Can/Chi; *Hiệp Kỷ Biện Phương Thư* chỉ giữ 15 câu. Câu “Mùi bất phục dược” không được dùng như lời khuyên y tế; không tự ý ngừng thuốc, bỏ khám hay trì hoãn điều trị.
@@ -44,5 +46,13 @@ Bảng ngày Dương Công tháng 7 có dị bản: Điều 105 của sách năm
 
 - Bảng sao đã được nhập theo nguồn nêu trên, nhưng cần tiếp tục so từng ô với bản scan gốc 1920/1926 để phát hiện lỗi chép và dị bản. Không tuyên bố đây là toàn bộ mọi hệ thần sát của mọi trường phái.
 - Chưa có căn cứ đủ chắc để tạo quy tắc riêng cho hướng/giờ trở về. Ứng dụng không tự suy ra điều này từ hướng xuất hành.
-- Quan hệ địa chi như lục hợp, tam hợp, xung, hình, hại, phá là quan hệ trong hệ Can Chi; không phải phán quyết về cá nhân.
+- Quan hệ địa chi như lục hợp, tam hợp, xung, hình, hại, phá là quan hệ trong hệ Can Chi; không phải phán quyết về cá nhân. Bảng tương hình đang dùng gồm Tý–Mão; Dần–Tỵ–Thân; Sửu–Mùi–Tuất; tự hình Thìn, Ngọ, Dậu, Hợi.
 - Các kết quả ngày tốt/xấu là tư liệu tập tục chọn ngày, không chứng minh khả năng dự báo may rủi và không thay thế đánh giá thực tế, y tế, pháp lý hay an toàn.
+
+
+## 6. Phạm vi và cách trình bày trong ứng dụng
+
+- Bộ chuyển đổi và điều hướng lịch hỗ trợ năm 1900–2100; điều hướng ngày/tháng không được đi ra ngoài phạm vi này.
+- Ngày 24/12 được ghi là Đêm vọng Giáng sinh; ngày 25/12 là Đại lễ Giáng sinh. Các sinh hoạt mừng lễ có thể bắt đầu từ tối 24/12, nhưng ngày lễ chính là 25/12. Nguồn đối chiếu: [Hội An Heritage](https://hoianheritage.danang.gov.vn/vi/di-san-van-hoa/Le-hoi-truyen-thong/Le-Giang-sinh-164.html), [Hội đồng Giám mục Việt Nam](https://hdgmvietnam.com/chi-tiet/ngay-25-thang-12---dai-le-giang-sinh).
+- Bảo Quang còn được gọi là Thiên Đức hoặc Kim Đường; Huyền Vũ còn gọi Nguyên Vũ; Câu Trận còn gọi Câu Trần. Ứng dụng ghi kèm tên dị danh để tránh hiểu nhầm thành các thần khác nhau. Tham khảo [bảng 12 thần Hoàng/Hắc Đạo và dị danh](https://aihuyenhoc.com/ngay-hoang-dao-hac-dao).
+- Nhị Thập Bát Tú và Nạp âm vẫn được giữ trong phần thông tin mở rộng, không chiếm chỗ của các thông tin thiết thực ở màn hình chính.
