@@ -1840,6 +1840,10 @@
     ];
 
     const TRUC_LIST = ["Kiến", "Trừ", "Mãn", "Bình", "Định", "Chấp", "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế"];
+    const TRUC_RATINGS = {
+      "Kiến":"Tốt","Trừ":"Bình","Mãn":"Tốt","Bình":"Tốt","Định":"Tốt","Chấp":"Bình",
+      "Phá":"Xấu","Nguy":"Xấu","Thành":"Tốt","Thu":"Bình","Khai":"Tốt","Bế":"Xấu"
+    };
     const TRUC_ADVICE = {
       "Kiến": { do: "Xuất hành, nhậm chức, cầu tài, giao dịch.", avoid: "Động thổ, đào giếng, an táng." },
       "Trừ": { do: "Dọn dẹp, chữa bệnh, giải trừ, cúng tế.", avoid: "Cưới hỏi, ký kết lớn, xuất hành xa." },
@@ -2354,7 +2358,7 @@
         Tháng ${info.monthCanChi}
       `;
 
-      document.getElementById("trucValue").textContent = `Trực ${info.truc}`;
+      document.getElementById("trucValue").textContent = `Trực ${info.truc} · ${TRUC_RATINGS[info.truc]}`;
       document.getElementById("tietKhiValue").textContent = info.tietKhi;
       document.getElementById("hyThanValue").textContent = info.hyThan;
       document.getElementById("taiThanValue").textContent = info.taiThan;
