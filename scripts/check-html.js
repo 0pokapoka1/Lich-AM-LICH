@@ -206,6 +206,14 @@ const offsetClose = html.indexOf(']', offsetOpen);
 const hoangDaoOffsets = new Function('return ' + html.slice(offsetOpen, offsetClose + 1) + ';')();
 const batTu = readArray('BAT_TU');
 const napAm = readArray('NAP_AM_30');
+const trucList = readArray('TRUC_LIST');
+const dayStars = readArray('DAY_STARS_12');
+const hourMnemonics = readArray('HOUR_MNEMONICS');
+const hyThan = readArray('HY_THAN');
+const taiThanTable = readArray('TAI_THAN');
+const pengZuCan = readArray('PENG_ZU_CAN');
+const pengZuChi = readArray('PENG_ZU_CHI');
+
 assert(goodHours.length === 6 && goodHours.every(row =>
   row.length === 6 && new Set(row).size === 6 && row.every(hour => Number.isInteger(hour) && hour >= 0 && hour < 12)),
   'Mỗi nhóm ngày Chi phải có đúng 6 giờ tốt khác nhau trong 12 giờ.');
@@ -216,10 +224,38 @@ assert(hoangDaoStarts.length === 6 && hoangDaoOffsets.length === 6,
 assert(batTu.length === 28 && new Set(batTu.map(row => row[0])).size === 28,
   'Bảng Nhị Thập Bát Tú phải có đúng 28 tên sao khác nhau.');
 assert(napAm.length === 30, 'Bảng Nạp âm phải có đủ 30 cặp Hoa Giáp.');
+assert(trucList.length === 12 && new Set(trucList).size === 12 &&
+  trucList.every(name => Object.prototype.hasOwnProperty.call(ratings, name)),
+  'Bảng 12 Trực phải đủ 12 tên và mỗi tên có phân loại.');
+assert(dayStars.length === 12 && dayStars.filter(star => star.type === 'Hoàng Đạo').length === 6,
+  'Bảng 12 thần phải đủ 12 tên, trong đó có 6 Hoàng Đạo.');
+assert(hourMnemonics.length === 12 && goodHours.length === 6,
+  'Bảng khẩu quyết giờ phải có đủ 12 chữ.');
+assert(hyThan.length === 10 && taiThanTable.length === 10,
+  'Bảng phương vị Hỷ Thần và Tài Thần phải đủ 10 Can.');
+assert(pengZuCan.length === 10 && pengZuChi.length === 12,
+  'Bảng Bành Tổ phải có đủ 10 Can và 12 Chi.');
+
 assert(html.includes('"Bích", "Thủy Du", "Tốt"') && html.includes('"Tỉnh", "Mộc Hãn", "Tốt"'),
   'Tên sao Bích Thủy Du / Tỉnh Mộc Hãn phải thống nhất với bảng đối chiếu.');
 assert(html.includes('8/7 & 29/7') && !html.includes('1/7 & 29/7'),
   'Cẩm nang Dương Công phải thống nhất bản Tân Việt 2001: ngày 8 và 29 tháng 7.');
+const getCurrentHourChiIndex = new Function(extractFunction('getCurrentHourChiIndex') + '; return getCurrentHourChiIndex;')();
+assert([0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11]
+  .every((expected, hour) => getCurrentHourChiIndex(hour) === expected),
+  'Bảng chuyển giờ sang địa chi không đúng.');
+const solarLongitudeCrossed = new Function(extractFunction('solarLongitudeCrossed') + '; return solarLongitudeCrossed;')();
+assert(solarLongitudeCrossed(10, 20, 15) && !solarLongitudeCrossed(10, 20, 20) &&
+  solarLongitudeCrossed(359, 1, 0) && !solarLongitudeCrossed(359, 1, 2) &&
+  solarLongitudeCrossed(20, 10, 15) && !solarLongitudeCrossed(20, 10, 25),
+  'Hàm nhận diện tiết khí qua mốc 0° có lỗi.');
+assert(html.includes('vnToday.hour = now.hour') && html.includes('previousHour !== now.hour') &&
+  html.includes('hourChanged && wasViewingToday'),
+  'Đánh dấu giờ hiện tại phải cập nhật cả khi đồng hồ đổi giờ và khi quay lại ứng dụng.');
+assert(html.includes('clearTimeout(toastTimer)') && html.includes('toastTimer = null'),
+  'Toast phải hủy bộ hẹn giờ cũ trước khi tạo bộ mới.');
+assert(html.includes('background: var(--card-muted);') && html.includes('color: var(--ink);'),
+  'Ô nhập liệu focus phải dùng màu tương thích giao diện sáng/tối.');
 const hacThan = new Function(extractFunction('getHacThanDirection') + '; return getHacThanDirection;')();
 const hacSegments = [
   [0, 5, 'Đông Bắc'], [6, 10, 'Đông'], [11, 16, 'Đông Nam'],
@@ -231,6 +267,10 @@ for (let day = 0; day < 60; day++) {
   const actual = hacThan((45 + day) % 60);
   assert(actual === expected, 'Hạc Thần sai ở ngày thứ ' + day + ' tính từ Kỷ Dậu.');
 }
+const dayZero = calendar.convertSolar2Lunar(7, 1, 2000, 7);
+assert(dayZero.day === 1 || dayZero.day > 0, 'Không tính được ngày lịch tại mốc 2000.');
+assert((calendar.convertSolar2Lunar(7, 1, 2000, 7).jd + 49) % 60 === 0,
+  'Mốc Can Chi ngày 07/01/2000 phải là Giáp Tý.');
 const getCungNumber = new Function(extractFunction('getCungNumber') + '; return getCungNumber;')();
 assert(getCungNumber(1984, 'nam') === 7 && getCungNumber(1984, 'nữ') === 8 &&
   getCungNumber(2000, 'nam') === 9 && getCungNumber(2000, 'nữ') === 6,
