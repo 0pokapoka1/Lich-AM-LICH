@@ -1439,15 +1439,6 @@
           </div>
         </section>
 
-        <!-- Giờ Hắc Đạo: hiển thị trực tiếp dưới phần việc nên làm/kiêng -->
-          <section class="section-card">
-            <h2 class="section-title">
-              <span>Giờ Hắc Đạo</span>
-              <span style="margin-left:8px;font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--ink-muted);">6 khung giờ nên tránh</span>
-            </h2>
-            <div class="hours-grid" id="badHoursGrid"></div>
-          </section>
-
         <!-- Nút mở rộng xem đầy đủ sao & thông tin -->
         <button class="expand-btn" id="expandDetailsBtn" type="button" aria-expanded="false">
           <span id="expandBtnLabel">Xem đầy đủ sao & thông tin mở rộng</span>
@@ -2250,22 +2241,18 @@
       const trucIdx = (dayChiIdx - solarMonthChiIdx + 12) % 12;
       const truc = TRUC_LIST[trucIdx];
 
-      // Giờ Hoàng Đạo & Hắc Đạo
+      // Chỉ tính và hiển thị các giờ Hoàng Đạo
       const goodHourIdxs = GOOD_HOURS_BY_CHI[dayChiIdx % 6];
-      const goodHourSet = new Set(goodHourIdxs);
       const firstHourCanIdx = ((jd - 1) * 2) % 10;
       const goodHours = [];
-      const badHours = [];
       const firstMnemonicHour = HOUR_START_BY_DAY_CHI[dayChiIdx];
-      for (let hIdx = 0; hIdx < 12; hIdx++) {
-        const entry = {
+      for (const hIdx of goodHourIdxs) {
+        goodHours.push({
           idx: hIdx,
           name: `${CAN[(firstHourCanIdx + hIdx) % 10]} ${CHI[hIdx]}`,
           range: HOUR_RANGES[hIdx],
           mnemonic: HOUR_MNEMONICS[(hIdx - firstMnemonicHour + 12) % 12]
-        };
-        if (goodHourSet.has(hIdx)) goodHours.push(entry);
-        else badHours.push(entry);
+        });
       }
 
       // An sao Ngọc Hạp theo tháng âm và địa chi ngày; Trùng Tang/Phục theo Can ngày.
@@ -2331,7 +2318,6 @@
         truc,
         advice: TRUC_ADVICE[truc],
         goodHours,
-        badHours,
         returnHours,
         goodStars,
         badStars,
@@ -2557,12 +2543,6 @@
         ? info.badStars.map((s) => `<span class="star-chip bad">${s.name} — ${s.desc}</span>`).join("")
         : '<span class="muted-note">Không có hung tinh trong bảng Ngọc Hạp đang áp dụng cho ngày này.</span>';
 
-      document.getElementById("badHoursGrid").innerHTML = info.badHours.map((h) => `
-        <div class="hour-chip bad-hour ${h.idx === curHourChi ? "current" : ""}">
-          <span class="hour-name">${h.name}${h.idx === curHourChi ? " · Hiện tại" : ""}</span>
-          <span class="hour-range">${h.range}</span>
-        </div>
-      `).join("");
     }
 
     function renderMonthView() {
@@ -2926,8 +2906,8 @@
         body: "<strong>Tam Hợp:</strong> Thân–Tý–Thìn, Dần–Ngọ–Tuất, Tỵ–Dậu–Sửu, Hợi–Mão–Mùi.<br/><strong>Lục Xung (Tuổi xung):</strong> Tý–Ngọ, Sửu–Mùi, Dần–Thân, Mão–Dậu, Thìn–Tuất, Tỵ–Hợi." },
       { cat: "khac", title: "Hỷ Thần & Tài Thần (Hướng xuất hành)", badge: "Xuất hành", cls: "good",
         body: "<strong>Hỷ Thần:</strong> Hướng mang lại niềm vui, may mắn, quý nhân.<br/><strong>Tài Thần:</strong> Hướng thuận lợi cho việc cầu tài, giao dịch, làm ăn." },
-      { cat: "khac", title: "Giờ Hoàng Đạo & Giờ Hắc Đạo", badge: "Giờ", cls: "",
-        body: "Mỗi ngày có 12 giờ Địa Chi (mỗi giờ tương ứng 2 tiếng đồng hồ): <strong>6 Giờ Hoàng Đạo</strong> (tốt để khởi sự, xuất hành, ký kết) và <strong>6 Giờ Hắc Đạo</strong> (nên tránh làm việc lớn)." }
+      { cat: "khac", title: "Giờ Hoàng Đạo", badge: "Giờ", cls: "",
+        body: "Mỗi ngày có 12 giờ Địa Chi (mỗi giờ tương ứng 2 tiếng đồng hồ). Ứng dụng chỉ liệt kê 6 khung giờ Hoàng Đạo." }
     ];
 
     let guideCat = "all";
