@@ -489,6 +489,10 @@
       font-weight: 700;
     }
 
+    .canchi-taboo-prefix {
+      color: var(--ink);
+    }
+
     .canchi-taboo {
       display: block;
       margin-top: 2px;
@@ -2498,7 +2502,7 @@
       document.getElementById("lunarYearText").textContent = `Năm ${info.yearCanChi}`;
 
       const canChiTabooLabels = info.tabooDays
-        .map((t) => `<span class="canchi-taboo">Ngày ${t}</span>`)
+        .map((t) => `<span class="canchi-taboo"><span class="canchi-taboo-prefix">Ngày</span> ${t}</span>`)
         .join("");
       document.getElementById("canChiSummary").innerHTML = `
         Ngày <strong>${info.dayCanChi}</strong><br/>
