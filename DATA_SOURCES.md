@@ -53,7 +53,7 @@ Bảng ngày Dương Công tháng 7 có dị bản: Điều 105 của sách năm
 
 ## 6. Phạm vi và cách trình bày trong ứng dụng
 
-- Bộ chuyển đổi và điều hướng lịch hỗ trợ năm 1900–2100; điều hướng ngày/tháng không được đi ra ngoài phạm vi này.
+- Lịch chính và bộ chuyển đổi dương lịch hỗ trợ các ngày từ 01/01/1900 đến 31/12/2100. Vì đầu năm dương 1900 có thể thuộc năm âm 1899, ô nhập năm âm bắt đầu từ 1899; các ngày âm quy đổi ra ngoài phạm vi dương 1900–2100 được báo rõ và không mở màn hình ngày ngoài phạm vi. Năm âm 2100 cũng có thể có ngày quy đổi sang dương 2101, các ngày đó không nằm trong phạm vi hiện tại.
 - Ngày 24/12 được ghi là Đêm vọng Giáng sinh; ngày 25/12 là Đại lễ Giáng sinh. Các sinh hoạt mừng lễ có thể bắt đầu từ tối 24/12, nhưng ngày lễ chính là 25/12. Nguồn đối chiếu: [Hội An Heritage](https://hoianheritage.danang.gov.vn/vi/di-san-van-hoa/Le-hoi-truyen-thong/Le-Giang-sinh-164.html), [Hội đồng Giám mục Việt Nam](https://hdgmvietnam.com/chi-tiet/ngay-25-thang-12---dai-le-giang-sinh).
 - Bảo Quang còn được gọi là Thiên Đức hoặc Kim Đường; Huyền Vũ còn gọi Nguyên Vũ; Câu Trận còn gọi Câu Trần. Ứng dụng ghi kèm tên dị danh để tránh hiểu nhầm thành các thần khác nhau. Tham khảo [bảng 12 thần Hoàng/Hắc Đạo và dị danh](https://aihuyenhoc.com/ngay-hoang-dao-hac-dao).
 - Nhị Thập Bát Tú và Nạp âm vẫn được giữ trong phần thông tin mở rộng, không chiếm chỗ của các thông tin thiết thực ở màn hình chính.
