@@ -1340,10 +1340,7 @@
               <div class="day-info-entry"><span class="day-info-label">Tài Thần:</span> <span class="day-info-value" id="taiThanValue">--</span></div>
             </div>
             <div class="day-info-line">
-              <div class="day-info-entry"><span class="day-info-label">Nạp âm:</span> <span class="day-info-value" id="mainNapAmValue">--</span></div>
-              <div class="day-info-entry"><span class="day-info-label">Nhị Thập Bát Tú:</span> <span class="day-info-value" id="mainBatTuValue">--</span></div>
-            </div>
-            <div class="day-info-line">
+             <div class="day-info-line">
               <div class="day-info-entry"><span class="day-info-label">Tuổi hợp:</span> <span class="day-info-value" id="mainTuoiHopValue">--</span></div>
               <div class="day-info-entry"><span class="day-info-label">Địa chi xung:</span> <span class="day-info-value" id="tuoiXungValue">--</span></div>
             </div>
@@ -1664,6 +1661,8 @@
        THUẬT TOÁN ÂM LỊCH VIỆT NAM (HỒ NGỌC ĐỨC - MÚI GIỜ UTC+7)
        ===================================================================== */
     const TZ = 7;
+    const MIN_SUPPORTED_YEAR = 1900;
+    const MAX_SUPPORTED_YEAR = 2100;
     const PI = Math.PI;
 
     function INT(d) {
@@ -1920,7 +1919,8 @@
 
     // Hướng Hỷ Thần & Tài Thần theo Can ngày
     const HY_THAN = ["Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam", "Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam"];
-    const TAI_THAN = ["Đông Nam", "Đông Nam", "Chính Đông", "Chính Đông", "Chính Nam", "Chính Nam", "Tây Nam", "Tây Nam", "Chính Tây", "Tây Bắc"];
+    // Phương vị Tài Thần theo bảng Ngọc Hạp thông thư; một số lịch khác dùng bảng riêng.
+    const TAI_THAN = ["Đông Bắc", "Đông Bắc", "Tây Nam", "Tây Nam", "Chính Bắc", "Chính Bắc", "Chính Đông", "Chính Đông", "Chính Nam", "Chính Nam"];
 
     const SOLAR_HOLIDAYS = {
       "1-1": "Tết Dương lịch",
@@ -1937,7 +1937,8 @@
       "20-10": "Ngày Phụ nữ Việt Nam",
       "20-11": "Ngày Nhà giáo Việt Nam",
       "22-12": "Ngày thành lập QĐND VN",
-      "24-12": "Lễ Giáng sinh"
+      "24-12": "Đêm vọng Giáng sinh",
+      "25-12": "Đại lễ Giáng sinh"
     };
 
     const LUNAR_HOLIDAYS = {
@@ -1976,13 +1977,13 @@
       { name: "Thiên Hình", type: "Hắc Đạo", desc: "Dễ vướng tranh cãi, nên cẩn trọng" },
       { name: "Chu Tước", type: "Hắc Đạo", desc: "Tránh kiện tụng, khẩu thiệt thị phi" },
       { name: "Kim Quỹ", type: "Hoàng Đạo", desc: "Tốt cho cưới hỏi, khai trương, tích trữ" },
-      { name: "Thiên Đức", type: "Hoàng Đạo", desc: "Tốt mọi việc, phúc đức che chở" },
+      { name: "Bảo Quang (Thiên Đức)", type: "Hoàng Đạo", desc: "Còn gọi Kim Đường; tốt mọi việc theo quan niệm lịch cổ" },
       { name: "Bạch Hổ", type: "Hắc Đạo", desc: "Kỵ đi xa, khởi công lớn" },
       { name: "Ngọc Đường", type: "Hoàng Đạo", desc: "Tốt cho học hành, ký kết, cầu công danh" },
       { name: "Thiên Lao", type: "Hắc Đạo", desc: "Dễ gặp trở ngại, nên giữ nguyên hiện trạng" },
-      { name: "Huyền Vũ", type: "Hắc Đạo", desc: "Cẩn thận mất mát, lừa gạt" },
+      { name: "Huyền Vũ (Nguyên Vũ)", type: "Hắc Đạo", desc: "Cẩn thận mất mát, lừa gạt theo quan niệm lịch cổ" },
       { name: "Tư Mệnh", type: "Hoàng Đạo", desc: "Tốt cho cầu an, làm thiện, cưới hỏi" },
-      { name: "Câu Trận", type: "Hắc Đạo", desc: "Dễ trì trệ, kỵ động thổ lớn" }
+      { name: "Câu Trận (Câu Trần)", type: "Hắc Đạo", desc: "Dễ trì trệ, kỵ động thổ lớn theo quan niệm lịch cổ" }
     ];
 
     // Nhị Thập Bát Tú (28 sao)
@@ -2015,7 +2016,8 @@
 
     const LUC_HOP_PAIRS = [["Tý","Sửu"],["Dần","Hợi"],["Mão","Tuất"],["Thìn","Dậu"],["Tỵ","Thân"],["Ngọ","Mùi"]];
     const TUONG_HAI_PAIRS = [["Tý","Mùi"],["Sửu","Ngọ"],["Dần","Tỵ"],["Mão","Thìn"],["Thân","Hợi"],["Dậu","Tuất"]];
-    const TUONG_HINH_GROUPS = [["Tý","Mão"],["Dần","Tỵ","Thân"],["Sửu","Mùi","Tuất"],["Thìn"],["Ngọ"]];
+    // Tam hình và tự hình: Tý-Mão; Dần-Tỵ-Thân; Sửu-Mùi-Tuất; Thìn, Ngọ, Dậu, Hợi tự hình.
+    const TUONG_HINH_GROUPS = [["Tý","Mão"],["Dần","Tỵ","Thân"],["Sửu","Mùi","Tuất"],["Thìn"],["Ngọ"],["Dậu"],["Hợi"]];
     const LUC_PHA_PAIRS = [["Tý","Dậu"],["Sửu","Thìn"],["Dần","Hợi"],["Mão","Ngọ"],["Tỵ","Thân"],["Mùi","Tuất"]];
     const PENG_ZU_CAN = [
       "Giáp: không mở kho, xuất tiền lớn. (Hiệp Kỷ ghi)",
@@ -2363,10 +2365,16 @@
     function checkRolloverOnReturn() {
       const now = getVietnamNow();
       if (now.dateKey !== lastKnownDateKey) {
+        const wasViewingToday =
+          selectedDate.day === vnToday.day &&
+          selectedDate.month === vnToday.month &&
+          selectedDate.year === vnToday.year;
         lastKnownDateKey = now.dateKey;
         vnToday = now;
-        selectedDate = { day: now.day, month: now.month, year: now.year };
-        monthCursor = { month: now.month, year: now.year };
+        if (wasViewingToday) {
+          selectedDate = { day: now.day, month: now.month, year: now.year };
+          monthCursor = { month: now.month, year: now.year };
+        }
         renderAll();
         showToast(`Chào ngày mới ${now.day}/${now.month}/${now.year}`);
       }
@@ -2424,9 +2432,7 @@
       document.getElementById("hyThanValue").textContent = info.hyThan;
       document.getElementById("taiThanValue").textContent = info.taiThan;
       document.getElementById("tuoiXungValue").textContent = info.tuoiXung;
-      document.getElementById("mainNapAmValue").textContent = info.napAm;
-      document.getElementById("mainBatTuValue").textContent = `${info.batTu.name} · ${info.batTu.rating}`;
-      document.getElementById("mainTuoiHopValue").textContent = info.tuoiHop;
+       document.getElementById("mainTuoiHopValue").textContent = info.tuoiHop;
 
       const curHourChi = isToday ? getCurrentHourChiIndex(vnToday.hour) : -1;
       const hoursGrid = document.getElementById("goodHoursGrid");
@@ -2749,8 +2755,8 @@
       ...TRUC_LIST.map((t) => ({
         cat: "truc",
         title: `Trực ${t}`,
-        badge: ["Thành", "Khai", "Mãn", "Định"].includes(t) ? "Tốt" : (["Phá", "Nguy", "Bế"].includes(t) ? "Xấu" : "Trung bình"),
-        cls: ["Thành", "Khai", "Mãn", "Định"].includes(t) ? "good" : (["Phá", "Nguy", "Bế"].includes(t) ? "bad" : ""),
+        badge: TRUC_RATINGS[t],
+        cls: TRUC_RATINGS[t] === "Tốt" ? "good" : (TRUC_RATINGS[t] === "Xấu" ? "bad" : ""),
         body: `<strong>Nên làm:</strong> ${TRUC_ADVICE[t].do}<br/><strong>Kiêng kỵ:</strong> ${TRUC_ADVICE[t].avoid}`
       })),
 
@@ -2792,9 +2798,9 @@
 
       // Kiêng kỵ & Khái niệm Hoàng / Hắc Đạo
       { cat: "kieng", title: "Ngày Hoàng Đạo", badge: "Tốt", cls: "good",
-        body: "Theo phép tính 12 thần trực nhật, ngày được xếp Hoàng Đạo khi gặp một trong sáu vị thần: Thanh Long, Minh Đường, Kim Quỹ, Kim Đường (Bảo Quang), Ngọc Đường hoặc Tư Mệnh. Đây là hệ thống phân loại ngày riêng, không phải danh sách Cát tinh Ngọc Hạp." },
+        body: "Theo phép tính 12 thần trực nhật, ngày được xếp Hoàng Đạo khi gặp một trong sáu vị thần: Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang (còn gọi Thiên Đức hoặc Kim Đường), Ngọc Đường hoặc Tư Mệnh. Đây là hệ thống phân loại ngày riêng, không phải danh sách Cát tinh Ngọc Hạp." },
       { cat: "kieng", title: "Ngày Hắc Đạo", badge: "Cẩn trọng", cls: "bad",
-        body: "Theo phép tính 12 thần trực nhật, ngày được xếp Hắc Đạo khi gặp một trong sáu vị thần: Thiên Hình, Chu Tước, Bạch Hổ, Thiên Lao, Huyền Vũ hoặc Câu Trận. Đây là hệ thống phân loại ngày riêng, không phải danh sách Hung tinh Ngọc Hạp; không có nghĩa mọi việc trong ngày đều xấu." },
+        body: "Theo phép tính 12 thần trực nhật, ngày được xếp Hắc Đạo khi gặp một trong sáu vị thần: Thiên Hình, Chu Tước, Bạch Hổ, Thiên Lao, Huyền Vũ (còn gọi Nguyên Vũ) hoặc Câu Trận (còn gọi Câu Trần). Đây là hệ thống phân loại ngày riêng, không phải danh sách Hung tinh Ngọc Hạp; không có nghĩa mọi việc trong ngày đều xấu." },
       { cat: "kieng", title: "Ngày Tam Nương", badge: "Kiêng kỵ", cls: "bad",
         body: "Gồm 6 ngày Âm lịch mỗi tháng: <strong>3, 7, 13, 18, 22, 27</strong>. Theo quan niệm dân gian Việt Nam, đây là những ngày xấu, nên tránh khởi sự lớn như cưới hỏi, khai trương, động thổ, xuất hành xa." },
       { cat: "kieng", title: "Ngày Nguyệt Kỵ", badge: "Kiêng kỵ", cls: "bad",
