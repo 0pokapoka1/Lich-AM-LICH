@@ -367,6 +367,7 @@
     .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 
     .weekday {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
@@ -393,13 +394,16 @@
 
     .weekday.sunday { color: var(--red-primary); }
     .weekday-holiday {
-      position: static;
-      grid-column: 1;
-      grid-row: 1;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: block;
+      width: max-content;
       min-width: 0;
-      max-width: 100%;
+      max-width: 48%;
       white-space: normal;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       text-align: left;
       font-family: var(--font-sans);
       font-size: 12px;
