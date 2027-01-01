@@ -2476,9 +2476,13 @@
         ? '<span class="day-badge good">Ngày Hoàng Đạo</span>'
         : '<span class="day-badge bad">Ngày Hắc Đạo</span>';
       const tabooLabels = info.tabooDays.map((t) => `<span class="taboo-badge">${t}</span>`);
-      dayMarkers.innerHTML = tabooLabels.length
-        ? [...tabooLabels, '<span class="day-marker-dot">·</span>', dayBadge].join("")
-        : ['<span class="day-marker-dot">·</span>', dayBadge, '<span class="day-marker-dot">·</span>'].join("");
+      dayMarkers.innerHTML = [
+        '<span class="day-marker-dot">·</span>',
+        dayBadge,
+        '<span class="day-marker-dot">·</span>',
+        ...tabooLabels,
+        ...(tabooLabels.length ? ['<span class="day-marker-dot">·</span>'] : [])
+      ].join("");
 
       document.getElementById("quoteText").textContent = info.quote;
 
