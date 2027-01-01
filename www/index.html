@@ -402,10 +402,16 @@
     }
 
     .quote-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
       font-style: italic;
       font-size: 14px;
       color: var(--ink-secondary);
-      padding: 8px 10px 0;
+      text-align: center;
+      padding: 6px 10px 0;
       border-top: 1px solid rgba(226, 212, 188, 0.7);
       line-height: 1.5;
     }
@@ -1244,7 +1250,7 @@
     .solar-day-big { font-size: clamp(68px, 18vw, 78px); line-height: .9; margin: 1px 0 5px; }
     .holiday-banner { font-size: 12px; padding: 3px 10px; margin-bottom: 6px; }
     .day-badge { font-size: 13px; padding: 4px 11px; margin-bottom: 7px; }
-    .quote-box { font-size: 13px; line-height: 1.4; padding: 6px 8px 0; }
+    .quote-box { min-height: 42px; font-size: 13px; line-height: 1.4; padding: 6px 8px 0; }
     .lunar-strip { padding: 9px 12px; gap: 8px; }
     .lunar-main { font-size: 21px; }
     .lunar-sub, .canchi-box { font-size: 12px; }
