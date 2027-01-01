@@ -1197,16 +1197,21 @@
     .lunar-sub, .canchi-box { font-size: 12px; }
     .section-card { padding: 10px 12px; margin-top: 8px; }
     .section-title { font-size: 15px; margin-bottom: 7px; }
-    .info-grid { gap: 7px; }
-    .info-item { padding: 7px 9px; }
-    .info-label { font-size: 11px; }
-    .info-value { font-size: 14px; line-height: 1.3; }
+    .info-grid { gap: 5px; }
+    .info-item { padding: 5px 8px; border-radius: 9px; }
+    .info-label { font-size: 10.5px; line-height: 1.25; margin-bottom: 1px; }
+    .info-value { font-size: 12.5px; line-height: 1.28; }
+    #view-today > .section-card:first-of-type { padding: 8px 10px; margin-top: 7px; }
+    #view-today > .section-card:first-of-type .section-title { font-size: 14px; margin-bottom: 5px; }
+    #view-today > .section-card:first-of-type .info-grid { gap: 4px 5px; }
+    #view-today > .section-card:first-of-type .info-item { min-height: 43px; }
     .hours-grid { gap: 6px; }
     .hour-chip { padding: 6px 8px; }
     .hour-name { font-size: 13px; }
     .hour-range { font-size: 12px; }
-    .advice-row { gap: 8px; padding: 6px 0; }
-    .advice-text { font-size: 14px; line-height: 1.35; }
+    .advice-row { gap: 7px; padding: 7px 0; }
+    .advice-tag { font-size: 11px; padding: 3px 7px; }
+    .advice-text { font-size: 13px; line-height: 1.4; }
     .expand-btn { margin-top: 8px; }
     @media (min-width: 390px) {
       .bloc-body { padding-left: 16px; padding-right: 16px; }
@@ -1342,6 +1347,7 @@
             <span class="advice-tag avoid">Kỵ</span>
             <div class="advice-text" id="shouldAvoidText">--</div>
           </div>
+          <p class="muted-note" style="margin-top:6px;">Gợi ý trên dựa theo 12 Trực của ngày, không phải danh sách cấm tuyệt đối. Khi xem việc trọng đại, cần đối chiếu thêm sao tốt/xấu và ngày kỵ trong phần thông tin mở rộng.</p>
         </section>
 
         <!-- Giờ Hắc Đạo: hiển thị trực tiếp dưới phần việc nên làm/kiêng -->
@@ -1560,10 +1566,12 @@
               <input type="number" id="lYear" min="1900" max="2100" value="2026" />
             </div>
           </div>
-          <label class="toggle-leap">
-            <input type="checkbox" id="lLeap" />
-            <span>Tháng nhuận (nếu năm đó có tháng nhuận)</span>
-          </label>
+          <div class="toggle-leap">
+            <label for="lLeap" id="lLeapLabel">Loại tháng</label>
+            <select id="lLeap" aria-label="Chọn tháng thường hoặc tháng nhuận" disabled>
+              <option value="0">Tháng thường</option>
+            </select>
+          </div>
           <button class="btn-primary" id="btnL2S">Xem ngày Dương lịch</button>
           <div id="l2sResult"></div>
         </section>
@@ -1758,6 +1766,15 @@
       return i - 1;
     }
 
+    function getLeapMonthForLunarYear(lunarYear, timeZone = TZ) {
+      const a11 = getLunarMonth11(lunarYear - 1, timeZone);
+      const b11 = getLunarMonth11(lunarYear, timeZone);
+      if (b11 - a11 <= 365) return 0;
+      let leapMonth = getLeapMonthOffset(a11, timeZone) - 2;
+      if (leapMonth < 0) leapMonth += 12;
+      return leapMonth;
+    }
+
     function convertSolar2Lunar(dd, mm, yy, timeZone = TZ) {
       const dayNumber = jdFromDate(dd, mm, yy);
       const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
@@ -1858,18 +1875,18 @@
       "Phá":"Xấu","Nguy":"Xấu","Thành":"Tốt","Thu":"Bình","Khai":"Tốt","Bế":"Xấu"
     };
     const TRUC_ADVICE = {
-      "Kiến": { do: "Xuất hành, nhậm chức, cầu tài, giao dịch.", avoid: "Động thổ, đào giếng, an táng." },
-      "Trừ": { do: "Dọn dẹp, chữa bệnh, giải trừ, cúng tế.", avoid: "Cưới hỏi, ký kết lớn, xuất hành xa." },
-      "Mãn": { do: "Khai trương, cầu tài, làm phúc, sum họp.", avoid: "Kiện tụng, trồng trọt, nhậm chức." },
-      "Bình": { do: "Sửa đường, tu bổ nhà cửa, gặp gỡ bạn bè.", avoid: "Khai trương, động thổ, cưới hỏi." },
-      "Định": { do: "Cưới hỏi, ký hợp đồng, mua bán, nhập học.", avoid: "Kiện tụng, tranh chấp, xuất hành xa." },
-      "Chấp": { do: "Xây dựng, tu sửa, tuyển dụng, lập kế hoạch.", avoid: "Khai trương, dọn nhà, xuất hành." },
-      "Phá": { do: "Chữa bệnh, dỡ bỏ công trình cũ, dọn dẹp.", avoid: "Cưới hỏi, khai trương, mở cửa hàng." },
-      "Nguy": { do: "Cúng tế, cầu bình an, nghỉ ngơi tĩnh dưỡng.", avoid: "Leo cao, đi thuyền, mạo hiểm, đầu tư lớn." },
-      "Thành": { do: "Khai trương, cưới hỏi, nhập trạch, cầu học.", avoid: "Kiện tụng, tranh cãi." },
-      "Thu": { do: "Thu hoạch, cất giữ tài sản, kết toán, làm thiện.", avoid: "Khởi công, xuất hành, an táng." },
-      "Khai": { do: "Khai trương, xuất hành, nhậm chức, học hành.", avoid: "An táng, tranh chấp." },
-      "Bế": { do: "Đắp đê, tu bổ, giữ gìn sức khỏe, đọc sách.", avoid: "Khai trương, xuất hành, cưới hỏi." }
+      "Kiến": { do: "Mở đầu công việc, xuất hành, nhận chức, cầu tài và giao dịch; hợp bắt đầu kế hoạch mới.", avoid: "Động thổ, đào giếng, an táng; tránh khởi công việc thuộc nhóm bị kiêng theo Trực Kiến." },
+      "Trừ": { do: "Dọn dẹp, sửa bỏ điều cũ, chữa bệnh, giải trừ, tẩy uế và cúng tế.", avoid: "Cưới hỏi, ký kết hoặc khai trương lớn; cân nhắc hoãn chuyến đi xa nếu có thể." },
+      "Mãn": { do: "Khai trương, cầu tài, mở rộng việc làm ăn, làm phúc và tổ chức sum họp.", avoid: "Kiện tụng, nhậm chức và các việc cần sự khởi đầu ổn định; một số lịch còn kiêng trồng trọt." },
+      "Bình": { do: "Sửa đường, tu bổ nhà cửa, làm việc thường nhật, gặp gỡ và hòa giải.", avoid: "Khai trương, động thổ, cưới hỏi hoặc việc cần tạo bước khởi đầu lớn." },
+      "Định": { do: "Cưới hỏi, ký hợp đồng, giao dịch mua bán, nhập học và xác lập cam kết.", avoid: "Kiện tụng, tranh chấp, thay đổi bất thường; một số phép chọn ngày kiêng xuất hành xa." },
+      "Chấp": { do: "Xây dựng, tu sửa, tuyển dụng, nhận việc và thực hiện kế hoạch đã định.", avoid: "Khai trương, dọn nhà, xuất hành; không ưu tiên việc cần khởi sự nhanh và thông suốt." },
+      "Phá": { do: "Chữa bệnh, phá dỡ công trình cũ, dọn dẹp và xử lý việc cần loại bỏ.", avoid: "Cưới hỏi, khai trương, mở cửa hàng và việc cần bền vững lâu dài." },
+      "Nguy": { do: "Cúng tế, cầu an, làm việc thiện, nghỉ ngơi và tĩnh dưỡng.", avoid: "Leo cao, đi thuyền, mạo hiểm, khởi công hoặc đầu tư lớn." },
+      "Thành": { do: "Khai trương, cưới hỏi, nhập trạch, cầu học và hoàn tất công việc trọng yếu.", avoid: "Kiện tụng, tranh cãi và việc dễ phát sinh xung đột." },
+      "Thu": { do: "Thu hoạch, thu hồi hoặc cất giữ tài sản, kết toán, bàn giao và làm việc thiện.", avoid: "Khởi công, xuất hành và an táng; không thuận cho việc cần phát triển từ đầu." },
+      "Khai": { do: "Khai trương, xuất hành, nhậm chức, học hành và bắt đầu công việc mới.", avoid: "An táng, tranh chấp và các việc thuộc nhóm đóng lại/kết thúc." },
+      "Bế": { do: "Đắp đê, tu bổ, gia cố, giữ gìn sức khỏe, đọc sách và làm việc mang tính bảo toàn.", avoid: "Khai trương, xuất hành, cưới hỏi và việc cần mở đầu hoặc phát triển." }
     };
 
     // Giờ Hoàng Đạo theo Chi ngày (6 chi giờ tốt)
@@ -2540,6 +2557,26 @@
       lDay.value = curLunar.day;
       lMonth.value = curLunar.month;
       document.getElementById("lYear").value = curLunar.year;
+      updateLeapMonthControl();
+    }
+
+    function updateLeapMonthControl() {
+      const year = parseInt(document.getElementById("lYear").value, 10);
+      const month = parseInt(document.getElementById("lMonth").value, 10);
+      const select = document.getElementById("lLeap");
+      const label = document.getElementById("lLeapLabel");
+      const leapMonth = Number.isInteger(year) && year >= 1900 && year <= 2100
+        ? getLeapMonthForLunarYear(year, TZ)
+        : 0;
+      const hasLeapMonth = leapMonth === month;
+      select.innerHTML = hasLeapMonth
+        ? '<option value="0">Tháng thường</option><option value="1">Tháng nhuận</option>'
+        : '<option value="0">Tháng thường</option>';
+      select.disabled = !hasLeapMonth;
+      label.textContent = hasLeapMonth
+        ? `Tháng ${month} có tháng nhuận`
+        : "Loại tháng (năm này không nhuận tháng đang chọn)";
+      if (!hasLeapMonth) select.value = "0";
     }
 
     /* =====================================================================
@@ -2618,11 +2655,14 @@
       });
     });
 
+    document.getElementById("lMonth").addEventListener("change", updateLeapMonthControl);
+    document.getElementById("lYear").addEventListener("input", updateLeapMonthControl);
+
     document.getElementById("btnL2S").addEventListener("click", () => {
       const d = parseInt(document.getElementById("lDay").value, 10);
       const m = parseInt(document.getElementById("lMonth").value, 10);
       const y = parseInt(document.getElementById("lYear").value, 10);
-      const leap = document.getElementById("lLeap").checked ? 1 : 0;
+      const leap = parseInt(document.getElementById("lLeap").value, 10) || 0;
       const resBox = document.getElementById("l2sResult");
       if (!y || y < 1900 || y > 2100) {
         resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ 1900 đến 2100.</div>`;
