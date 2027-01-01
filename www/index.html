@@ -167,20 +167,19 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 3px 8px;
+      margin: -5px 0 8px;
     }
 
     .taboo-badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--bad-bg);
+      padding: 0;
+      font-size: 11px;
+      font-weight: 600;
       color: var(--bad);
-      border: 1px solid rgba(158, 42, 43, 0.28);
+      background: transparent;
+      border: 0;
     }
 
     .brand {
@@ -337,6 +336,10 @@
     .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 
     .weekday {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 8px;
       font-family: var(--font-serif);
       font-size: 20px;
       font-weight: 700;
@@ -345,6 +348,12 @@
     }
 
     .weekday.sunday { color: var(--red-primary); }
+    .weekday-holiday {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red-primary);
+    }
 
     .solar-day-big {
       font-family: var(--font-serif);
@@ -1312,9 +1321,8 @@
             <span class="corner bl"></span>
             <span class="corner br"></span>
 
-            <div class="weekday" id="weekdayText">Thứ Sáu</div>
+            <div class="weekday"><span id="weekdayText">Thứ Sáu</span><span class="weekday-holiday" id="weekdayHoliday"></span></div>
             <div class="solar-day-big" id="solarDayBig">1</div>
-            <div id="holidayWrap"></div>
             <div id="dayBadgeWrap"></div>
             <div class="taboo-wrap" id="tabooWrap"></div>
             <div class="quote-box" id="quoteText"></div>
@@ -2403,13 +2411,9 @@
       const wdEl = document.getElementById("weekdayText");
       wdEl.textContent = WEEKDAYS[info.wdIdx];
       wdEl.classList.toggle("sunday", info.wdIdx === 0);
+      document.getElementById("weekdayHoliday").textContent = info.holiday ? `· ${info.holiday}` : "";
 
       document.getElementById("solarDayBig").textContent = info.dd;
-
-      const holidayWrap = document.getElementById("holidayWrap");
-      holidayWrap.innerHTML = info.holiday
-        ? `<div class="holiday-banner">${info.holiday}</div>`
-        : "";
 
       const badgeWrap = document.getElementById("dayBadgeWrap");
       badgeWrap.innerHTML = info.isHoangDao
@@ -2418,7 +2422,7 @@
 
       const tabooWrap = document.getElementById("tabooWrap");
       tabooWrap.innerHTML = info.tabooDays.length
-        ? info.tabooDays.map((t) => `<span class="taboo-badge">⚠ Ngày ${t}</span>`).join("")
+        ? info.tabooDays.map((t) => `<span class="taboo-badge">⚠ ${t}</span>`).join("")
         : "";
 
       document.getElementById("quoteText").textContent = info.quote;
