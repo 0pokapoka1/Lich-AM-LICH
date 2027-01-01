@@ -685,6 +685,11 @@
       opacity: 0.32;
     }
 
+    .day-cell.empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .day-cell .d-solar {
       font-size: 16px;
       font-weight: 700;
@@ -2507,6 +2512,9 @@
 
       const matrix = document.getElementById("daysMatrix");
       matrix.innerHTML = cells.map((c) => {
+        if (c.y < MIN_SUPPORTED_YEAR || c.y > MAX_SUPPORTED_YEAR) {
+          return '<div class="day-cell empty" aria-hidden="true"></div>';
+        }
         const info = getDayInfo(c.d, c.m, c.y);
         const isToday = c.d === vnToday.day && c.m === vnToday.month && c.y === vnToday.year;
         const isSelected = c.d === selectedDate.day && c.m === selectedDate.month && c.y === selectedDate.year;
@@ -2608,13 +2616,23 @@
     });
 
     document.getElementById("prevDayBtn").addEventListener("click", () => {
-      selectedDate = shiftDate(selectedDate.day, selectedDate.month, selectedDate.year, -1);
+      const previous = shiftDate(selectedDate.day, selectedDate.month, selectedDate.year, -1);
+      if (previous.year < MIN_SUPPORTED_YEAR) {
+        showToast(`Lịch hiện hỗ trợ từ năm ${MIN_SUPPORTED_YEAR}.`);
+        return;
+      }
+      selectedDate = previous;
       monthCursor = { month: selectedDate.month, year: selectedDate.year };
       renderAll();
     });
 
     document.getElementById("nextDayBtn").addEventListener("click", () => {
-      selectedDate = shiftDate(selectedDate.day, selectedDate.month, selectedDate.year, 1);
+      const next = shiftDate(selectedDate.day, selectedDate.month, selectedDate.year, 1);
+      if (next.year > MAX_SUPPORTED_YEAR) {
+        showToast(`Lịch hiện hỗ trợ đến hết năm ${MAX_SUPPORTED_YEAR}.`);
+        return;
+      }
+      selectedDate = next;
       monthCursor = { month: selectedDate.month, year: selectedDate.year };
       renderAll();
     });
@@ -2627,20 +2645,26 @@
     });
 
     document.getElementById("prevMonthBtn").addEventListener("click", () => {
-      monthCursor.month--;
-      if (monthCursor.month < 1) {
-        monthCursor.month = 12;
-        monthCursor.year--;
+      const previous = monthCursor.month === 1
+        ? { month: 12, year: monthCursor.year - 1 }
+        : { month: monthCursor.month - 1, year: monthCursor.year };
+      if (previous.year < MIN_SUPPORTED_YEAR) {
+        showToast(`Lịch hiện hỗ trợ từ năm ${MIN_SUPPORTED_YEAR}.`);
+        return;
       }
+      monthCursor = previous;
       renderMonthView();
     });
 
     document.getElementById("nextMonthBtn").addEventListener("click", () => {
-      monthCursor.month++;
-      if (monthCursor.month > 12) {
-        monthCursor.month = 1;
-        monthCursor.year++;
+      const next = monthCursor.month === 12
+        ? { month: 1, year: monthCursor.year + 1 }
+        : { month: monthCursor.month + 1, year: monthCursor.year };
+      if (next.year > MAX_SUPPORTED_YEAR) {
+        showToast(`Lịch hiện hỗ trợ đến hết năm ${MAX_SUPPORTED_YEAR}.`);
+        return;
       }
+      monthCursor = next;
       renderMonthView();
     });
 
@@ -2649,7 +2673,7 @@
       const m = parseInt(document.getElementById("sMonth").value, 10);
       const y = parseInt(document.getElementById("sYear").value, 10);
       const resBox = document.getElementById("s2lResult");
-      if (!y || y < 1900 || y > 2100) {
+      if (!y || y < MIN_SUPPORTED_YEAR || y > MAX_SUPPORTED_YEAR) {
         resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ 1900 đến 2100.</div>`;
         return;
       }
