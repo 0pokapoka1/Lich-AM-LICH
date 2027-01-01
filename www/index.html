@@ -507,80 +507,6 @@
       gap: 8px;
     }
 
-    /* Thu gọn riêng các ô thông tin và giờ ở màn hình ngày */
-    .day-info-compact .info-grid {
-      gap: 5px 8px;
-    }
-
-    .day-info-compact .info-item {
-      padding: 5px 8px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .day-info-compact .info-label {
-      margin: 0;
-      flex: 0 1 auto;
-    }
-
-    .day-info-compact .info-value {
-      text-align: right;
-      overflow-wrap: anywhere;
-    }
-
-    .day-hours-compact .hours-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .day-hours-compact .hour-chip {
-      padding: 5px 6px;
-      min-width: 0;
-    }
-
-    .day-hours-compact .hour-name {
-      font-size: 13px;
-    }
-
-    .day-hours-compact .hour-range {
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .bad-hours-main .muted-note {
-      margin: 0 0 7px;
-      font-size: 11px;
-      line-height: 1.35;
-    }
-
-    @media (max-width: 360px) {
-      .day-info-compact .info-item {
-        padding: 4px 6px;
-        gap: 4px;
-      }
-      .day-info-compact .info-label {
-        font-size: 10px;
-      }
-      .day-info-compact .info-value {
-        font-size: 12px;
-      }
-      .day-hours-compact .hours-grid {
-        gap: 5px;
-      }
-      .day-hours-compact .hour-chip {
-        padding: 5px 4px;
-      }
-      .day-hours-compact .hour-name {
-        font-size: 12px;
-      }
-      .day-hours-compact .hour-range {
-        font-size: 10px;
-      }
-    }
-
     .hour-chip {
       background: var(--good-bg);
       border: 1px solid rgba(31, 111, 67, 0.22);
@@ -1356,7 +1282,7 @@
         </article>
 
         <!-- Thông tin Vạn Sự -->
-        <section class="section-card day-info-compact">
+        <section class="section-card">
           <h2 class="section-title">
             <span>Thông tin trong ngày</span>
           </h2>
@@ -1377,15 +1303,27 @@
               <div class="info-label">Tài Thần (cầu tài)</div>
               <div class="info-value" id="taiThanValue">--</div>
             </div>
-            <div class="info-item full">
-              <div class="info-label">Địa chi xung (Lục xung)</div>
+            <div class="info-item">
+              <div class="info-label">Nạp âm ngày</div>
+              <div class="info-value" id="mainNapAmValue">--</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Nhị Thập Bát Tú</div>
+              <div class="info-value" id="mainBatTuValue">--</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Tuổi hợp (Tam hợp)</div>
+              <div class="info-value" id="mainTuoiHopValue">--</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Địa chi xung</div>
               <div class="info-value" id="tuoiXungValue">--</div>
             </div>
           </div>
         </section>
 
         <!-- Giờ Hoàng Đạo -->
-        <section class="section-card day-hours-compact">
+        <section class="section-card">
           <h2 class="section-title">
             <span>Giờ Hoàng Đạo</span>
             <span style="font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--good);">6 khung giờ tốt</span>
@@ -1407,7 +1345,7 @@
         </section>
 
         <!-- Giờ Hắc Đạo: hiển thị trực tiếp dưới phần việc nên làm/kiêng -->
-          <section class="section-card day-hours-compact bad-hours-main">
+          <section class="section-card">
             <h2 class="section-title">
               <span>Giờ Hắc Đạo</span>
               <span style="margin-left:8px;font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--ink-muted);">· 6 khung giờ nên tránh</span>
@@ -1451,7 +1389,7 @@
             <div class="star-chips" id="goodStarsList"></div>
             <div class="info-label" style="margin-top:12px;margin-bottom:4px;">Hung tinh (Sao xấu)</div>
             <div class="star-chips" id="badStarsList"></div>
-            <p class="muted-note" style="margin-top:10px;">Danh sách phía trên chỉ hiển thị sao đã được xác định theo bảng an sao của ngày. Không có tên sao ở đây không đồng nghĩa ngày đó không có sao tốt hoặc sao xấu.</p>
+            <p class="muted-note" style="margin-top:10px;">Hai danh sách này hiện thể hiện Thần ngày thuộc hệ Hoàng Đạo / Hắc Đạo đã tính ở trên. Chúng không đại diện cho toàn bộ cát tinh, hung tinh của Ngọc Hạp Thông Thư. Không tự điền sao Ngọc Hạp khi chưa có bảng gốc được đối chiếu.</p>
             <details style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
               <summary style="cursor:pointer;font-weight:600;">Tra cứu ý nghĩa các sao thường gặp</summary>
               <p class="muted-note" style="margin:8px 0;">Đây là phần giải nghĩa để tra cứu, không phải danh sách sao đang chiếu trong ngày được chọn. Nội dung tóm lược theo một bảng Ngọc Hạp lưu truyền ở Việt Nam; sách lịch có dị bản và đây là quan niệm chọn ngày dân gian, không phải kết luận khoa học.</p>
@@ -1488,19 +1426,56 @@
           </section>
 
           <section class="section-card">
-            <h2 class="section-title">Xuất hành (Hạc Thần & Lý Thuần Phong)</h2>
+            <h2 class="section-title">Xuất hành & phương vị</h2>
             <div class="info-grid">
-              <div class="info-item full">
-                <div class="info-label">Hướng Hạc Thần (tục lệ dân gian)</div>
-                <div class="info-value" id="hacThanValue">--</div>
-                <div class="muted-note">Hướng Hạc Thần là một quan niệm trong lịch dân gian về phương nên tránh khi xuất hành. Đây không phải dự báo rủi ro thực tế hay quy tắc bắt buộc; nếu không tiện đổi hướng, không cần vì vậy mà hủy việc.</div>
+              <div class="info-item">
+                <div class="info-label">Hỷ Thần</div>
+                <div class="info-value" id="detailHyThanValue">--</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Tài Thần</div>
+                <div class="info-value" id="detailTaiThanValue">--</div>
               </div>
               <div class="info-item full">
-                <div class="info-label">Xuất hành theo Lý Thuần Phong</div>
-                <div class="info-value" id="lyThuanPhongValue">--</div>
-                <div class="muted-note">Kết quả thuộc phép tính dân gian theo 6 trạng thái. Với Xích Khẩu, lời khuyên truyền thống là giữ bình tĩnh, nói rõ ràng, kiểm tra giấy tờ và thỏa thuận; không nên hiểu là chắc chắn sẽ xảy ra tranh cãi.</div>
+                <div class="info-label">Hạc Thần – phương vị dân gian nên tránh</div>
+                <div class="info-value" id="hacThanValue">--</div>
+                <div class="muted-note">Hạc Thần là thần sát phương vị trong lịch chọn ngày, không phải dự báo rủi ro thực tế. Nếu không tiện đổi hướng, không cần vì vậy mà hủy chuyến đi.</div>
+              </div>
+              <div class="info-item full">
+                <div class="info-label">Giờ xuất hành theo Lý Thuần Phong</div>
+                <div class="muted-note">Chia 6 khắc, mỗi khắc ứng với hai giờ địa chi. Kết quả là quan niệm chọn giờ dân gian.</div>
+                <div class="info-grid" id="lyThuanPhongHoursGrid"></div>
               </div>
             </div>
+          </section>
+          <section class="section-card">
+            <h2 class="section-title">Ngày kỵ & Bành Tổ bách kỵ</h2>
+            <div class="info-item full">
+              <div class="info-label">Các ngày kỵ theo lịch dân gian</div>
+              <div class="info-value" id="tabooDetailValue">--</div>
+            </div>
+            <div class="info-item full" style="margin-top:8px;">
+              <div class="info-label">Bành Tổ bách kỵ – theo Can Chi ngày</div>
+              <div class="info-value" id="pengZuValue">--</div>
+            </div>
+            <p class="muted-note" style="margin-top:8px;">Đây là các kiêng kỵ trong văn bản lịch cổ, dùng để tra cứu tập tục; không phải dự báo chắc chắn hay khuyến cáo y tế, tài chính hoặc an toàn.</p>
+          </section>
+          <section class="section-card">
+            <h2 class="section-title">Quan hệ địa chi ngày</h2>
+            <div class="info-grid">
+              <div class="info-item"><div class="info-label">Tam hợp</div><div class="info-value" id="relationTamHop">--</div></div>
+              <div class="info-item"><div class="info-label">Lục hợp</div><div class="info-value" id="relationLucHop">--</div></div>
+              <div class="info-item"><div class="info-label">Lục xung</div><div class="info-value" id="relationLucXung">--</div></div>
+              <div class="info-item"><div class="info-label">Tương hại</div><div class="info-value" id="relationTuongHai">--</div></div>
+              <div class="info-item"><div class="info-label">Tương hình</div><div class="info-value" id="relationTuongHinh">--</div></div>
+              <div class="info-item"><div class="info-label">Lục phá</div><div class="info-value" id="relationLucPha">--</div></div>
+            </div>
+            <p class="muted-note" style="margin-top:8px;">Đây là quan hệ giữa các địa chi trong hệ Can Chi, không phải đánh giá tuổi hợp/khắc cá nhân. Một số quan hệ có dị bản giữa các sách.</p>
+          </section>
+          <section class="section-card">
+            <h2 class="section-title">Căn cứ và cách hiểu</h2>
+            <p class="muted-note">Ngày âm, Can Chi và tiết khí được tính theo lịch thiên văn Việt Nam (UTC+7). Hoàng/Hắc Đạo, 12 Trực, Nhị Thập Bát Tú, sao và ngày kỵ là các hệ thống lịch pháp/trạch nhật truyền thống; không phải kết luận khoa học về vận may.</p>
+            <p class="muted-note" style="margin-top:8px;">Nguồn đối chiếu: thuật toán âm lịch Hồ Ngọc Đức; nghiên cứu lịch pháp của Tạp chí Hán Nôm; các sách Ngọc Hạp Toản Yếu Thông Dụng, Bàn về lịch vạn niên và Hiệp Kỷ Biện Phương Thư. Những mục chưa có bảng gốc được kiểm chứng sẽ được ghi rõ, không tự tạo dữ liệu.</p>
           </section>
 
 
@@ -1982,11 +1957,60 @@
       "Tý, Thìn", "Tỵ, Sửu", "Dần, Ngọ", "Mão, Mùi"
     ];
 
-    // Không tự chọn sao bằng modulo: cách đó tạo kết quả có vẻ hợp lệ nhưng
-    // không dựa trên bảng an-sao theo ngày/tháng. Khi chưa có bảng chuẩn,
-    // trả về danh sách rỗng và hiển thị trạng thái chưa có dữ liệu.
-    function pickStars() {
-      return [];
+    const LUC_HOP_PAIRS = [["Tý","Sửu"],["Dần","Hợi"],["Mão","Tuất"],["Thìn","Dậu"],["Tỵ","Thân"],["Ngọ","Mùi"]];
+    const TUONG_HAI_PAIRS = [["Tý","Mùi"],["Sửu","Ngọ"],["Dần","Tỵ"],["Mão","Thìn"],["Thân","Hợi"],["Dậu","Tuất"]];
+    const TUONG_HINH_GROUPS = [["Tý","Mão"],["Dần","Tỵ","Thân"],["Sửu","Mùi","Tuất"],["Thìn"],["Ngọ"]];
+    const LUC_PHA_PAIRS = [["Tý","Dậu"],["Sửu","Thìn"],["Dần","Hợi"],["Mão","Ngọ"],["Tỵ","Thân"],["Mùi","Tuất"]];
+    const PENG_ZU_CAN = [
+      "Giáp: không mở kho, xuất tiền lớn.",
+      "Ất: không trồng cây, gieo hạt.",
+      "Bính: không sửa bếp, tránh việc liên quan bếp lửa.",
+      "Đinh: không cắt tóc.",
+      "Mậu: không nhận đất, nhận ruộng.",
+      "Kỷ: không lập khế ước, giao kèo.",
+      "Canh: không dệt vải, kéo sợi.",
+      "Tân: không trộn tương, làm mắm.",
+      "Nhâm: không tháo nước, khơi dòng.",
+      "Quý: không tranh tụng."
+    ];
+    const PENG_ZU_CHI = [
+      "Tý: không xem bói, hỏi việc.",
+      "Sửu: không đội mũ, làm lễ đội mũ.",
+      "Dần: không tế tự.",
+      "Mão: không đào giếng.",
+      "Thìn: không khóc tang.",
+      "Tỵ: không đi xa.",
+      "Ngọ: không lợp mái.",
+      "Mùi: không uống thuốc theo câu kỵ cổ (không dùng làm chỉ dẫn y tế).",
+      "Thân: không kê giường.",
+      "Dậu: không đãi khách uống rượu.",
+      "Tuất: không ăn thịt chó.",
+      "Hợi: không cưới hỏi."
+    ];
+    const DUONG_CONG_DAYS = [13,11,9,7,5,3,1,27,25,23,21,19];
+
+    function findPairMate(pairs, chi) {
+      const pair = pairs.find((p) => p.includes(chi));
+      return pair ? pair.filter((x) => x !== chi).join(", ") : "Không có cặp";
+    }
+    function findPunishment(chi) {
+      const group = TUONG_HINH_GROUPS.find((p) => p.includes(chi));
+      return group ? group.filter((x) => x !== chi).join(", ") || "Tự hình" : "Không có";
+    }
+    function getLyThuanPhongHours(lunar) {
+      const groups = [
+        { label: "Tý / Ngọ", hours: [0,6] },
+        { label: "Sửu / Mùi", hours: [1,7] },
+        { label: "Dần / Thân", hours: [2,8] },
+        { label: "Mão / Dậu", hours: [3,9] },
+        { label: "Thìn / Tuất", hours: [4,10] },
+        { label: "Tỵ / Hợi", hours: [5,11] }
+      ];
+      const names = {1:"Đại An",2:"Tốc Hỷ",3:"Lưu Niên",4:"Xích Khẩu",5:"Tiểu Cát",0:"Tuyệt Lộ"};
+      return groups.map((g,i) => ({
+        label:g.label,
+        result:names[((lunar.day+lunar.month+i+1)%6)]
+      }));
     }
 
     function getDayInfo(dd, mm, yy) {
@@ -1996,13 +2020,8 @@
       const dayChiIdx = (jd + 1) % 12;
       const yearCanIdx = (lunar.year + 6) % 10;
       const yearChiIdx = (lunar.year + 8) % 12;
-      const monthCanIdx = (lunar.year * 12 + lunar.month + 3) % 10;
-      const monthChiIdx = (lunar.month + 1) % 12;
-
       const dayCan = CAN[dayCanIdx];
       const dayChi = CHI[dayChiIdx];
-      const monthCanChi = `${CAN[monthCanIdx]} ${CHI[monthChiIdx]}`;
-      const yearCanChi = `${CAN[yearCanIdx]} ${CHI[yearChiIdx]}`;
       const dayCanChi = `${dayCan} ${dayChi}`;
 
       // Ngày Hoàng Đạo / Hắc Đạo & Sao chiếu mệnh
@@ -2020,12 +2039,17 @@
       const sexagenaryIdx = (jd + 49) % 60;
       const napAm = NAP_AM_30[Math.floor(sexagenaryIdx / 2)];
 
-      // Tiết khí
+      // Tiết khí và nguyệt kiến: tháng Can Chi / 12 Trực đổi theo các tiết
+      // Lập Xuân, Kinh Trập, Thanh Minh... chứ không đơn giản theo tháng âm.
       const sunDeg = getSunLongitudeDeg(jd + 1, TZ);
       const tietIdx = Math.floor(sunDeg / 15) % 24;
       const tietKhi = TIET_KHI[tietIdx];
+      const solarMonthOffset = Math.floor(((sunDeg - 315 + 360) % 360) / 30);
+      const monthChiIdx = (solarMonthOffset + 2) % 12;
+      const monthCanIdx = ((yearCanIdx % 5) * 2 + 2 + solarMonthOffset) % 10;
+      const monthCanChi = `${CAN[monthCanIdx]} ${CHI[monthChiIdx]}`;
 
-      // Trực
+      // 12 Trực tính theo nguyệt kiến của tiết khí hiện hành.
       const trucIdx = (dayChiIdx - monthChiIdx + 12) % 12;
       const truc = TRUC_LIST[trucIdx];
 
@@ -2045,9 +2069,10 @@
         else badHours.push(entry);
       }
 
-      // Sao tốt / xấu
-      const goodStars = pickStars();
-      const badStars = pickStars();
+      // Thần ngày Hoàng/Hắc Đạo: chỉ đưa đúng thần ngày đã tính được.
+      // Chưa đồng nhất mục này với toàn bộ sao Ngọc Hạp Thông Thư.
+      const goodStars = dayStar.type === "Hoàng Đạo" ? [dayStar] : [];
+      const badStars = dayStar.type === "Hắc Đạo" ? [dayStar] : [];
 
       // Tuổi xung (Lục xung với chi ngày)
       const clashChiIdx = (dayChiIdx + 6) % 12;
@@ -2066,10 +2091,12 @@
       }
       const holiday = [lunarHoliday, solarHoliday].filter(Boolean).join(" · ");
 
-      // Ngày kiêng kỵ dân gian: Tam Nương, Nguyệt Kỵ, Sát Chủ
+      // Ngày kiêng theo các bảng lịch dân gian Việt Nam.
       const tabooDays = [];
       if ([3, 7, 13, 18, 22, 27].includes(lunar.day)) tabooDays.push("Tam Nương");
       if ([5, 14, 23].includes(lunar.day)) tabooDays.push("Nguyệt Kỵ");
+      if (lunar.day === DUONG_CONG_DAYS[(lunar.month - 1) % 12] ||
+          (lunar.month === 7 && lunar.day === 29)) tabooDays.push("Dương Công kỵ nhật");
       const SAT_CHU_BY_MONTH = [5, 4, 6, 2, 10, 1, 0, 8, 3, 11, 7, 9];
       if (dayChiIdx === SAT_CHU_BY_MONTH[(lunar.month - 1) % 12]) tabooDays.push("Sát Chủ");
 
@@ -2088,17 +2115,14 @@
       else if (hacThanDay <= 37) hacThan = "Tây Bắc";
       else if (hacThanDay <= 43) hacThan = "Bắc";
 
-      // Xuất hành theo Lý Thuần Phong (chu kỳ 6 ngày: Đại An -> Không Vong)
-      const LY_THUAN_PHONG = [
-        "Đại An — Tốt, mọi việc thuận lợi, cầu tài đi Tây Nam.",
-        "Lưu Niên — Chậm trễ, khó thành, nên giữ nguyên hiện trạng.",
-        "Tốc Hỷ — Tốt, niềm vui đến nhanh, cầu tài đi hướng Nam.",
-        "Xích Khẩu — Dễ tranh cãi, thị phi, nên cẩn trọng lời nói.",
-        "Tiểu Cát — Tốt, đi xa gặp may, buôn bán có lời.",
-        "Không Vong — Xấu, cầu tài khó được, nên tránh xuất hành xa."
-      ];
-      const ltpIdx = (lunar.month + lunar.day - 2) % 6;
-      const lyThuanPhong = LY_THUAN_PHONG[ltpIdx];
+      // Giờ Lý Thuần Phong được tính theo 6 khắc trong ngày, không phải
+      // một nhãn cố định áp cho cả ngày.
+      const lyThuanPhongHours = getLyThuanPhongHours(lunar);
+      const pengZu = `${PENG_ZU_CAN[dayCanIdx]} ${PENG_ZU_CHI[dayChiIdx]}`;
+      const lucHop = findPairMate(LUC_HOP_PAIRS, dayChi);
+      const tuongHai = findPairMate(TUONG_HAI_PAIRS, dayChi);
+      const tuongHinh = findPunishment(dayChi);
+      const lucPha = findPairMate(LUC_PHA_PAIRS, dayChi);
 
       // Weekday (0=CN..6=T7)
       const wdIdx = (jd + 1) % 7;
@@ -2123,7 +2147,12 @@
         tuoiHop,
         tabooDays,
         hacThan,
-        lyThuanPhong,
+        lyThuanPhongHours,
+        pengZu,
+        lucHop,
+        tuongHai,
+        tuongHinh,
+        lucPha,
         hyThan: HY_THAN[dayCanIdx],
         taiThan: TAI_THAN[dayCanIdx],
         holiday,
@@ -2272,6 +2301,9 @@
       document.getElementById("hyThanValue").textContent = info.hyThan;
       document.getElementById("taiThanValue").textContent = info.taiThan;
       document.getElementById("tuoiXungValue").textContent = info.tuoiXung;
+      document.getElementById("mainNapAmValue").textContent = info.napAm;
+      document.getElementById("mainBatTuValue").textContent = `${info.batTu.name} · ${info.batTu.rating}`;
+      document.getElementById("mainTuoiHopValue").textContent = info.tuoiHop;
 
       const curHourChi = isToday ? getCurrentHourChiIndex(vnToday.hour) : -1;
       const hoursGrid = document.getElementById("goodHoursGrid");
@@ -2291,14 +2323,26 @@
       document.getElementById("napAmValue").textContent = info.napAm;
       document.getElementById("tuoiHopValue").textContent = info.tuoiHop;
       document.getElementById("hacThanValue").textContent = info.hacThan;
-      document.getElementById("lyThuanPhongValue").textContent = info.lyThuanPhong;
+      document.getElementById("detailHyThanValue").textContent = info.hyThan;
+      document.getElementById("detailTaiThanValue").textContent = info.taiThan;
+      document.getElementById("tabooDetailValue").textContent = info.tabooDays.length ? info.tabooDays.join(" · ") : "Không trùng các ngày kỵ đang được tính trong ứng dụng.";
+      document.getElementById("pengZuValue").textContent = info.pengZu;
+      document.getElementById("relationTamHop").textContent = info.tuoiHop;
+      document.getElementById("relationLucHop").textContent = info.lucHop;
+      document.getElementById("relationLucXung").textContent = info.tuoiXung;
+      document.getElementById("relationTuongHai").textContent = info.tuongHai;
+      document.getElementById("relationTuongHinh").textContent = info.tuongHinh;
+      document.getElementById("relationLucPha").textContent = info.lucPha;
+      document.getElementById("lyThuanPhongHoursGrid").innerHTML = info.lyThuanPhongHours.map((h) =>
+        `<div class="info-item"><div class="info-label">${h.label}</div><div class="info-value">${h.result}</div></div>`
+      ).join("");
 
       document.getElementById("goodStarsList").innerHTML = info.goodStars.length
-        ? info.goodStars.map((s) => `<span class="star-chip good">${s}</span>`).join("")
-        : '<span class="muted-note">Chưa có bảng sao tốt đã đối chiếu cho ngày này.</span>';
+        ? info.goodStars.map((s) => `<span class="star-chip good">${s.name} — ${s.desc}</span>`).join("")
+        : '<span class="muted-note">Thần ngày hiện tại thuộc hệ Hắc Đạo; không có cát thần trong hệ 12 thần này.</span>';
       document.getElementById("badStarsList").innerHTML = info.badStars.length
-        ? info.badStars.map((s) => `<span class="star-chip bad">${s}</span>`).join("")
-        : '<span class="muted-note">Chưa có bảng sao xấu đã đối chiếu cho ngày này.</span>';
+        ? info.badStars.map((s) => `<span class="star-chip bad">${s.name} — ${s.desc}</span>`).join("")
+        : '<span class="muted-note">Thần ngày hiện tại thuộc hệ Hoàng Đạo; không có hung thần trong hệ 12 thần này.</span>';
 
       document.getElementById("badHoursGrid").innerHTML = info.badHours.map((h) => `
         <div class="hour-chip bad-hour ${h.idx === curHourChi ? "current" : ""}">
