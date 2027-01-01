@@ -10,12 +10,14 @@ Dự án đóng gói giao diện HTML hiện có thành ứng dụng di động 
 ## Chạy trên máy
 
 ```bash
-npm install
+npm ci
 npm run build
 npx cap add android
 npx cap add ios
 npx cap sync
 ```
+
+`npm run build` kiểm tra cú pháp HTML/JavaScript, tham chiếu DOM, bảng dữ liệu lịch và chạy kiểm thử khứ hồi toàn bộ ngày dương lịch 1900–2100 cùng các ngày âm có thể chuyển đổi trong hai năm biên 1899–2100. Font web có fallback hệ thống để giao diện vẫn hiển thị khi không có mạng.
 
 Mở dự án native bằng `npm run android` hoặc `npm run ios`.
 

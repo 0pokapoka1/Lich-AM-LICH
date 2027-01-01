@@ -10,15 +10,15 @@
     "ios": "npx cap open ios"
   },
   "dependencies": {
-    "@capacitor/android": "^7.6.11",
-    "@capacitor/core": "^7.6.11",
-    "@capacitor/ios": "^7.6.11",
-    "@capacitor/status-bar": "^7.0.6"
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/ios": "7.6.11",
+    "@capacitor/status-bar": "7.0.6"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.6.11"
+    "@capacitor/cli": "7.6.11"
   },
   "overrides": {
-    "tar": "^8.2.3"
+    "tar": "8.2.3"
   }
 }

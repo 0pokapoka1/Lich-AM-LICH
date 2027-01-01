@@ -3,6 +3,8 @@ name: Mobile builds
 on:
   workflow_dispatch:
   push:
+    branches: [main, master, 'fix/**']
+  pull_request:
     branches: [main, master]
 
 jobs:
@@ -17,7 +19,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: npm install
+      - run: npm ci
       - name: Verify dependency security
         run: |
           npm audit --audit-level=high
@@ -42,7 +44,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
+      - name: Verify dependency security
+        run: |
+          npm audit --audit-level=high
+          npm ls tar
       - run: npm run build
       - run: npx cap add ios
       - run: npx cap sync ios
