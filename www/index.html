@@ -278,8 +278,8 @@
     }
 
     .bloc-header {
-      background: #F5ECD8;
-      border-bottom: 1px dashed var(--border);
+      background: var(--card);
+      border-bottom: 0;
       padding: 10px 14px;
       display: flex;
       align-items: center;
@@ -353,13 +353,7 @@
     }
 
     .corner {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--gold-bright);
-      border-style: solid;
-      opacity: 0.65;
-      pointer-events: none;
+      display: none;
     }
     .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
     .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
@@ -484,8 +478,8 @@
 
     /* Lunar Summary Strip */
     .lunar-strip {
-      background: linear-gradient(135deg, #FBF4E4 0%, #F4E8CE 100%);
-      border-top: 1.5px solid var(--border);
+      background: var(--card);
+      border-top: 0;
       padding: 14px 16px;
       display: flex;
       align-items: center;
