@@ -1,0 +1,29 @@
+# Lịch Vạn Sự — Android & iOS
+
+Dự án đóng gói giao diện HTML hiện có thành ứng dụng di động bằng Capacitor. Giao diện và mã lịch trong `www/index.html` được giữ nguyên làm nội dung WebView.
+
+## Yêu cầu
+- Node.js 22+
+- Android: Android Studio và Android SDK
+- iOS: macOS và Xcode (không thể build iOS trên Windows)
+
+## Chạy trên máy
+
+```bash
+npm install
+npm run build
+npx cap add android
+npx cap add ios
+npx cap sync
+```
+
+Mở dự án native bằng `npm run android` hoặc `npm run ios`.
+
+## GitHub Actions
+Workflow `.github/workflows/mobile-build.yml` tạo Android debug APK và iOS Simulator artifact khi push lên main hoặc chạy thủ công. iOS Simulator artifact không phải IPA để cài lên iPhone thật. Android debug APK cũng chưa phải bản phát hành Google Play; cần ký release/AAB.
+
+## Phát hành
+Muốn phát hành iOS cần Apple Developer account, signing/provisioning và archive trên macOS. Trước khi phát hành chính thức, cần kiểm thử trên thiết bị thật, bổ sung icon/splash screen và kiểm tra quyền riêng tư.
+
+## Ghi chú
+Đây là lớp vỏ native dùng Capacitor; thuật toán và dữ liệu lịch bên trong HTML vẫn là mã nguồn web hiện tại.
