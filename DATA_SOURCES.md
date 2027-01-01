@@ -27,6 +27,7 @@ Tài liệu này ghi rõ căn cứ dùng trong ứng dụng và các giới hạ
 - Giờ Hoàng Đạo theo khẩu quyết “Đạo viễn kỷ thời thông đạt / Lộ dao hà nhật hoàn trình”: 12 chữ ứng với 12 giờ; sáu chữ Đạo, Viễn, Thông, Đạt, Dao, Hoàn là các giờ Hoàng Đạo. Ứng dụng hiển thị riêng giờ mang chữ Dao và Hoàn để tra cứu hoàn trình, không tự suy ra hướng trở về. Nguồn: *Việt Nam phong tục* (Phan Kế Bính), mục “Xem ngày kén giờ”, và bản *Thông Thư* có bảng tính giờ.
 - Hạc Thần, Hỷ Thần, Tài Thần: phương vị theo bảng dân gian; không phải chỉ dẫn an toàn thực tế.
 - Tam Nương, Nguyệt Kỵ, Dương Công kỵ nhật và Sát Chủ: quy tắc lịch dân gian, có dị bản giữa các bản lịch.
+- Tứ Ly: ngày trước bốn tiết Xuân phân, Hạ chí, Thu phân, Đông chí; Tứ Tuyệt: ngày trước Lập Xuân, Lập Hạ, Lập Thu, Lập Đông. Ngày được nhận diện theo thời điểm Mặt Trời đi qua kinh độ tiết khí trong múi giờ Việt Nam.
 - Bành Tổ bách kỵ: khẩu quyết dân gian 22 câu theo Can/Chi; *Hiệp Kỷ Biện Phương Thư* chỉ giữ 15 câu. Câu “Mùi bất phục dược” không được dùng như lời khuyên y tế; không tự ý ngừng thuốc, bỏ khám hay trì hoãn điều trị.
 
 ## 4. Bảng sao Ngọc Hạp đã nhập
