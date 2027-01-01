@@ -398,11 +398,13 @@
       transform: none;
       display: block;
       line-height: 1.25;
-      width: max-content;
+      width: 38%;
       min-width: 0;
-      max-width: 48%;
+      max-width: 38%;
+      box-sizing: border-box;
       white-space: normal;
-      overflow-wrap: break-word;
+      overflow-wrap: normal;
+      word-break: normal;
       text-align: left;
       font-family: var(--font-sans);
       font-size: 12px;
@@ -1328,7 +1330,7 @@
     .bloc-body { padding: 10px 12px 7px; }
     .weekday { font-size: 17px; min-height: 30px; align-items: center; }
     .weekday #weekdayText { font-size: 20px !important; font-weight: 700 !important; }
-    .weekday-holiday { font-size: 13.5px; max-width: 48%; }
+    .weekday-holiday { font-size: 13.5px; width: 38%; max-width: 38%; }
     .solar-day-big {
       display: flex;
       align-items: center;
