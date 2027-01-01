@@ -8,7 +8,23 @@ on:
     branches: [main, master]
 
 jobs:
+  dependency-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate npm lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+
   android:
+    needs: dependency-lock
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +35,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: npm install
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-lockfile
+          path: .
+      - run: npm ci
       - name: Verify dependency security
         run: |
           npm audit --audit-level=high
@@ -38,13 +58,18 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   ios:
+    needs: dependency-lock
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-lockfile
+          path: .
+      - run: npm ci
       - name: Verify dependency security
         run: |
           npm audit --audit-level=high
