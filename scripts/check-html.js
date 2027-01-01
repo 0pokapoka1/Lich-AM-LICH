@@ -360,6 +360,40 @@ for (let jd = calendar.jdFromDate(1, 1, 2025); jd <= calendar.jdFromDate(31, 12,
       calendar.jdToDate(jd).join('/') + '; tháng âm dự kiến bắt đầu ' + expected.date + '.');
 }
 
+// Năm 2028 có tháng 5 nhuận. Đối chiếu đủ 366 ngày với bảng HKO,
+// đặc biệt phân biệt tháng 5 thường (24/05) và tháng 5 nhuận (23/06).
+const hko2028MonthStarts = [
+  ['2027-12-28', 12, 0, 2027],
+  ['2028-01-26', 1, 0, 2028],
+  ['2028-02-25', 2, 0, 2028],
+  ['2028-03-26', 3, 0, 2028],
+  ['2028-04-25', 4, 0, 2028],
+  ['2028-05-24', 5, 0, 2028],
+  ['2028-06-23', 5, 1, 2028],
+  ['2028-07-22', 6, 0, 2028],
+  ['2028-08-20', 7, 0, 2028],
+  ['2028-09-19', 8, 0, 2028],
+  ['2028-10-18', 9, 0, 2028],
+  ['2028-11-16', 10, 0, 2028],
+  ['2028-12-16', 11, 0, 2028]
+].map(([date, month, leap, year]) => ({
+  jd: calendar.jdFromDate(...date.split('-').reverse().map(Number)),
+  month, leap, year, date
+}));
+for (let jd = calendar.jdFromDate(1, 1, 2028); jd <= calendar.jdFromDate(31, 12, 2028); jd++) {
+  let expected = hko2028MonthStarts[0];
+  for (const start of hko2028MonthStarts) {
+    if (start.jd <= jd) expected = start;
+    else break;
+  }
+  const actual = calendar.convertSolar2Lunar(...calendar.jdToDate(jd), 7);
+  assert(actual.day === jd - expected.jd + 1 &&
+    actual.month === expected.month && actual.year === expected.year &&
+    actual.leap === expected.leap,
+    'Sai đối chiếu HKO năm 2028 tại ngày dương ' +
+      calendar.jdToDate(jd).join('/') + '; tháng âm dự kiến bắt đầu ' + expected.date + '.');
+}
+
 // Kiểm thử khứ hồi toàn bộ ngày dương lịch trong phạm vi 1900–2100.
 let solarRoundTrips = 0;
 for (let year = 1900; year <= 2100; year++) {
