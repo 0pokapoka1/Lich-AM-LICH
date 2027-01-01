@@ -2025,6 +2025,7 @@
       const dayCan = CAN[dayCanIdx];
       const dayChi = CHI[dayChiIdx];
       const dayCanChi = `${dayCan} ${dayChi}`;
+      const yearCanChi = `${CAN[yearCanIdx]} ${CHI[yearChiIdx]}`;
 
       // Ngày Hoàng Đạo / Hắc Đạo & Sao chiếu mệnh
       const startChi = HOANG_DAO_START_BY_MONTH[(lunar.month - 1) % 6];
@@ -2048,7 +2049,7 @@
       const tietKhi = TIET_KHI[tietIdx];
       const solarMonthOffset = Math.floor(((sunDeg - 315 + 360) % 360) / 30);
       const monthChiIdx = (solarMonthOffset + 2) % 12;
-      const solarYearCanIdx = sunDeg < 315 ? (yearCanIdx + 9) % 10 : yearCanIdx;
+      const solarYearCanIdx = sunDeg < 315 ? (yy + 5) % 10 : (yy + 6) % 10;
       const monthCanIdx = ((solarYearCanIdx % 5) * 2 + 2 + solarMonthOffset) % 10;
       const monthCanChi = `${CAN[monthCanIdx]} ${CHI[monthChiIdx]}`;
 
