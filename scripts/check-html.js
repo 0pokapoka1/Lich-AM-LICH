@@ -13,8 +13,8 @@ for (const [i, match] of scripts.entries()) {
     new Function(code);
     checked++;
   } catch (error) {
-    console.error(\`Lỗi cú pháp trong script #\${i + 1}:\`, error.message);
+    console.error(`Lỗi cú pháp trong script #${i + 1}:`, error.message);
     process.exit(1);
   }
 }
-console.log(\`HTML đã đọc; \${checked} script nội tuyến kiểm tra cú pháp thành công.\`);
+console.log(`HTML đã đọc; ${checked} script nội tuyến kiểm tra cú pháp thành công.`);
