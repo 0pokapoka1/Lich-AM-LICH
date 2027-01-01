@@ -16,7 +16,8 @@
     "@capacitor/status-bar": "7.0.6"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.6.11"
+    "@capacitor/cli": "7.6.11",
+    "@capawesome/capacitor-assets": "5.0.1"
   },
   "overrides": {
     "tar": "8.2.3"
