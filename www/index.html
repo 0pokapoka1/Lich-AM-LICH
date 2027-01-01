@@ -373,6 +373,16 @@
       letter-spacing: -2px;
       margin: 4px 0 8px;
       user-select: none;
+      /* Keep the date numeral's vertical position independent of taboo labels. */
+      display: block;
+      min-height: 91px;
+    }
+
+    /* Taboo labels belong below the date, never in the numeral's vertical flow. */
+    .taboo-wrap {
+      min-height: 18px;
+      margin: 0 0 6px;
+      align-content: start;
     }
 
     .holiday-banner {
