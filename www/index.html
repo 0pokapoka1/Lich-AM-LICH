@@ -39,29 +39,41 @@
       --font-sans: Arial, Helvetica, sans-serif;
     }
 
-    /* One fixed row for taboo labels and Hoàng/Hắc Đạo. */
+    /* Fixed marker row: hyphens and Hoàng/Hắc Đạo share the exact vertical center. */
     .day-markers {
       display: flex;
-      flex-wrap: nowrap;
+      flex: 0 0 28px;
       align-items: center;
       justify-content: center;
-      gap: 0 7px;
+      gap: 0 8px;
       width: 100%;
-      height: 26px;
-      min-height: 26px;
-      flex: 0 0 26px;
+      height: 28px;
+      min-height: 28px;
+      line-height: 1;
       white-space: nowrap;
       overflow: hidden;
       pointer-events: none;
     }
     .day-marker-dot {
       display: inline-flex;
+      flex: 0 0 auto;
       align-items: center;
       justify-content: center;
-      height: 22px;
-      line-height: 22px;
+      height: 28px;
+      line-height: 1;
       color: var(--ink-muted);
-      font-size: 13px;
+      font-size: 15px;
+      transform: translateY(-1px);
+    }
+    .day-markers .day-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      min-height: 28px;
+      line-height: 1;
+      margin: 0;
+      padding: 0;
     }
 
     * {
@@ -1301,13 +1313,22 @@
     .weekday { font-size: 17px; min-height: 25px; }
     .weekday-holiday { font-size: 11px; max-width: 40%; }
     .solar-day-big {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 108px;
+      min-height: 108px;
+      flex: 0 0 108px;
+      padding: 0 0 7px;
+      margin: 0;
       font-family: var(--font-sans);
       font-size: 82px;
       font-weight: 800;
-      line-height: 0.95;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
       color: var(--red-primary);
       letter-spacing: -1.5px;
-      margin: 2px 0 4px;
       user-select: none;
     }
 
