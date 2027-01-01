@@ -47,17 +47,21 @@
       justify-content: center;
       gap: 0 7px;
       width: 100%;
-      height: 22px;
-      min-height: 22px;
-      flex: 0 0 22px;
+      height: 26px;
+      min-height: 26px;
+      flex: 0 0 26px;
       white-space: nowrap;
       overflow: hidden;
       pointer-events: none;
     }
     .day-marker-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+      line-height: 22px;
       color: var(--ink-muted);
       font-size: 13px;
-      line-height: 1;
     }
 
     * {
@@ -381,13 +385,21 @@
     }
 
     .solar-day-big {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100px;
+      min-height: 100px;
+      flex: 0 0 100px;
       font-family: var(--font-sans);
       font-size: 90px;
       font-weight: 800;
-      line-height: 0.95;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
       color: var(--red-primary);
       letter-spacing: -2px;
-      margin: 2px 0 5px;
+      margin: 0;
       user-select: none;
     }
 
@@ -407,14 +419,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      height: 22px;
+      min-height: 22px;
+      line-height: 22px;
       padding: 0;
       border: 0;
       border-radius: 0;
       background: transparent;
       font-size: 12px;
       font-weight: 700;
-      line-height: 1.2;
-      min-height: 18px;
       margin: 0;
       white-space: nowrap;
     }
