@@ -1726,7 +1726,7 @@
     }
 
     function solarLongitudeCrossed(fromDeg, toDeg, targetDeg) {
-      if (fromDeg <= toDeg) return fromDeg < targetDeg && targetDeg <= toDeg;
+      if (fromDeg <= toDeg) return fromDeg <= targetDeg && targetDeg < toDeg;
       return targetDeg > fromDeg || targetDeg <= toDeg;
     }
 
