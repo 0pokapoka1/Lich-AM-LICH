@@ -43,6 +43,10 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Verify dependency security
+        run: |
+          npm audit --audit-level=high
+          npm ls tar
       - run: npm run build
       - run: npx cap add ios
       - run: npx cap sync ios
