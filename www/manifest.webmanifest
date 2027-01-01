@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Lịch Vạn Sự",
+  "short_name": "Lịch Vạn Sự",
+  "description": "Lịch âm Việt Nam và tra cứu ngày giờ truyền thống.",
+  "lang": "vi-VN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF4E8",
+  "theme_color": "#9E1B1B",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
