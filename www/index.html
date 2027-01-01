@@ -2593,7 +2593,7 @@
       const month = parseInt(document.getElementById("lMonth").value, 10);
       const select = document.getElementById("lLeap");
       const label = document.getElementById("lLeapLabel");
-      const leapMonth = Number.isInteger(year) && year >= 1900 && year <= 2100
+      const leapMonth = Number.isInteger(year) && year >= MIN_SUPPORTED_YEAR && year <= MAX_SUPPORTED_YEAR
         ? getLeapMonthForLunarYear(year, TZ)
         : 0;
       const hasLeapMonth = leapMonth === month;
@@ -2673,7 +2673,7 @@
       const y = parseInt(document.getElementById("sYear").value, 10);
       const resBox = document.getElementById("s2lResult");
       if (!y || y < MIN_SUPPORTED_YEAR || y > MAX_SUPPORTED_YEAR) {
-        resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ 1900 đến 2100.</div>`;
+        resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ ${MIN_SUPPORTED_YEAR} đến ${MAX_SUPPORTED_YEAR}.</div>`;
         return;
       }
       const test = new Date(y, m - 1, d);
@@ -2708,7 +2708,7 @@
       const y = parseInt(document.getElementById("lYear").value, 10);
       const leap = parseInt(document.getElementById("lLeap").value, 10) || 0;
       const resBox = document.getElementById("l2sResult");
-      if (!y || y < 1900 || y > 2100) {
+      if (!y || y < MIN_SUPPORTED_YEAR || y > MAX_SUPPORTED_YEAR) {
         resBox.innerHTML = `<div class="error-msg">Vui lòng nhập năm từ 1900 đến 2100.</div>`;
         return;
       }
