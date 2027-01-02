@@ -476,6 +476,13 @@
       line-height: 1.5;
     }
 
+    /* Đường kẻ toàn chiều ngang, tách châm ngôn khỏi phần âm lịch. */
+    .quote-divider {
+      width: 100%;
+      height: 0;
+      border-top: 1px solid var(--border);
+    }
+
     /* Lunar Summary Strip */
     .lunar-strip {
       background: var(--card);
@@ -552,7 +559,7 @@
 
     /* Thông tin ngày: hai cột cân đối, nhãn và giá trị thẳng hàng. */
     .day-info-lines {
-      border-top: 1px solid var(--border);
+      border-top: 1px dashed var(--border);
       padding: 10px 16px 12px;
       display: grid;
       grid-template-columns: 1fr;
@@ -584,6 +591,8 @@
     .day-info-entry + .day-info-entry {
       border-left: 1px solid var(--border);
       padding-left: 12px;
+      justify-content: end;
+      text-align: right;
     }
 
     .day-info-label {
@@ -1465,6 +1474,7 @@
             <div class="day-markers" id="dayMarkers"></div>
             <div class="quote-box" id="quoteText"></div>
           </div>
+          <div class="quote-divider" aria-hidden="true"></div>
 
           <div class="lunar-strip">
             <div class="lunar-date-box">
