@@ -550,14 +550,8 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* Gộp ngày dương lịch và thông tin trong ngày trong một khung ngoài */
-    .section-card.day-info-integrated {
-      background: transparent;
-      border: 0;
-      border-top: 1px solid var(--border);
-      border-radius: 0;
-      margin-top: 0;
-      box-shadow: none;
+    /* Thông tin ngày nằm trực tiếp trong khung lịch chính */
+    .day-info-lines {
       padding: 12px 16px 14px;
     }
 
@@ -1487,8 +1481,7 @@
             <div class="canchi-box" id="canChiSummary"></div>
           </div>
 
-          <!-- Thông tin Vạn Sự: nằm trong cùng khung với ngày dương lịch -->
-          <section class="section-card day-info-integrated">
+          <!-- Thông tin Vạn Sự: nội dung trực tiếp trong khung lịch chính, không tạo thẻ khung con -->
           <div class="day-info-lines">
             <div class="day-info-line">
               <div class="day-info-entry"><span class="day-info-label">Trực:</span> <span class="day-info-value" id="trucValue">--</span></div>
@@ -1503,7 +1496,6 @@
               <div class="day-info-entry"><span class="day-info-label">Tuổi xung:</span> <span class="day-info-value" id="tuoiXungValue">--</span></div>
             </div>
           </div>
-          </section>
         </article>
 
         <!-- Giờ Hoàng Đạo -->
