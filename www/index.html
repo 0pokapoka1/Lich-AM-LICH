@@ -562,37 +562,37 @@
       border-top: 1px dashed var(--border);
       padding: 10px 16px 12px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      column-gap: 12px;
+      row-gap: 0;
     }
 
+    /* Hai cột được căn theo cùng một trục; cột phải lấy độ rộng theo hàng dài nhất. */
     .day-info-line {
+      display: contents;
+    }
+
+    .day-info-entry {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: max-content max-content;
+      align-items: baseline;
+      justify-content: start;
+      column-gap: 5px;
+      min-width: 0;
       padding: 8px 0;
       border-bottom: 1px dashed var(--border);
       line-height: 1.35;
     }
 
-    .day-info-line:last-child {
-      border-bottom: 0;
-      padding-bottom: 1px;
-    }
-
-    .day-info-entry {
-      display: grid;
-      grid-template-columns: max-content minmax(0, 1fr);
-      align-items: baseline;
-      column-gap: 5px;
-      min-width: 0;
-    }
-
     .day-info-entry + .day-info-entry {
       border-left: 1px solid var(--border);
       padding-left: 12px;
-      justify-content: end;
-      text-align: right;
+      text-align: left;
+    }
+
+    .day-info-line:last-child .day-info-entry {
+      border-bottom: 0;
+      padding-bottom: 1px;
     }
 
     .day-info-label {
