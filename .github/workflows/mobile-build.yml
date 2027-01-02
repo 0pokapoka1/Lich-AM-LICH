@@ -143,7 +143,7 @@ jobs:
               source = source[:insertion] + f"\n{release_indent}    signingConfig signingConfigs.release" + source[insertion:]
               path.write_text(source)
           PY
-      - name: Build signed Android App Bundle
+      - name: Build signed Android Release APK and App Bundle
         if: github.event_name != 'pull_request'
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -151,7 +151,13 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
-          ./gradlew bundleRelease
+          ./gradlew assembleRelease bundleRelease
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: lich-van-su-android-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
         with:
